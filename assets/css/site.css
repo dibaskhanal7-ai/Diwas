@@ -105,7 +105,23 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 .hero-portrait::before { inset: 0 1rem 1rem 0; border: 1px solid var(--accent); border-radius: .65rem 2.4rem .65rem 2.4rem; }
 .hero-portrait::after { inset: 20% 0 0 16%; border-radius: .45rem; background: var(--surface); background-image: repeating-linear-gradient(150deg, transparent 0 17px, var(--line) 18px, transparent 19px); }
 .hero-portrait .portrait { width: 100%; border-radius: .65rem 2.4rem .65rem 2.4rem; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-portrait .portrait { transition: transform 220ms ease; }
-  .hero-portrait:hover .portrait { transform: translate(-3px, -4px); }
+
+.portrait-chart {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--accent);
+  opacity: .42;
+  clip-path: polygon(0% 85%, 24% 72%, 43% 78%, 63% 47%, 80% 54%, 99% 26%, 100% 27%, 80% 55%, 63% 48%, 43% 79%, 24% 73%, 0% 86%);
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-portrait .portrait {
+    transform: perspective(850px) translate(var(--portrait-x, 0px), var(--portrait-y, 0px)) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg));
+    transition: transform 180ms ease-out;
+  }
+  .hero-portrait::before, .hero-portrait::after, .portrait-chart {
+    transform: translate(var(--backdrop-x, 0px), var(--backdrop-y, 0px));
+    transition: transform 240ms ease-out;
+  }
 }

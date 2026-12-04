@@ -171,3 +171,40 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
 }
+
+{
+  const portrait = document.querySelector(".hero-portrait");
+  const hero = portrait.closest(".hero");
+  const finePointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
+  let frame = 0;
+
+  function resetPortrait() {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+    for (const property of ["portrait-x", "portrait-y", "portrait-rx", "portrait-ry", "backdrop-x", "backdrop-y"]) {
+      portrait.style.removeProperty("--" + property);
+    }
+  }
+
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || !finePointer.matches || reducedMotion.matches) return;
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      const bounds = hero.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+      const y = ((event.clientY - bounds.top) / bounds.height) * 2 - 1;
+      portrait.style.setProperty("--portrait-x", (x * 9) + "px");
+      portrait.style.setProperty("--portrait-y", (y * 7) + "px");
+      portrait.style.setProperty("--portrait-rx", (-y * 6) + "deg");
+      portrait.style.setProperty("--portrait-ry", (x * 8) + "deg");
+      portrait.style.setProperty("--backdrop-x", (-x * 12) + "px");
+      portrait.style.setProperty("--backdrop-y", (-y * 9) + "px");
+    });
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", resetPortrait);
+  hero.addEventListener("pointercancel", resetPortrait);
+  window.addEventListener("blur", resetPortrait);
+  reducedMotion.addEventListener("change", resetPortrait);
+  finePointer.addEventListener("change", resetPortrait);
+}
