@@ -376,3 +376,36 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   .career-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .career-arrow { transition: transform 170ms ease; }
 }
+
+/* Toolkit cards */
+.toolkit-grid { align-items: start; }
+.toolkit-card { --toolkit-tint: var(--accent); overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.toolkit-data { --toolkit-tint: var(--chart-cyan); }
+.toolkit-market { --toolkit-tint: var(--chart-coral); }
+.toolkit-card[open], .toolkit-card:focus-within { border-color: var(--toolkit-tint); }
+.toolkit-card summary { display: grid; gap: .45rem; padding: 1.1rem; cursor: pointer; list-style: none; }
+.toolkit-card summary::-webkit-details-marker { display: none; }
+.toolkit-card summary:focus-visible { outline-offset: -4px; }
+.toolkit-icon { display: flex; align-items: end; justify-content: center; gap: .18rem; width: 2.65rem; height: 2.65rem; padding: .65rem; margin-bottom: .3rem; border-radius: .7rem; background: color-mix(in srgb, var(--toolkit-tint) 13%, var(--surface)); }
+.toolkit-icon span { width: .3rem; height: .5rem; border-radius: 2px; background: var(--toolkit-tint); }
+.toolkit-icon span:nth-child(2) { height: .85rem; }
+.toolkit-icon span:nth-child(3) { height: 1.15rem; }
+.toolkit-data .toolkit-icon { align-items: center; }
+.toolkit-data .toolkit-icon span { height: .9rem; }
+.toolkit-data .toolkit-icon span:nth-child(2) { height: 1.25rem; }
+.toolkit-market .toolkit-icon span:nth-child(1) { height: .9rem; }
+.toolkit-market .toolkit-icon span:nth-child(2) { height: .55rem; }
+.toolkit-name { font-weight: 720; font-size: 1.1rem; line-height: 1.25; }
+.toolkit-tools, .toolkit-detail { color: var(--muted); font-size: .9rem; }
+.toolkit-action { display: flex; align-items: center; gap: .4rem; margin-top: .25rem; font-size: .83rem; font-weight: 650; color: var(--accent); }
+.toolkit-hide, .toolkit-card[open] .toolkit-show { display: none; }
+.toolkit-card[open] .toolkit-hide { display: inline; }
+.toolkit-card[open] .toolkit-arrow { transform: rotate(180deg); }
+.toolkit-detail { border-top: 1px solid var(--line); padding: .75rem 1.1rem 1rem; }
+.toolkit-detail p { margin: 0 0 .55rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .toolkit-card { transition: transform 170ms ease, border-color 170ms ease; }
+  .toolkit-card:hover { transform: translateY(-3px); border-color: var(--toolkit-tint); }
+  .toolkit-arrow, .toolkit-icon { transition: transform 170ms ease; }
+  .toolkit-card:hover .toolkit-icon { transform: rotate(-6deg); }
+}
