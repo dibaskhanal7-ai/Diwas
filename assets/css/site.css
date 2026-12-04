@@ -58,8 +58,8 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); margin: 0 0 .5em; }
 .button { display: inline-flex; gap: .45rem; align-items: center; text-decoration: none; }
 .primary { background: var(--accent); color: var(--on-accent); }
 .fill { color: var(--muted); font-size: .875rem; }
-.portrait { display: grid; align-content: center; justify-items: center; min-height: 15rem; background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; }
-.initials { font: 4.75rem/1 var(--display); color: var(--accent); }
+.portrait { align-self: start; justify-self: center; width: min(100%, 23rem); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; }
+.portrait img { display: block; width: 100%; height: auto; }
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line); }
 .proof div { display: flex; flex-direction: column-reverse; }
 .proof dt { color: var(--muted); font-size: .85rem; }

@@ -9,7 +9,7 @@ Plain HTML, CSS, and JavaScript. The homepage is a single-page portfolio with a 
 3. Right-click index.html and select **Open with Live Server**.
 4. Try the CV download, case-study link, dark mode, research filters, and keyboard tabs.
 
-Keep original PDFs and photos only in the ignored content/ folder. The CV in assets/downloads is a newly composed public copy. Put only approved, public material in assets/. The portrait, public email, GitHub profile and research links are pending. The site currently uses Georgia and system sans-serif.
+Keep original PDFs and photos only in the ignored content/ folder. The CV in assets/downloads is a newly composed public copy. Put only approved, public material in assets/. The public email, GitHub profile and research links are pending. The site currently uses Georgia and system sans-serif.
 
 ## Deploy to GitHub Pages
 
@@ -55,7 +55,8 @@ GitHub guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-y
 - [x] Phase 5: Local link, archive and privacy checks.
 - [x] Connect the GitHub repository and run the Pages workflow.
 - [x] Verify the [live homepage](https://dibaskhanal7-ai.github.io/Diwas/), theme toggle, and case-study page.
-- [ ] Add the approved portrait, public email, GitHub profile URL and research links.
+- [x] Add the approved portrait.
+- [ ] Add the public email, GitHub profile URL and research links.
 - [ ] Verify the live site on mobile and record Lighthouse scores.
 
 Use the GitHub sign-in prompt in your browser or VS Code when prompted. Keep sign-in credentials and tokens out of this repository.
