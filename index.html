@@ -15,7 +15,7 @@
       {"@context":"https://schema.org","@type":"Person","name":"Diwas Khanal","description":"MBA Finance candidate at SCMHRD, Pune","sameAs":["https://www.linkedin.com/in/diwas-khanal-43197a288"]}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="stylesheet" href="assets/css/site.css?v=20261205-compounding">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261205-compounding-simple">
     <script src="assets/js/site.js?v=20261205-compounding" defer></script>
     <script src="assets/js/navigation.js" defer></script>
   </head>
@@ -364,22 +364,25 @@
       </section>
       <section id="compounding" class="wrap section" aria-labelledby="compounding-title" hidden>
         <h2 id="compounding-title">The power of compounding</h2>
+        <p class="compounding-intro">Start with an amount you can afford and invest regularly. When you reinvest your returns, those gains can earn returns of their own.</p>
+        <figure class="compounding-quote">
+          <blockquote cite="https://www.berkshirehathaway.com/letters/2022ltr.pdf#page=3">“And, yes, it helps to start early and live into your 90s as well.”</blockquote>
+          <figcaption>Warren Buffett, <a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf#page=3">2022 Berkshire Hathaway shareholder letter</a></figcaption>
+        </figure>
         <div class="card compounding-calculator">
-          <p>Try different amounts, returns, and time horizons to see how much of your ending balance comes from growth.</p>
           <div class="compounding-inputs">
-            <label>Starting amount (NPR)<input id="compound-start" type="number" min="0" max="100000000" step="1000" value="100000"></label>
-            <label>Monthly contribution (NPR)<input id="compound-monthly" type="number" min="0" max="1000000" step="500" value="5000"></label>
-            <label>Annual return <output for="compound-rate" id="compound-rate-value"></output><input id="compound-rate" type="range" min="0" max="20" step="0.5" value="8"></label>
-            <label>Time horizon <output for="compound-years" id="compound-years-value"></output><input id="compound-years" type="range" min="1" max="40" step="1" value="20"></label>
+            <label>Starting amount (NPR)<input id="compound-start" type="number" min="0" max="100000000" step="1000" value="100000" inputmode="numeric"></label>
+            <label>Monthly investment (NPR)<input id="compound-monthly" type="number" min="0" max="1000000" step="500" value="5000" inputmode="numeric"></label>
+            <label>Assumed annual return <output for="compound-rate" id="compound-rate-value"></output><input id="compound-rate" type="range" min="0" max="20" step="0.5" value="8"></label>
+            <label>Years invested <output for="compound-years" id="compound-years-value"></output><input id="compound-years" type="range" min="1" max="40" step="1" value="20"></label>
           </div>
-          <dl class="valuation-results" aria-live="polite">
-            <div><dt>Ending balance</dt><dd id="compound-balance"></dd></div>
-            <div><dt>Total contributed</dt><dd id="compound-contributed"></dd></div>
-            <div><dt>Growth earned</dt><dd id="compound-growth"></dd></div>
+          <dl class="compound-results" aria-live="polite" aria-atomic="true">
+            <div><dt>Projected balance</dt><dd id="compound-balance"></dd></div>
+            <div><dt><span class="compound-dot" aria-hidden="true"></span>Your contributions</dt><dd id="compound-contributed"></dd></div>
+            <div><dt><span class="compound-dot compound-dot-growth" aria-hidden="true"></span>Investment growth</dt><dd id="compound-growth"></dd></div>
           </dl>
           <div class="compound-chart" aria-hidden="true"><span id="compound-contribution-bar"></span><span id="compound-growth-bar"></span></div>
-          <p class="compound-key" aria-hidden="true"><span>Contributions</span><span>Growth</span></p>
-          <p class="compound-note">Illustrative projection with a constant effective annual return and contributions at the end of each month. It excludes taxes, fees, and inflation.</p>
+          <p class="compound-note">This example assumes a steady return and month-end contributions. Actual returns vary. Taxes, fees, and inflation are excluded.</p>
         </div>
       </section>
       <section id="contact" class="wrap section" aria-labelledby="contact-title">
