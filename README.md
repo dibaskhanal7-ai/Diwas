@@ -1,0 +1,51 @@
+# Diwas Khanal portfolio
+
+Plain HTML, CSS, and JavaScript. The homepage is a single-page portfolio with a separate qualitative case-study page.
+
+## Preview in VS Code
+
+1. Open the project folder in VS Code.
+2. Install the recommended Live Server and Prettier extensions.
+3. Right-click index.html and select **Open with Live Server**.
+4. Try the CV download, case-study link, dark mode, research filters, and keyboard tabs.
+
+Keep original PDFs and photos only in the ignored content/ folder. The CV in assets/downloads is a newly composed public copy. Put only approved, public material in assets/. The portrait, public email, GitHub profile and research links are pending. The site currently uses Georgia and system sans-serif.
+
+## Deploy to GitHub Pages
+
+1. Push the reviewed project to the default branch of your GitHub repository.
+2. On GitHub, open the repository and select **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Open **Actions → Deploy portfolio to GitHub Pages → Run workflow**. Choose the default branch and select **Run workflow** again.
+5. After the run succeeds, open its deployment link or visit **Settings → Pages** for the live URL.
+
+The workflow runs manually. It stages the two HTML pages, assets, and crawl files. The Pages URL supplies the canonical links, share-image URLs and sitemap. The source files are ready for local preview without that URL.
+
+## Add a custom domain later
+
+1. On GitHub, open **Settings → Pages → Custom domain**. Enter the domain and save.
+2. In your DNS provider, add a CNAME for a subdomain pointing to your GitHub Pages host. For an apex domain, use the record types and values in GitHub's current custom-domain guide.
+3. Wait for GitHub's DNS check, then select **Enforce HTTPS**.
+4. Run the deployment workflow again and verify the canonical URLs, sitemap, social image, and both pages on the custom domain.
+
+GitHub guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+## Launch checklist
+
+- Review the public CV and case study and resolve visible FILL placeholders with approved content.
+- Test both themes, keyboard navigation, mobile layout, tabs, filters and downloads.
+- Check that only approved public files are deployed.
+- Run Lighthouse on the live URL. Targets are 90+ Performance and 95+ Accessibility.
+
+## Project status
+
+- [x] Phase 1: Scaffold, navigation, hero and theme toggle.
+- [x] Phase 2: Portfolio copy, experience, credentials and public CV.
+- [x] Phase 3: Keyboard tabs, reduced-motion counters and social metadata.
+- [x] Phase 4: Manual GitHub Pages workflow staged and verified locally.
+- [x] Phase 5: Local link, archive and privacy checks.
+- [ ] Connect the GitHub repository and run the Pages workflow.
+- [ ] Add the approved portrait, public email, GitHub profile URL and research links.
+- [ ] Verify the live site on mobile and record Lighthouse scores.
+
+Use the GitHub sign-in prompt in your browser or VS Code when prompted. Keep sign-in credentials and tokens out of this repository.
