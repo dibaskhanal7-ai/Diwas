@@ -125,3 +125,129 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
     transition: transform 240ms ease-out;
   }
 }
+
+/* Portfolio theme */
+.portfolio-page {
+  --page: #f2f4fc;
+  --surface: #f9faff;
+  --text: #161832;
+  --muted: #454c68;
+  --accent: #3533af;
+  --on-accent: #fff;
+  --line: #c8cbe1;
+  --hero-cyan: #cceef5;
+  --hero-coral: #f9dddd;
+  --hero-wash: #e4e6ff;
+  --chart-cyan: #007e91;
+  --chart-coral: #de655f;
+  --button-end: #4a42cf;
+}
+:root[data-theme="dark"] .portfolio-page {
+  --page: #14162d;
+  --surface: #1f2340;
+  --text: #f3f3ff;
+  --muted: #c5c8e3;
+  --accent: #b8baff;
+  --on-accent: #151631;
+  --line: #44496d;
+  --hero-cyan: #173648;
+  --hero-coral: #40283d;
+  --hero-wash: #222855;
+  --chart-cyan: #42cbda;
+  --chart-coral: #ff9185;
+  --button-end: #a3b1ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .portfolio-page {
+    --page: #14162d;
+    --surface: #1f2340;
+    --text: #f3f3ff;
+    --muted: #c5c8e3;
+    --accent: #b8baff;
+    --on-accent: #151631;
+    --line: #44496d;
+    --hero-cyan: #173648;
+    --hero-coral: #40283d;
+    --hero-wash: #222855;
+    --chart-cyan: #42cbda;
+    --chart-coral: #ff9185;
+    --button-end: #a3b1ff;
+  }
+}
+.portfolio-page .header {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+.portfolio-page .brand {
+  min-width: 2.9rem;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: .7rem;
+}
+.portfolio-page #home {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 6.5vw, 6rem) 1.25rem;
+}
+.portfolio-page #home::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 87% 9%, var(--hero-cyan), transparent 53%),
+    radial-gradient(ellipse at 8% 83%, var(--hero-coral), transparent 48%),
+    linear-gradient(135deg, var(--page) 40%, var(--hero-wash));
+  clip-path: inset(0);
+}
+.portfolio-page .tagline { color: var(--muted); }
+.portfolio-page #home .button {
+  padding: .7rem 1.2rem;
+  border-radius: .8rem;
+  background: var(--surface);
+  font-weight: 650;
+}
+.portfolio-page #home .primary {
+  background: linear-gradient(110deg, var(--accent), var(--button-end));
+  color: var(--on-accent);
+}
+.portfolio-page .hero-portrait {
+  padding: 1.2rem;
+}
+.portfolio-page .hero-portrait::before {
+  inset: 6% 4% 9% 7%;
+  border-radius: 1.15rem 3.5rem 1.15rem 3.5rem;
+  border-color: var(--chart-cyan);
+}
+.portfolio-page .hero-portrait::after {
+  inset: 16% 0 0 16%;
+  border-radius: 1.5rem;
+  background: repeating-linear-gradient(90deg, transparent 0 19px, var(--line) 20px, transparent 21px);
+}
+.portfolio-page .hero-portrait .portrait {
+  width: min(100%, 20rem);
+  margin-inline: auto;
+  border: 3px solid var(--surface);
+  border-radius: 1.1rem 3rem 1.1rem 3rem;
+  box-shadow: .4rem 1rem 2.5rem color-mix(in srgb, var(--text) 20%, transparent);
+}
+.portfolio-page .portrait-chart { background: var(--chart-cyan); opacity: .7; }
+.portrait-signal {
+  position: absolute;
+  right: 6%;
+  bottom: 12%;
+  width: .8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--chart-coral);
+  box-shadow: 0 0 0 .38rem var(--hero-coral);
+  pointer-events: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-signal {
+    transform: translate(var(--backdrop-x, 0px), var(--backdrop-y, 0px));
+    transition: transform 240ms ease-out;
+  }
+}
