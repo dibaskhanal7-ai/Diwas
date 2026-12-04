@@ -185,6 +185,7 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   color: var(--on-accent);
   border-radius: .7rem;
 }
+.portfolio-page main { overflow-x: clip; }
 .portfolio-page #home {
   position: relative;
   isolation: isolate;
