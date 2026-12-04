@@ -215,39 +215,79 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   color: var(--on-accent);
 }
 .portfolio-page .hero-portrait {
-  padding: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: min(100%, 25rem);
+  aspect-ratio: 1;
+  padding: 0;
 }
 .portfolio-page .hero-portrait::before {
-  inset: 6% 4% 9% 7%;
-  border-radius: 1.15rem 3.5rem 1.15rem 3.5rem;
-  border-color: var(--chart-cyan);
+  inset: 13%;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
 }
 .portfolio-page .hero-portrait::after {
-  inset: 16% 0 0 16%;
-  border-radius: 1.5rem;
-  background: repeating-linear-gradient(90deg, transparent 0 19px, var(--line) 20px, transparent 21px);
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 24% 18%, var(--chart-coral) 0 3px, transparent 4px),
+    radial-gradient(circle at 84% 33%, var(--accent) 0 4px, transparent 5px),
+    radial-gradient(circle at 16% 74%, var(--chart-cyan) 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 88%, var(--chart-coral) 0 3px, transparent 4px),
+    radial-gradient(circle at center, var(--hero-wash), transparent 64%);
 }
 .portfolio-page .hero-portrait .portrait {
-  width: min(100%, 20rem);
-  margin-inline: auto;
-  border: 3px solid var(--surface);
-  border-radius: 1.1rem 3rem 1.1rem 3rem;
-  box-shadow: .4rem 1rem 2.5rem color-mix(in srgb, var(--text) 20%, transparent);
-}
-.portfolio-page .portrait-chart { background: var(--chart-cyan); opacity: .7; }
-.portrait-signal {
-  position: absolute;
-  right: 6%;
-  bottom: 12%;
-  width: .8rem;
+  position: relative;
+  z-index: 1;
+  width: 61%;
   aspect-ratio: 1;
+  padding: .36rem;
+  border: 0;
   border-radius: 50%;
-  background: var(--chart-coral);
-  box-shadow: 0 0 0 .38rem var(--hero-coral);
+  background: conic-gradient(from 28deg, var(--chart-coral), var(--accent), var(--chart-cyan), var(--chart-coral));
+  box-shadow: 0 1rem 2.2rem color-mix(in srgb, var(--text) 20%, transparent);
+}
+.portfolio-page .hero-portrait img {
+  height: 100%;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.portfolio-page .portrait-chart { background: var(--chart-cyan); opacity: .46; }
+.portrait-topics {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   pointer-events: none;
 }
+.portrait-topics li {
+  position: absolute;
+  padding: .32rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  color: var(--text);
+  font: 650 clamp(.65rem, 2.8vw, .83rem)/1.35 var(--body);
+  box-shadow: 0 .2rem .7rem color-mix(in srgb, var(--text) 9%, transparent);
+}
+.portrait-topics li::before {
+  content: "";
+  display: inline-block;
+  width: .42rem;
+  aspect-ratio: 1;
+  margin-inline-end: .35rem;
+  border-radius: 50%;
+  background: var(--topic-color);
+}
+.portrait-topics li:nth-child(1) { top: 13%; left: 4%; --topic-color: var(--chart-coral); }
+.portrait-topics li:nth-child(2) { top: 42%; right: 1%; --topic-color: var(--chart-cyan); }
+.portrait-topics li:nth-child(3) { bottom: 11%; left: 13%; --topic-color: var(--accent); }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .portrait-signal {
+  .portrait-topics {
     transform: translate(var(--backdrop-x, 0px), var(--backdrop-y, 0px));
     transition: transform 240ms ease-out;
   }
