@@ -493,3 +493,23 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   .education-logo { grid-row: span 2; height: 3rem; }
   .education-date { grid-column: 2; }
 }
+
+html { scroll-padding-top: calc(var(--header-height, 7rem) + 1rem); }
+nav a[aria-current="location"] { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
+.header.has-reading-progress::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.research-search { display: grid; gap: .3rem; max-width: 28rem; margin-block: 1rem; }
+.research-search input { width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--text); background: var(--surface); font: inherit; }
+.case-contents { margin-block: 1rem 2rem; border-block: 1px solid var(--line); }
+@media (max-width: 48rem) {
+  #site-links { order: 1; flex-basis: 100%; padding-block: .3rem; }
+  #site-menu { margin-inline-start: auto; }
+}

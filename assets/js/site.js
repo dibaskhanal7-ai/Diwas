@@ -35,6 +35,21 @@ toggle.hidden = false;
 const filters = document.querySelector("#research-filters");
 const entries = document.querySelectorAll("[data-category]");
 const filterButtons = [...filters.querySelectorAll("button")];
+const researchQuery = document.querySelector("#research-query");
+const emptyResearch = document.querySelector("#research-empty");
+let selectedCategory = "all";
+
+function updateResearchResults() {
+  const terms = researchQuery.value.trim().toLowerCase().split(/\s+/);
+  let matches = 0;
+  entries.forEach((entry) => {
+    const categoryMatches = selectedCategory === "all" || entry.dataset.category === selectedCategory;
+    const text = entry.textContent.toLowerCase();
+    entry.hidden = !categoryMatches || !terms.every((term) => text.includes(term));
+    if (!entry.hidden) matches += 1;
+  });
+  emptyResearch.hidden = matches > 0;
+}
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-filter]");
@@ -43,10 +58,11 @@ filters.addEventListener("click", (event) => {
   filterButtons.forEach((option) => {
     option.setAttribute("aria-pressed", String(option === button));
   });
-  entries.forEach((entry) => {
-    entry.hidden = button.dataset.filter !== "all" && entry.dataset.category !== button.dataset.filter;
-  });
+  selectedCategory = button.dataset.filter;
+  updateResearchResults();
 });
+researchQuery.addEventListener("input", updateResearchResults);
+researchQuery.closest(".research-search").hidden = false;
 filters.hidden = false;
 
 const lenses = document.querySelector("#lenses");
