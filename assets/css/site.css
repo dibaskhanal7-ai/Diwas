@@ -439,3 +439,28 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   .credential-logo img, .credential-arrow { transition: transform 200ms ease; }
   .credential-card:hover .credential-logo img, .credential-card:focus-within .credential-logo img { transform: scale(1.045); }
 }
+
+/* Toolkit software logos */
+.toolkit-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.toolkit-logo, .toolkit-grid .toolkit-icon {
+  width: min(100%, 7.35rem);
+  height: 4rem;
+  margin-bottom: .3rem;
+}
+.toolkit-logo {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: #fff;
+}
+.toolkit-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.toolkit-grid .toolkit-icon { align-items: center; }
+@media (min-width: 64rem) {
+  .toolkit-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .toolkit-card summary { grid-template-rows: auto auto minmax(2.8rem, auto) auto; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .toolkit-logo img { transition: transform 180ms ease; }
+  .toolkit-card:hover .toolkit-logo img, .toolkit-card:focus-within .toolkit-logo img { transform: scale(1.07); }
+}
