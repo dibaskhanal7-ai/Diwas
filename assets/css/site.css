@@ -99,7 +99,6 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 .hero-role-measure, .hero-role-visual { grid-area: 1 / 1; }
 .hero-role-measure { visibility: hidden; }
 .hero-roles[data-playing] #hero-role::after { content: ""; display: inline-block; width: 2px; height: .72em; margin-inline-start: .12em; background: currentColor; }
-.hero-motion { padding: .3rem .55rem; font-size: .8rem; }
 .hero-portrait { position: relative; isolation: isolate; align-self: center; justify-self: center; width: min(100%, 25rem); padding: 1rem; }
 .hero-portrait::before, .hero-portrait::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 .hero-portrait::before { inset: 0 1rem 1rem 0; border: 1px solid var(--accent); border-radius: .65rem 2.4rem .65rem 2.4rem; }
