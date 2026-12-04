@@ -44,7 +44,8 @@ GitHub guide: https://docs.github.com/en/pages/configuring-a-custom-domain-for-y
 - [x] Phase 3: Keyboard tabs, reduced-motion counters and social metadata.
 - [x] Phase 4: Manual GitHub Pages workflow staged and verified locally.
 - [x] Phase 5: Local link, archive and privacy checks.
-- [ ] Connect the GitHub repository and run the Pages workflow.
+- [x] Connect the GitHub repository and run the Pages workflow.
+- [x] Verify the [live homepage](https://dibaskhanal7-ai.github.io/Diwas/), theme toggle, and case-study page.
 - [ ] Add the approved portrait, public email, GitHub profile URL and research links.
 - [ ] Verify the live site on mobile and record Lighthouse scores.
 
