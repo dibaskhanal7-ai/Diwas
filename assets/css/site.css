@@ -464,3 +464,32 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   .toolkit-logo img { transition: transform 180ms ease; }
   .toolkit-card:hover .toolkit-logo img, .toolkit-card:focus-within .toolkit-logo img { transform: scale(1.07); }
 }
+
+/* Education */
+.education-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.education-entry {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.education-logo {
+  height: 3.75rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+}
+.education-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.education-details h3 { margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.education-details p { margin: .25rem 0 0; }
+.education-course { font-weight: 650; }
+.education-meta, .education-result { color: var(--muted); }
+.education-date { color: var(--accent); font-size: .875rem; font-weight: 700; }
+@media (max-width: 36rem) {
+  .education-entry { grid-template-columns: 4rem minmax(0, 1fr); column-gap: .75rem; row-gap: .4rem; }
+  .education-logo { grid-row: span 2; height: 3rem; }
+  .education-date { grid-column: 2; }
+}
