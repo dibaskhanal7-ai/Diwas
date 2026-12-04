@@ -549,5 +549,17 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
 .contact-actions .button, .contact-actions button, .hero-contact { border-radius: 999px; }
 .contact-actions .copy-contact { margin: 0; }
 .contact-socials { margin-top: 1.25rem; }
-.contact-socials .button { min-width: 7rem; justify-content: center; }
+.contact-socials .button {
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0;
+  justify-content: center;
+  border-color: var(--line);
+  border-radius: .8rem;
+  color: var(--text);
+}
+.contact-socials .button:hover, .contact-socials .button:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 #contact-feedback { margin: .75rem 0 0; min-height: 1.6em; color: var(--muted); }
