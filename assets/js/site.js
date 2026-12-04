@@ -128,7 +128,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 {
   const role = document.querySelector("#hero-role");
   const control = document.querySelector("#hero-motion");
-  const roles = [role.textContent, "learner.", "explorer."];
+  const roles = [role.textContent, "a learner.", "an explorer."];
   const line = role.closest(".hero-roles");
   let index = 0;
   let timer;
