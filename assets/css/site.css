@@ -291,3 +291,51 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
     transition: transform 240ms ease-out;
   }
 }
+
+/* Compact homepage */
+.portfolio-page #home {
+  align-items: center;
+  width: min(65rem, 100% - 2rem);
+  gap: clamp(1.1rem, 3vw, 2.4rem);
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.25rem;
+}
+.portfolio-page #home::before {
+  background:
+    radial-gradient(ellipse at 86% 14%, color-mix(in srgb, var(--hero-cyan) 48%, var(--page)), transparent 52%),
+    radial-gradient(ellipse at 10% 78%, color-mix(in srgb, var(--hero-coral) 36%, var(--page)), transparent 44%),
+    var(--page);
+}
+.portfolio-page #home h1 {
+  margin: .35em 0 .18em;
+  font-size: clamp(2.7rem, 5.2vw, 4.5rem);
+  letter-spacing: -.052em;
+}
+.portfolio-page .hero-roles {
+  font-size: clamp(1.35rem, 3vw, 2.35rem);
+}
+.portfolio-page #home .tagline {
+  max-width: 49ch;
+  margin: .8rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.13rem);
+  line-height: 1.55;
+}
+.portfolio-page #home .actions { margin-top: 1.05rem; }
+.portfolio-page #home .button { padding: .45rem .8rem; font-size: .92rem; }
+.portfolio-page #home .hero-portrait { width: min(100%, 18.5rem); }
+.portfolio-page .portrait-topics li {
+  padding: .22rem .42rem;
+  font-size: .73rem;
+  box-shadow: none;
+}
+.portfolio-page #home .proof {
+  grid-template-columns: repeat(3, minmax(0, 9rem));
+  gap: .65rem;
+  padding-block: .65rem 0;
+}
+.portfolio-page #home .proof dd {
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+}
+.portfolio-page #home .proof dt { font-size: .8rem; }
+@media (min-width: 46rem) {
+  .portfolio-page #home { width: min(65rem, 100% - 4rem); }
+}
