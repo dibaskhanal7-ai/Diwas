@@ -217,3 +217,72 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   reducedMotion.addEventListener("change", resetPortrait);
   finePointer.addEventListener("change", resetPortrait);
 }
+
+
+{
+  const rate = document.querySelector("#discount-rate");
+  const rateValue = document.querySelector("#discount-rate-value");
+  const presentValue = document.querySelector("#present-value");
+  const netPresentValue = document.querySelector("#net-present-value");
+  const status = document.querySelector("#valuation-status");
+  const formatter = new Intl.NumberFormat("en-NP", { maximumFractionDigits: 0 });
+
+  function updateValuation() {
+    const percent = Number(rate.value);
+    const discount = percent / 100;
+    let pv = 0;
+    for (let year = 1; year <= 5; year += 1) {
+      pv += 100000 / (1 + discount) ** year;
+    }
+    const npv = Math.round(pv - 350000);
+    rateValue.value = percent + "%";
+    rate.setAttribute("aria-valuetext", percent + "%");
+    presentValue.textContent = "NPR " + formatter.format(pv);
+    netPresentValue.textContent = "NPR " + formatter.format(npv);
+    status.textContent = npv === 0
+      ? "Discounted inflows match the upfront investment."
+      : "Discounted inflows " + (npv > 0 ? "exceed" : "fall short of") + " the upfront investment.";
+  }
+
+  rate.addEventListener("input", updateValuation);
+  updateValuation();
+  rate.closest("section").hidden = false;
+  document.querySelector("#valuation-link").hidden = false;
+}
+
+if (navigator.clipboard?.writeText) {
+  const feedback = document.querySelector("#contact-feedback");
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    const contact = button.previousElementSibling.textContent;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(contact);
+        feedback.textContent = (button.dataset.copy === "phone" ? "Phone number" : "Email address") + " copied.";
+      } catch {
+        feedback.textContent = "Couldn’t copy automatically. Select the contact text to copy it.";
+      }
+    });
+  });
+}
+
+if ("IntersectionObserver" in window) {
+  const topLink = document.querySelector("#back-to-top");
+  new IntersectionObserver(([entry]) => {
+    topLink.hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
+  }).observe(document.querySelector("#home"));
+
+  const reveals = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      reveals.unobserve(target);
+      if (!reducedMotion.matches) {
+        target.animate([{ transform: "translateY(14px)" }, { transform: "translateY(0)" }], {
+          duration: 420,
+          easing: "ease-out",
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll("main section > h2").forEach((heading) => reveals.observe(heading));
+}

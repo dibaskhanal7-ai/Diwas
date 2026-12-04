@@ -513,3 +513,16 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
   #site-links { order: 1; flex-basis: 100%; padding-block: .3rem; }
   #site-menu { margin-inline-start: auto; }
 }
+
+.valuation-scenario { display: grid; gap: .85rem; max-width: 46rem; }
+.valuation-scenario label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
+.valuation-scenario input { width: 100%; min-height: 2rem; accent-color: var(--accent); }
+.valuation-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: 0; }
+.valuation-results div { padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--page); }
+.valuation-results dt { color: var(--muted); }
+.valuation-results dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.copy-contact { margin: .25rem 0 .25rem .4rem; }
+#back-to-top { position: fixed; z-index: 1; inset-inline-end: 1rem; inset-block-end: 1rem; background: var(--page); box-shadow: 0 .3rem 1rem #0002; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

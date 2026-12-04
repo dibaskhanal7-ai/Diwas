@@ -15,8 +15,8 @@
       {"@context":"https://schema.org","@type":"Person","name":"Diwas Khanal","description":"MBA Finance candidate at SCMHRD, Pune","sameAs":["https://www.linkedin.com/in/diwas-khanal-43197a288"]}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="stylesheet" href="assets/css/site.css?v=20261205-interactive">
-    <script src="assets/js/site.js?v=20261205-interactive" defer></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261205-finance">
+    <script src="assets/js/site.js?v=20261205-finance" defer></script>
     <script src="assets/js/navigation.js" defer></script>
   </head>
   <body class="portfolio-page">
@@ -33,6 +33,7 @@
           <a href="#experience">Experience</a>
           <a href="#credentials">Credentials</a>
           <a href="#research">Research &amp; writing</a>
+          <a href="#thinking">Finance lenses</a>
           <a href="#contact">Contact</a>
         </nav>
         <button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button>
@@ -131,7 +132,7 @@
             <div><dt>Result</dt><dd>Presented the business case and model to management, which approved the proposal.</dd></div>
             <div><dt>Tools</dt><dd>DCF modelling, lease evaluation, and weighted scoring.</dd></div>
           </dl>
-          <p class="fill"><a href="case-study.html">Read the relocation case study</a></p>
+          <p class="fill"><a href="case-study.html">Read the relocation case study</a> · <a href="#valuation-lab" id="valuation-link" hidden>Try a DCF scenario</a></p>
         </article>
       </section>
       <section id="toolkit" class="wrap section" aria-labelledby="toolkit-title">
@@ -359,16 +360,31 @@
         <div class="reading lens" id="risk"><h3>Risk</h3><p>I look for assumptions that could change the decision. When comparing sites, I weigh practical operating constraints alongside the financial case.</p></div>
         <div class="reading lens" id="markets"><h3>Markets</h3><p>I start with how a listed company earns money and what its financial statements say about performance. I use market and corporate-action context to interpret the numbers.</p></div>
       </section>
+      <section id="valuation-lab" class="wrap section" aria-labelledby="lab-title" hidden>
+        <h2 id="lab-title">Explore a DCF scenario</h2>
+        <div class="card valuation-scenario">
+          <p>Adjust the discount rate to see how it affects the value of five annual cash flows of NPR 100,000 against an upfront investment of NPR 350,000. These figures are illustrative and assume no terminal value.</p>
+          <label for="discount-rate">Discount rate <output id="discount-rate-value" for="discount-rate">10%</output></label>
+          <input id="discount-rate" type="range" min="0" max="25" step="0.5" value="10">
+          <dl class="valuation-results">
+            <div><dt>Present value of inflows</dt><dd id="present-value"></dd></div>
+            <div><dt>Net present value</dt><dd id="net-present-value"></dd></div>
+          </dl>
+          <p id="valuation-status" role="status"></p>
+        </div>
+      </section>
       <section id="contact" class="wrap section" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div class="actions"><a class="button primary" href="https://www.linkedin.com/in/diwas-khanal-43197a288">Connect on LinkedIn</a></div>
-        <p>Email: <a href="mailto:dibaskhanal7@gmail.com">dibaskhanal7@gmail.com</a></p>
-        <p>Phone: <a href="tel:+9779860558554">+977 9860558554</a></p>
-        <p class="fill">[FILL: GitHub profile URL]</p>
+        <p>Email: <a href="mailto:dibaskhanal7@gmail.com">dibaskhanal7@gmail.com</a> <button class="copy-contact" type="button" data-copy="email" hidden>Copy email</button></p>
+        <p>Phone: <a href="tel:+9779860558554">+977 9860558554</a> <button class="copy-contact" type="button" data-copy="phone" hidden>Copy phone</button></p>
+        <p><a href="https://github.com/dibaskhanal7-ai">GitHub</a></p>
+        <p id="contact-feedback" role="status"></p>
       </section>
     </main>
     <footer class="wrap section">
       <small>Case studies are sanitized; confidential data removed.</small>
     </footer>
+    <a href="#home" id="back-to-top" class="button" hidden>Back to top</a>
   </body>
 </html>
