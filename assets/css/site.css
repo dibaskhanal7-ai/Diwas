@@ -339,3 +339,40 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 @media (min-width: 46rem) {
   .portfolio-page #home { width: min(65rem, 100% - 4rem); }
 }
+
+/* Internship career map */
+.career-heading { margin-bottom: 1.2rem; }
+.career-heading p { margin: .4rem 0 0; color: var(--muted); }
+.career-map { display: grid; gap: .75rem; position: relative; margin: 0; padding-inline-start: 1.25rem; }
+.career-map::before { content: ""; position: absolute; inset: .8rem auto .8rem .32rem; width: 2px; background: linear-gradient(var(--accent), var(--chart-cyan), var(--chart-coral)); }
+.career-stop { position: relative; min-width: 0; }
+.career-stop::before { content: ""; position: absolute; top: 1.15rem; left: -1.25rem; width: .7rem; height: .7rem; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; background: var(--page); }
+.career-stop:last-child::before { border-color: var(--chart-coral); }
+.career-card { border: 1px solid var(--line); border-radius: .95rem; overflow: hidden; background: var(--surface); }
+.career-card:focus-within, .career-card[open] { border-color: var(--accent); }
+.career-card summary { display: grid; cursor: pointer; list-style: none; gap: .45rem; padding: .95rem; }
+.career-card summary::-webkit-details-marker { display: none; }
+.career-card summary:focus-visible { outline-offset: -4px; }
+.career-date { width: fit-content; color: var(--accent); font-size: .78rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.career-logo { width: min(100%, 10rem); height: 4.2rem; padding: .35rem; border-radius: .55rem; background: #fff; }
+.career-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.career-company { font-size: 1.05rem; font-weight: 720; line-height: 1.3; }
+.career-role, .career-detail { color: var(--muted); font-size: .87rem; }
+.career-toggle { display: flex; gap: .45rem; align-items: center; color: var(--accent); font-size: .83rem; font-weight: 650; }
+.career-close, .career-card[open] .career-open { display: none; }
+.career-card[open] .career-close { display: inline; }
+.career-card[open] .career-arrow { transform: rotate(180deg); }
+.career-detail { border-top: 1px solid var(--line); padding: .7rem .95rem .95rem; }
+.career-detail ul { margin: 0; padding-inline-start: 1.1rem; }
+.career-detail li + li { margin-block-start: .35rem; }
+@media (min-width: 48rem) {
+  .career-map { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; padding: 1.35rem 0 0; }
+  .career-map::before { inset: .31rem 16% auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--accent), var(--chart-cyan), var(--chart-coral)); }
+  .career-stop::before { top: -1.35rem; left: calc(50% - .35rem); }
+  .career-card summary { grid-template-rows: auto auto minmax(2.7rem, auto) minmax(2.6rem, auto) auto; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .career-card { transition: transform 170ms ease, border-color 170ms ease; }
+  .career-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .career-arrow { transition: transform 170ms ease; }
+}
