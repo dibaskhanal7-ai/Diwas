@@ -220,34 +220,56 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 
 
 {
-  const rate = document.querySelector("#discount-rate");
-  const rateValue = document.querySelector("#discount-rate-value");
-  const presentValue = document.querySelector("#present-value");
-  const netPresentValue = document.querySelector("#net-present-value");
-  const status = document.querySelector("#valuation-status");
-  const formatter = new Intl.NumberFormat("en-NP", { maximumFractionDigits: 0 });
+  const startingAmount = document.querySelector("#compound-start");
+  const contribution = document.querySelector("#compound-monthly");
+  const rate = document.querySelector("#compound-rate");
+  const years = document.querySelector("#compound-years");
+  const rateValue = document.querySelector("#compound-rate-value");
+  const yearsValue = document.querySelector("#compound-years-value");
+  const balanceValue = document.querySelector("#compound-balance");
+  const contributedValue = document.querySelector("#compound-contributed");
+  const growthValue = document.querySelector("#compound-growth");
+  const contributedBar = document.querySelector("#compound-contribution-bar");
+  const growthBar = document.querySelector("#compound-growth-bar");
+  const money = new Intl.NumberFormat("en-NP", { style: "currency", currency: "NPR", maximumFractionDigits: 0 });
 
-  function updateValuation() {
-    const percent = Number(rate.value);
-    const discount = percent / 100;
-    let pv = 0;
-    for (let year = 1; year <= 5; year += 1) {
-      pv += 100000 / (1 + discount) ** year;
+  function updateCompounding() {
+    const principal = Math.min(Number(startingAmount.max), Math.max(0, Number(startingAmount.value)));
+    const monthly = Math.min(Number(contribution.max), Math.max(0, Number(contribution.value)));
+    const annualRate = Number(rate.value);
+    const totalYears = Number(years.value);
+    const monthlyFactor = (1 + annualRate / 100) ** (1 / 12);
+    const months = totalYears * 12;
+    let balance = principal;
+    for (let month = 0; month < months; month += 1) {
+      balance = balance * monthlyFactor + monthly;
     }
-    const npv = Math.round(pv - 350000);
-    rateValue.value = percent + "%";
-    rate.setAttribute("aria-valuetext", percent + "%");
-    presentValue.textContent = "NPR " + formatter.format(pv);
-    netPresentValue.textContent = "NPR " + formatter.format(npv);
-    status.textContent = npv === 0
-      ? "Discounted inflows match the upfront investment."
-      : "Discounted inflows " + (npv > 0 ? "exceed" : "fall short of") + " the upfront investment.";
+    const contributed = principal + monthly * months;
+    const growth = balance - contributed;
+    rateValue.value = annualRate + "%";
+    yearsValue.value = totalYears + (totalYears === 1 ? " year" : " years");
+    rate.setAttribute("aria-valuetext", rateValue.value);
+    years.setAttribute("aria-valuetext", yearsValue.value);
+    balanceValue.textContent = money.format(balance);
+    contributedValue.textContent = money.format(contributed);
+    growthValue.textContent = money.format(growth);
+    const share = balance > 0 ? contributed / balance * 100 : 0;
+    contributedBar.style.width = share + "%";
+    growthBar.style.width = (balance > 0 ? 100 - share : 0) + "%";
   }
 
-  rate.addEventListener("input", updateValuation);
-  updateValuation();
-  rate.closest("section").hidden = false;
-  document.querySelector("#valuation-link").hidden = false;
+  [startingAmount, contribution, rate, years].forEach((input) => {
+    input.addEventListener("input", updateCompounding);
+  });
+  [startingAmount, contribution].forEach((input) => {
+    input.addEventListener("change", () => {
+      input.value = Math.min(Number(input.max), Math.max(0, Number(input.value)));
+      updateCompounding();
+    });
+  });
+  updateCompounding();
+  document.querySelector("#compounding").hidden = false;
+  document.querySelector("#compounding-link").hidden = false;
 }
 
 if (navigator.clipboard?.writeText) {

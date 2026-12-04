@@ -15,8 +15,8 @@
       {"@context":"https://schema.org","@type":"Person","name":"Diwas Khanal","description":"MBA Finance candidate at SCMHRD, Pune","sameAs":["https://www.linkedin.com/in/diwas-khanal-43197a288"]}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-    <link rel="stylesheet" href="assets/css/site.css?v=20261205-social-icons">
-    <script src="assets/js/site.js?v=20261205-connect" defer></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261205-compounding">
+    <script src="assets/js/site.js?v=20261205-compounding" defer></script>
     <script src="assets/js/navigation.js" defer></script>
   </head>
   <body class="portfolio-page">
@@ -34,6 +34,7 @@
           <a href="#credentials">Credentials</a>
           <a href="#research">Research &amp; writing</a>
           <a href="#thinking">Finance lenses</a>
+          <a href="#compounding" id="compounding-link" hidden>Compounding</a>
           <a href="#contact">Contact</a>
         </nav>
         <button id="theme" type="button" aria-pressed="false" hidden>Dark mode</button>
@@ -133,7 +134,7 @@
             <div><dt>Result</dt><dd>Presented the business case and model to management, which approved the proposal.</dd></div>
             <div><dt>Tools</dt><dd>DCF modelling, lease evaluation, and weighted scoring.</dd></div>
           </dl>
-          <p class="fill"><a href="case-study.html">Read the relocation case study</a> · <a href="#valuation-lab" id="valuation-link" hidden>Try a DCF scenario</a></p>
+          <p class="fill"><a href="case-study.html">Read the relocation case study</a></p>
         </article>
       </section>
       <section id="toolkit" class="wrap section" aria-labelledby="toolkit-title">
@@ -361,17 +362,24 @@
         <div class="reading lens" id="risk"><h3>Risk</h3><p>I look for assumptions that could change the decision. When comparing sites, I weigh practical operating constraints alongside the financial case.</p></div>
         <div class="reading lens" id="markets"><h3>Markets</h3><p>I start with how a listed company earns money and what its financial statements say about performance. I use market and corporate-action context to interpret the numbers.</p></div>
       </section>
-      <section id="valuation-lab" class="wrap section" aria-labelledby="lab-title" hidden>
-        <h2 id="lab-title">Explore a DCF scenario</h2>
-        <div class="card valuation-scenario">
-          <p>Adjust the discount rate to see how it affects the value of five annual cash flows of NPR 100,000 against an upfront investment of NPR 350,000. These figures are illustrative and assume no terminal value.</p>
-          <label for="discount-rate">Discount rate <output id="discount-rate-value" for="discount-rate">10%</output></label>
-          <input id="discount-rate" type="range" min="0" max="25" step="0.5" value="10">
-          <dl class="valuation-results">
-            <div><dt>Present value of inflows</dt><dd id="present-value"></dd></div>
-            <div><dt>Net present value</dt><dd id="net-present-value"></dd></div>
+      <section id="compounding" class="wrap section" aria-labelledby="compounding-title" hidden>
+        <h2 id="compounding-title">The power of compounding</h2>
+        <div class="card compounding-calculator">
+          <p>Try different amounts, returns, and time horizons to see how much of your ending balance comes from growth.</p>
+          <div class="compounding-inputs">
+            <label>Starting amount (NPR)<input id="compound-start" type="number" min="0" max="100000000" step="1000" value="100000"></label>
+            <label>Monthly contribution (NPR)<input id="compound-monthly" type="number" min="0" max="1000000" step="500" value="5000"></label>
+            <label>Annual return <output for="compound-rate" id="compound-rate-value"></output><input id="compound-rate" type="range" min="0" max="20" step="0.5" value="8"></label>
+            <label>Time horizon <output for="compound-years" id="compound-years-value"></output><input id="compound-years" type="range" min="1" max="40" step="1" value="20"></label>
+          </div>
+          <dl class="valuation-results" aria-live="polite">
+            <div><dt>Ending balance</dt><dd id="compound-balance"></dd></div>
+            <div><dt>Total contributed</dt><dd id="compound-contributed"></dd></div>
+            <div><dt>Growth earned</dt><dd id="compound-growth"></dd></div>
           </dl>
-          <p id="valuation-status" role="status"></p>
+          <div class="compound-chart" aria-hidden="true"><span id="compound-contribution-bar"></span><span id="compound-growth-bar"></span></div>
+          <p class="compound-key" aria-hidden="true"><span>Contributions</span><span>Growth</span></p>
+          <p class="compound-note">Illustrative projection with a constant effective annual return and contributions at the end of each month. It excludes taxes, fees, and inflation.</p>
         </div>
       </section>
       <section id="contact" class="wrap section" aria-labelledby="contact-title">

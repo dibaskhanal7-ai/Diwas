@@ -514,9 +514,6 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
   #site-menu { margin-inline-start: auto; }
 }
 
-.valuation-scenario { display: grid; gap: .85rem; max-width: 46rem; }
-.valuation-scenario label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 650; }
-.valuation-scenario input { width: 100%; min-height: 2rem; accent-color: var(--accent); }
 .valuation-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: 0; }
 .valuation-results div { padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--page); }
 .valuation-results dt { color: var(--muted); }
@@ -563,3 +560,16 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
   border-color: var(--accent);
 }
 #contact-feedback { margin: .75rem 0 0; min-height: 1.6em; color: var(--muted); }
+
+.compounding-calculator { display: grid; gap: 1rem; }
+.compounding-calculator p { margin: 0; }
+.compounding-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .9rem 1.25rem; }
+.compounding-inputs label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .35rem; font-weight: 650; }
+.compounding-inputs input { grid-column: 1 / -1; width: 100%; min-height: 2.75rem; accent-color: var(--accent); }
+.compounding-inputs input[type="number"] { padding: .45rem .65rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--text); background: var(--page); font: inherit; }
+.compound-chart { display: flex; min-height: .9rem; overflow: hidden; border-radius: 999px; background: var(--page); }
+#compound-contribution-bar, .compound-key span:first-child::before { background: var(--line); }
+#compound-growth-bar, .compound-key span:last-child::before { background: var(--accent); }
+.compound-key { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.compound-key span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-inline-end: .4rem; }
+.compound-note { color: var(--muted); }
