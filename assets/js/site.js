@@ -253,7 +253,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 if (navigator.clipboard?.writeText) {
   const feedback = document.querySelector("#contact-feedback");
   document.querySelectorAll("[data-copy]").forEach((button) => {
-    const contact = button.previousElementSibling.textContent;
+    const contact = button.dataset.copyValue ?? button.previousElementSibling.textContent;
     button.hidden = false;
     button.addEventListener("click", async () => {
       try {

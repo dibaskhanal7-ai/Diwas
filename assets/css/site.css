@@ -536,17 +536,18 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
 }
 .contact-panel h2 { margin-bottom: .35em; }
 .contact-intro { max-width: 52ch; margin: 0 auto; color: var(--muted); }
-.contact-socials, .contact-direct, .contact-direct p {
+.contact-direct, .contact-actions, .contact-socials {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
+  gap: .65rem 1rem;
 }
-.contact-socials { margin-top: 1.5rem; }
-.contact-socials .button, .hero-contact { border-radius: 999px; }
-.contact-direct { margin-top: 1rem; column-gap: 1.5rem; }
-.contact-direct p { margin: 0; }
-.contact-direct a { overflow-wrap: anywhere; }
-.contact-direct .copy-contact { margin: 0; }
+.contact-direct { margin-top: 1.25rem; }
+.contact-direct a { font-weight: 650; overflow-wrap: anywhere; }
+.contact-actions { margin-top: 1.5rem; }
+.contact-actions .button, .contact-actions button, .hero-contact { border-radius: 999px; }
+.contact-actions .copy-contact { margin: 0; }
+.contact-socials { margin-top: 1.25rem; }
+.contact-socials .button { min-width: 7rem; justify-content: center; }
 #contact-feedback { margin: .75rem 0 0; min-height: 1.6em; color: var(--muted); }
