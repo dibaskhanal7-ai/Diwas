@@ -124,3 +124,50 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   });
   document.querySelectorAll("[data-count]").forEach((stat) => observer.observe(stat));
 }
+
+{
+  const role = document.querySelector("#hero-role");
+  const control = document.querySelector("#hero-motion");
+  const roles = [role.textContent, "learner.", "explorer."];
+  const line = role.closest(".hero-roles");
+  let index = 0;
+  let timer;
+  let paused = false;
+
+  function stop() {
+    window.clearTimeout(timer);
+    line.removeAttribute("data-playing");
+    role.textContent = roles[index];
+  }
+
+  function advance() {
+    index = (index + 1) % roles.length;
+    const phrase = roles[index];
+    let length = 0;
+
+    function type() {
+      length += 1;
+      role.textContent = phrase.slice(0, length);
+      timer = window.setTimeout(length < phrase.length ? type : advance, length < phrase.length ? 64 : 2300);
+    }
+
+    type();
+  }
+
+  function syncMotion() {
+    stop();
+    control.hidden = reducedMotion.matches;
+    control.textContent = paused ? "Resume animation" : "Pause animation";
+    if (reducedMotion.matches || paused || document.hidden) return;
+    line.setAttribute("data-playing", "");
+    timer = window.setTimeout(advance, 2300);
+  }
+
+  control.addEventListener("click", () => {
+    paused = !paused;
+    syncMotion();
+  });
+  reducedMotion.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncMotion);
+  syncMotion();
+}
