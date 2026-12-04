@@ -21,7 +21,16 @@ Keep original PDFs and photos only in the ignored content/ folder. The CV in ass
 
 The workflow runs manually. It stages the two HTML pages, assets, and crawl files. The Pages URL supplies the canonical links, share-image URLs and sitemap. The source files are ready for local preview without that URL.
 
-## Add a custom domain later
+## Custom domain status
+
+- Requested domain: `diwas-khanal.com.np`.
+- Registrar: Nepal's official registry at https://register.com.np/.
+- The application was received and is awaiting registry approval. Check **Dashboard → New request/under approval** or **Active domain**.
+- DNS provider: Cloudflare Free. The registrar application uses `shubhi.ns.cloudflare.com` and `sterling.ns.cloudflare.com`.
+- Current public site: https://dibaskhanal7-ai.github.io/Diwas/.
+- After approval: verify the domain in GitHub, set it as the Pages custom domain, configure the Cloudflare DNS records, enforce HTTPS, and verify the new URL.
+
+### Connect the domain after approval
 
 1. On GitHub, open **Settings → Pages → Custom domain**. Enter the domain and save.
 2. In your DNS provider, add a CNAME for a subdomain pointing to your GitHub Pages host. For an apex domain, use the record types and values in GitHub's current custom-domain guide.
