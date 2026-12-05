@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 
-const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "");
+// Pages reports HTTP until the custom domain certificate is ready.
+const siteUrl = process.env.SITE_URL?.replace(/^http:\/\//, "https://").replace(/\/+$/, "");
 if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteUrl)) {
   throw new Error("Expected an HTTPS GitHub Pages base URL.");
 }
