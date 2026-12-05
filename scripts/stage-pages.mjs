@@ -5,7 +5,11 @@ if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteU
   throw new Error("Expected an HTTPS GitHub Pages base URL.");
 }
 
-const output = "_site";
+const output = process.env.PAGES_OUTPUT || "_site";
+const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
+const contactParts = Object.fromEntries(
+  Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
+);
 const pages = [
   { file: "index.html", url: siteUrl + "/" },
   { file: "case-study.html", url: siteUrl + "/case-study.html" },
@@ -14,9 +18,15 @@ const pages = [
 await mkdir(output);
 await cp("assets", output + "/assets", { recursive: true });
 await cp(".nojekyll", output + "/.nojekyll");
+await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
 for (const page of pages) {
-  const source = await readFile(page.file, "utf8");
+  const template = await readFile(page.file, "utf8");
+  const blocks = portfolio.pages[page.file.replace(/\.html$/, "")];
+  const source = template.replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
+    if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
+    return blocks[key];
+  });
   const marker = "<!-- pages-metadata -->";
   if (source.split(marker).length !== 2) {
     throw new Error("Expected one metadata marker in " + page.file);

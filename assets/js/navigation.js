@@ -1,3 +1,39 @@
+{
+  const root = document.documentElement;
+  const toggle = document.querySelector("#theme");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const storageKey = "diwas-portfolio-theme";
+
+  function updateToggle() {
+    const dark = (root.dataset.theme ?? (systemDark.matches ? "dark" : "light")) === "dark";
+    toggle.setAttribute("aria-pressed", String(dark));
+  }
+
+  try {
+    const savedTheme = localStorage.getItem(storageKey);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      root.dataset.theme = savedTheme;
+    }
+  } catch {
+    // The theme still works for the current page when storage is unavailable.
+  }
+
+  toggle.addEventListener("click", () => {
+    const theme = toggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch {
+      // The current page already reflects the selection.
+    }
+    updateToggle();
+  });
+
+  systemDark.addEventListener("change", updateToggle);
+  updateToggle();
+  toggle.hidden = false;
+}
+
 const header = document.querySelector(".header");
 const menu = document.querySelector("#site-menu");
 const siteLinks = document.querySelector("#site-links");

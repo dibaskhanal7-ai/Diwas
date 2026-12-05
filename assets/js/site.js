@@ -1,37 +1,3 @@
-const root = document.documentElement;
-const toggle = document.querySelector("#theme");
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-const storageKey = "diwas-portfolio-theme";
-
-function updateToggle() {
-  const dark = (root.dataset.theme ?? (systemDark.matches ? "dark" : "light")) === "dark";
-  toggle.setAttribute("aria-pressed", String(dark));
-}
-
-try {
-  const savedTheme = localStorage.getItem(storageKey);
-  if (savedTheme === "dark" || savedTheme === "light") {
-    root.dataset.theme = savedTheme;
-  }
-} catch {
-  // The theme still works for the current page when storage is unavailable.
-}
-
-toggle.addEventListener("click", () => {
-  const theme = toggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
-  root.dataset.theme = theme;
-  try {
-    localStorage.setItem(storageKey, theme);
-  } catch {
-    // The current page already reflects the selection.
-  }
-  updateToggle();
-});
-
-systemDark.addEventListener("change", updateToggle);
-updateToggle();
-toggle.hidden = false;
-
 const filters = document.querySelector("#research-filters");
 const entries = document.querySelectorAll("[data-category]");
 const filterButtons = [...filters.querySelectorAll("button")];
@@ -268,24 +234,47 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     });
   });
   updateCompounding();
-  document.querySelector("#compounding").hidden = false;
-  document.querySelector("#compounding-link").hidden = false;
+  document.querySelector(".compounding-calculator").hidden = false;
 }
 
-if (navigator.clipboard?.writeText) {
+{
+  const reveal = document.querySelector("#contact-reveal");
+  const panel = document.querySelector("#contact-direct");
   const feedback = document.querySelector("#contact-feedback");
-  document.querySelectorAll("[data-copy]").forEach((button) => {
-    const contact = button.dataset.copyValue ?? button.previousElementSibling.textContent;
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(contact);
-        feedback.textContent = (button.dataset.copy === "phone" ? "Phone number" : "Email address") + " copied.";
-      } catch {
-        feedback.textContent = "Couldn’t copy automatically. Select the contact text to copy it.";
+
+  if (typeof contactDetails !== "undefined") {
+    reveal.hidden = false;
+    reveal.addEventListener("click", () => {
+      if (!panel.hasChildNodes()) {
+        const phone = document.createElement("a");
+        const email = document.createElement("a");
+        phone.href = "tel:" + contactDetails.phoneLink.join("");
+        phone.textContent = contactDetails.phoneDisplay.join("");
+        email.href = "mailto:" + contactDetails.email.join("");
+        email.textContent = contactDetails.email.join("");
+        panel.append(phone, email);
+
+        if (navigator.clipboard?.writeText) {
+          const copy = document.createElement("button");
+          copy.type = "button";
+          copy.className = "copy-contact";
+          copy.textContent = "Copy phone";
+          copy.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(phone.textContent);
+              feedback.textContent = "Phone number copied.";
+            } catch {
+              feedback.textContent = "Select the phone number to copy it.";
+            }
+          });
+          panel.append(copy);
+        }
       }
+      panel.hidden = !panel.hidden;
+      reveal.setAttribute("aria-expanded", String(!panel.hidden));
+      reveal.textContent = panel.hidden ? "Show contact details" : "Hide contact details";
     });
-  });
+  }
 }
 
 if ("IntersectionObserver" in window) {

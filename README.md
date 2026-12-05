@@ -4,12 +4,12 @@ Plain HTML, CSS, and JavaScript. The homepage is a single-page portfolio with a 
 
 ## Preview in VS Code
 
-1. Open the project folder in VS Code.
-2. Install the recommended Live Server and Prettier extensions.
-3. Right-click index.html and select **Open with Live Server**.
-4. Try the CV download, case-study link, dark mode, research filters, and keyboard tabs.
+1. Edit the named sections in `data/portfolio.json`. Rich content blocks contain semantic HTML.
+2. Set `SITE_URL` to the Pages base URL, then run `node scripts/stage-pages.mjs`.
+3. Serve the generated `_site/` directory locally and open its index page. Set `PAGES_OUTPUT` to a fresh path for a second preview build.
+4. Check the theme toggle, links, mobile navigation and JavaScript-off view.
 
-Keep original PDFs and photos only in the ignored content/ folder. The CV in assets/downloads is a newly composed public copy. Put only approved, public material in assets/. The GitHub profile and LinkedIn article links are pending. The site currently uses Georgia and system sans-serif.
+The root HTML files are templates. The build fills them with content, and pages are usable without JavaScript. Contact details are revealed on demand, and the interactive calculator requires JavaScript. Store original private PDFs and photos only in the ignored `content/` folder.
 
 ## Deploy to GitHub Pages
 
@@ -19,7 +19,7 @@ Keep original PDFs and photos only in the ignored content/ folder. The CV in ass
 4. Open **Actions → Deploy portfolio to GitHub Pages → Run workflow**. Choose the default branch and select **Run workflow** again.
 5. After the run succeeds, open its deployment link or visit **Settings → Pages** for the live URL.
 
-The workflow runs manually. It stages the two HTML pages, assets, and crawl files. The Pages URL supplies the canonical links, share-image URLs and sitemap. The source files are ready for local preview without that URL.
+The workflow runs on pushes to main or by manual dispatch. It stages the two HTML pages, assets, and crawl files. The Pages URL supplies the canonical links, share-image URLs and sitemap. The source files are ready for local preview without that URL.
 
 ## Custom domain status
 

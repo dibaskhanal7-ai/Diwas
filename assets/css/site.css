@@ -1,35 +1,41 @@
 :root {
   color-scheme: light;
-  --page: #f8f7f3;
-  --surface: #edeeea;
-  --text: #142438;
-  --muted: #485968;
-  --accent: #00665d;
+  --page: #f5f7fa;
+  --surface: #ffffff;
+  --text: #132238;
+  --muted: #405168;
+  --accent: #086b61;
   --on-accent: #fff;
-  --line: #bdc7c4;
+  --line: #b6c4ce;
+  --space-inline: clamp(1rem, 4vw, 2rem);
+  --radius-panel: 1.25rem;
+  --shadow-panel: 0 18px 42px color-mix(in srgb, var(--text) 10%, transparent);
+  --motion-quick: 160ms;
+  --motion-reveal: 380ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
   --display: "Instrument Serif", Georgia, serif;
   --body: Inter, system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #101b2a;
-  --surface: #182a39;
-  --text: #eef4f8;
-  --muted: #b6c7d2;
-  --accent: #72d8c5;
-  --on-accent: #101b2a;
-  --line: #445b68;
+  --page: #0b1426;
+  --surface: #142239;
+  --text: #f0f5fa;
+  --muted: #bac9da;
+  --accent: #5eead4;
+  --on-accent: #0b1426;
+  --line: #455c70;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --page: #101b2a;
-    --surface: #182a39;
-    --text: #eef4f8;
-    --muted: #b6c7d2;
-    --accent: #72d8c5;
-    --on-accent: #101b2a;
-    --line: #445b68;
+    --page: #0b1426;
+    --surface: #142239;
+    --text: #f0f5fa;
+    --muted: #bac9da;
+    --accent: #5eead4;
+    --on-accent: #0b1426;
+    --line: #455c70;
   }
 }
 * { box-sizing: border-box; }
@@ -127,50 +133,50 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 
 /* Portfolio theme */
 .portfolio-page {
-  --page: #f2f4fc;
-  --surface: #f9faff;
-  --text: #161832;
-  --muted: #454c68;
-  --accent: #3533af;
+  --page: #f5f7fa;
+  --surface: #ffffff;
+  --text: #132238;
+  --muted: #405168;
+  --accent: #086b61;
   --on-accent: #fff;
-  --line: #c8cbe1;
-  --hero-cyan: #cceef5;
-  --hero-coral: #f9dddd;
-  --hero-wash: #e4e6ff;
-  --chart-cyan: #007e91;
-  --chart-coral: #de655f;
-  --button-end: #4a42cf;
+  --line: #b6c4ce;
+  --hero-cyan: #d8f5f0;
+  --hero-coral: #f9ecd8;
+  --hero-wash: #e9eff7;
+  --chart-cyan: #086b61;
+  --chart-coral: #87500a;
+  --button-end: #07574e;
 }
 :root[data-theme="dark"] .portfolio-page {
-  --page: #14162d;
-  --surface: #1f2340;
-  --text: #f3f3ff;
-  --muted: #c5c8e3;
-  --accent: #b8baff;
-  --on-accent: #151631;
-  --line: #44496d;
-  --hero-cyan: #173648;
-  --hero-coral: #40283d;
-  --hero-wash: #222855;
-  --chart-cyan: #42cbda;
-  --chart-coral: #ff9185;
-  --button-end: #a3b1ff;
+  --page: #0b1426;
+  --surface: #142239;
+  --text: #f0f5fa;
+  --muted: #bac9da;
+  --accent: #5eead4;
+  --on-accent: #0b1426;
+  --line: #455c70;
+  --hero-cyan: #163d43;
+  --hero-coral: #392c23;
+  --hero-wash: #172a45;
+  --chart-cyan: #5eead4;
+  --chart-coral: #f5ba62;
+  --button-end: #9bf0da;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .portfolio-page {
-    --page: #14162d;
-    --surface: #1f2340;
-    --text: #f3f3ff;
-    --muted: #c5c8e3;
-    --accent: #b8baff;
-    --on-accent: #151631;
-    --line: #44496d;
-    --hero-cyan: #173648;
-    --hero-coral: #40283d;
-    --hero-wash: #222855;
-    --chart-cyan: #42cbda;
-    --chart-coral: #ff9185;
-    --button-end: #a3b1ff;
+    --page: #0b1426;
+    --surface: #142239;
+    --text: #f0f5fa;
+    --muted: #bac9da;
+    --accent: #5eead4;
+    --on-accent: #0b1426;
+    --line: #455c70;
+    --hero-cyan: #163d43;
+    --hero-coral: #392c23;
+    --hero-wash: #172a45;
+    --chart-cyan: #5eead4;
+    --chart-coral: #f5ba62;
+    --button-end: #9bf0da;
   }
 }
 .portfolio-page .header {
@@ -596,3 +602,11 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
   background: var(--surface);
 }
 .brand-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.contact-panel { border-radius: var(--radius-panel); }
+#contact-reveal { margin-top: 1.25rem; }
+#site-links a[aria-current="location"] { text-decoration-thickness: .12em; }
+.portfolio-page .header .bar { column-gap: var(--space-inline); }
+@media (max-width: 48rem) {
+  .portfolio-page .header .bar { column-gap: .6rem; }
+}
