@@ -690,3 +690,14 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
 @media (min-width: 48rem) {
   .career-map { --career-line-start: 0 1; }
 }
+
+.compounding-inputs .compound-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+}
+.compounding-inputs .compound-range label { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .header.has-reading-progress::after { display: none; }
+}

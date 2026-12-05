@@ -59,9 +59,17 @@ if (menu && siteLinks) {
     setMenu(menu.getAttribute("aria-expanded") !== "true");
   });
   siteLinks.addEventListener("click", (event) => {
-    if (!compact.matches || !event.target.closest("a")) return;
-    menu.focus({ preventScroll: true });
+    const link = event.target.closest("a");
+    if (!compact.matches || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const destination = sectionLinks.find((section) => section.link === link)?.target;
     setMenu(false);
+    updateNavigation();
+    if (destination) {
+      destination.setAttribute("tabindex", "-1");
+      destination.focus({ preventScroll: true });
+    } else {
+      menu.focus({ preventScroll: true });
+    }
   });
   header.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true") return;
@@ -72,23 +80,34 @@ if (menu && siteLinks) {
 
 header.classList.add("has-reading-progress");
 let frame = 0;
+let currentLink;
+let currentHeaderHeight;
+let currentProgress;
 
 function updateNavigation() {
   frame = 0;
   const root = document.documentElement;
-  const scrollRange = root.scrollHeight - root.clientHeight;
-  const progress = scrollRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollRange)) : 0;
-  header.style.setProperty("--reading-progress", String(progress));
-
-  const headerBottom = header.getBoundingClientRect().bottom;
-  root.style.setProperty("--header-height", Math.ceil(headerBottom) + "px");
-  const active = progress >= 0.999
+  const range = root.scrollHeight - root.clientHeight;
+  const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+  const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
+  const active = range > 0 && window.scrollY >= range - 1
     ? sectionLinks.at(-1)
-    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= headerBottom + 64);
-  sectionLinks.forEach((section) => {
-    if (section === active) section.link.setAttribute("aria-current", "location");
-    else section.link.removeAttribute("aria-current");
-  });
+    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= headerBottom + 40);
+  const nextLink = active?.link;
+
+  if (currentHeaderHeight !== headerBottom) {
+    root.style.setProperty("--header-height", headerBottom + "px");
+    currentHeaderHeight = headerBottom;
+  }
+  if (currentProgress !== progress) {
+    header.style.setProperty("--reading-progress", String(progress));
+    currentProgress = progress;
+  }
+  if (currentLink !== nextLink) {
+    currentLink?.removeAttribute("aria-current");
+    nextLink?.setAttribute("aria-current", "location");
+    currentLink = nextLink;
+  }
 }
 
 function scheduleNavigationUpdate() {
@@ -97,6 +116,7 @@ function scheduleNavigationUpdate() {
 
 window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
 window.addEventListener("resize", scheduleNavigationUpdate);
+window.addEventListener("hashchange", scheduleNavigationUpdate);
 if ("ResizeObserver" in window) {
   const observer = new ResizeObserver(scheduleNavigationUpdate);
   observer.observe(header);
