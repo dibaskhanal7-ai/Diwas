@@ -205,17 +205,42 @@ if ("IntersectionObserver" in window) {
     topLink.hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
   }).observe(document.querySelector("#home"));
 
-  const reveals = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      reveals.unobserve(target);
-      if (!reducedMotion.matches) {
-        target.animate([{ transform: "translateY(14px)" }, { transform: "translateY(0)" }], {
-          duration: 420,
-          easing: "ease-out",
+  if (!reducedMotion.matches && typeof Element.prototype.animate === "function") {
+    const activeReveals = new Set();
+    const reveals = new IntersectionObserver((entries, observer) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        if (reducedMotion.matches || target.contains(document.activeElement)) return;
+        if (target.matches(".career-map")) {
+          target.classList.add("is-drawing");
+          return;
+        }
+
+        const siblings = target.querySelectorAll(":scope > .career-stop, :scope > .credential-card, :scope > li");
+        const elements = siblings.length ? [...siblings].slice(0, 6) : [target];
+        elements.forEach((element, index) => {
+          const animation = element.animate(
+            [{ opacity: .72, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 320, delay: index * 24, easing: "ease-out", fill: "backwards" },
+          );
+          activeReveals.add(animation);
+          animation.finished.then(
+            () => activeReveals.delete(animation),
+            () => activeReveals.delete(animation),
+          );
         });
-      }
+      });
+    }, { threshold: .08 });
+
+    document.querySelectorAll(
+      "main .section > h2, .career-heading, .career-map, #toolkit .grid, #credentials .grid",
+    ).forEach((target) => reveals.observe(target));
+
+    reducedMotion.addEventListener("change", () => {
+      if (!reducedMotion.matches) return;
+      for (const animation of activeReveals) animation.cancel();
+      reveals.disconnect();
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll("main section > h2").forEach((heading) => reveals.observe(heading));
+  }
 }

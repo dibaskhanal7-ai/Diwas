@@ -378,7 +378,7 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   .career-card summary { grid-template-rows: auto auto minmax(2.7rem, auto) minmax(2.6rem, auto) auto; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .career-card { transition: transform 170ms ease, border-color 170ms ease; }
+  .career-card { transition: transform var(--motion-quick, 160ms) var(--ease-out, ease-out); }
   .career-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .career-arrow { transition: transform 170ms ease; }
 }
@@ -410,10 +410,9 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 .toolkit-detail { border-top: 1px solid var(--line); padding: .75rem 1.1rem 1rem; }
 .toolkit-detail p { margin: 0 0 .55rem; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .toolkit-card { transition: transform 170ms ease, border-color 170ms ease; }
+  .toolkit-card { transition: transform var(--motion-quick, 160ms) var(--ease-out, ease-out); }
   .toolkit-card:hover { transform: translateY(-3px); border-color: var(--toolkit-tint); }
   .toolkit-arrow, .toolkit-icon { transition: transform 170ms ease; }
-  .toolkit-card:hover .toolkit-icon { transform: rotate(-6deg); }
 }
 
 /* Credential cards */
@@ -440,10 +439,9 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 .credential-learnings[open] .credential-arrow { transform: rotate(180deg); }
 .credential-link { font-size: .875rem; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .credential-card { transition: transform 170ms ease, border-color 170ms ease; }
+  .credential-card { transition: transform var(--motion-quick, 160ms) var(--ease-out, ease-out); }
   .credential-card:hover { transform: translateY(-3px); border-color: var(--credential-tint); }
   .credential-logo img, .credential-arrow { transition: transform 200ms ease; }
-  .credential-card:hover .credential-logo img, .credential-card:focus-within .credential-logo img { transform: scale(1.045); }
 }
 
 /* Toolkit software logos */
@@ -468,7 +466,6 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .toolkit-logo img { transition: transform 180ms ease; }
-  .toolkit-card:hover .toolkit-logo img, .toolkit-card:focus-within .toolkit-logo img { transform: scale(1.07); }
 }
 
 /* Education */
@@ -676,3 +673,20 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes portfolio-hero-glow { from { opacity: .45; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .career-map.is-drawing::before {
+    transform-origin: top center;
+    animation: career-line-draw 450ms var(--ease-out, ease-out);
+  }
+}
+@media (min-width: 48rem) {
+  .career-map.is-drawing::before { transform-origin: left center; }
+}
+@keyframes career-line-draw {
+  from { scale: var(--career-line-start, 1 0); }
+  to { scale: 1; }
+}
+@media (min-width: 48rem) {
+  .career-map { --career-line-start: 0 1; }
+}
