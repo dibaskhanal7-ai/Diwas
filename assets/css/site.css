@@ -685,3 +685,20 @@ nav a[aria-current="location"] { color: var(--accent); text-decoration: underlin
     --button-end: #a3b1ff;
   }
 }
+
+.header .header-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  color: var(--text);
+  background: transparent;
+}
+.header .header-icon:hover { background: var(--surface); border-color: var(--line); }
+.header .icon-close, .header .icon-sun,
+#site-menu[aria-expanded="true"] .icon-menu, #theme[aria-pressed="true"] .icon-moon { display: none; }
+#site-menu[aria-expanded="true"] .icon-close, #theme[aria-pressed="true"] .icon-sun { display: block; }
