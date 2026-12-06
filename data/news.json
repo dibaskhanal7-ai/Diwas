@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T19:49:07.322Z",
+  "updatedAt": "2026-12-06T19:58:34.467Z",
   "stories": [
     {
       "region": "Nepal",
@@ -26,20 +26,20 @@
       "region": "India"
     },
     {
-      "region": "World markets",
-      "title": "Newmont Institutional Stake Value Rises to $84.17 Billion",
-      "link": "https://capitaldatawire.com/stories/newmont-institutional-stake-value-rises-to-84-17-billion",
+      "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
+      "link": "https://capitaldatawire.com/stories/raymond-james-raises-quarterly-dividend-11-1-to-60-cents",
       "source": "Capital Data Wire",
-      "publishedAt": "2026-12-06T12:58:26.000Z",
-      "snippet": "Newmont Corp's tracked institutional investors reported a combined stake value of $84.17 billion in 13F filings…"
+      "region": "World markets",
+      "publishedAt": "2026-12-06T12:26:31.000Z",
+      "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
     },
     {
-      "region": "World markets",
-      "title": "Unemployment Rate Falls to 4.00% in November",
-      "link": "https://capitaldatawire.com/stories/unemployment-rate-falls-to-4-00-in-november",
+      "title": "Iridium Raises Quarterly Dividend 6.7% to $0.16 a Share",
+      "link": "https://capitaldatawire.com/stories/iridium-raises-quarterly-dividend-6-7-to-0-16-a-share",
       "source": "Capital Data Wire",
-      "publishedAt": "2026-12-05T12:18:43.000Z",
-      "snippet": "The U.S. unemployment rate fell to 4.00% in November 2026, down from 4.10% in October 2026."
+      "region": "World markets",
+      "publishedAt": "2026-12-05T15:51:10.000Z",
+      "snippet": "Iridium Communications Inc. declared a regular quarterly dividend of $0.16 per share, up from $0.15 per share, to be paid Dec. 31, 2026.…"
     }
   ]
 }
