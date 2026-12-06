@@ -2,7 +2,37 @@
   const hero = document.querySelector(".finance-hero");
   const portrait = hero?.querySelector(".hero-portrait");
   const signoff = hero?.querySelector(".hero-signoff p");
-  if (!portrait || !signoff) return;
+  const topics = hero?.querySelector(".hero-focus");
+  if (!portrait || !signoff || !topics) return;
+
+  function ticker(lane, group) {
+    const track = document.createElement("div");
+    track.className = "hero-ticker-track";
+    group.classList.add("hero-ticker-group");
+    const copy = group.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(group, copy);
+    lane.classList.add("hero-ticker");
+    lane.append(track);
+  }
+
+  const topicsLane = document.createElement("div");
+  topicsLane.className = "hero-topics-lane";
+  topics.before(topicsLane);
+  ticker(topicsLane, topics);
+
+  const phrases = signoff.textContent.trim().split(/(?<=\.)\s+/);
+  const mottoLane = document.createElement("div");
+  mottoLane.className = "hero-motto-lane";
+  const motto = signoff.cloneNode(false);
+  motto.className = "hero-mantra";
+  phrases.forEach((phrase) => {
+    const item = document.createElement("span");
+    item.textContent = phrase;
+    motto.append(item, " ");
+  });
+  signoff.replaceWith(mottoLane);
+  ticker(mottoLane, motto);
 
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -13,30 +43,12 @@
   portrait.prepend(canvas);
   portrait.classList.add("has-network");
 
-  const phrases = signoff.textContent.trim().split(/(?<=\.)\s+/);
-  const track = document.createElement("span");
-  track.className = "hero-mantra";
-  phrases.forEach((phrase) => {
-    const wordmark = document.createElement("span");
-    wordmark.textContent = phrase;
-    track.append(wordmark);
-  });
-  signoff.replaceChildren(track);
-
-  const control = document.createElement("button");
-  control.type = "button";
-  control.className = "hero-motion-toggle";
-  control.textContent = "Pause animation";
-  control.setAttribute("aria-pressed", "false");
-  signoff.after(control);
-
   // Normalized coordinates keep the same composition at every portrait size.
   const anchors = [[.09,.22],[.23,.06],[.57,.1],[.82,.18],[.95,.35],[.91,.61],[.73,.88],[.48,.94],[.18,.81],[.06,.58],[.32,.69],[.69,.45]];
   const edges = [[0,1],[0,3],[0,9],[1,2],[2,3],[2,11],[3,4],[3,11],[4,5],[5,6],[5,11],[6,7],[6,10],[7,8],[8,9],[8,10],[9,10],[10,11]];
   const colors = ["#138694", "#cf6b68", "#5751aa"];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(any-pointer: fine)");
-  let paused = false;
   let onscreen = true;
   let frame = 0;
   let elapsed = 0;
@@ -82,9 +94,8 @@
   function sync() {
     cancelAnimationFrame(frame);
     lastTime = 0;
-    const stop = paused || reducedMotion.matches || document.hidden || !onscreen;
+    const stop = reducedMotion.matches || document.hidden || !onscreen;
     hero.classList.toggle("hero-motion-paused", stop);
-    control.hidden = reducedMotion.matches;
     if (stop) {
       pointerX = 0;
       pointerY = 0;
@@ -105,11 +116,6 @@
     draw();
   }
 
-  control.addEventListener("click", () => {
-    paused = !paused;
-    control.setAttribute("aria-pressed", String(paused));
-    sync();
-  });
   portrait.addEventListener("pointermove", (event) => {
     if (paused || reducedMotion.matches || !finePointer.matches || event.pointerType !== "mouse") return;
     const bounds = portrait.getBoundingClientRect();
