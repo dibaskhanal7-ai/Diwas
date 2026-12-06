@@ -37,7 +37,7 @@ async function loadQuote() {
       import("@sparticuz/chromium"), import("puppeteer-core"),
     ]);
     browser = await puppeteer.launch({
-      args: chromium.args,
+      args: [...chromium.args, "--disable-http2"],
       executablePath: await chromium.executablePath(),
       headless: "shell",
       timeout: 12000,
