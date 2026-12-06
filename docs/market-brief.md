@@ -1,0 +1,9 @@
+# Market Brief feeds
+
+The updater checks the official WeNepal Economy and NEPSE & Markets RSS feeds and the Reserve Bank of India press-release RSS feed, plus the Global Voices Nepal RSS feed. The two WeNepal feeds share a two-item cap. Links stay on the publisher's own site. Finance relevance is scored from the feed headline and excerpt, with publication time breaking ties and weighting the last 48 hours.
+
+- [WeNepal feed directory](https://wenepal.com/feeds) and [reuse policy](https://wenepal.com/acceptable-use)
+- [Global Voices reuse policy](https://globalvoices.org/about/global-voices-attribution-policy/)
+- [RBI feed directory](https://rbi.org.in/Scripts/rss.aspx) and [reuse policy](https://www.rbi.org.in/scripts/Disclaimer.aspx)
+
+Run `node scripts/update-market-brief.mjs` to refresh locally. Failed enabled feeds and runs with no recent matches preserve the previous snapshot. The workflow uses the repository token for its commit and explicitly dispatches the existing Pages deployment on change.

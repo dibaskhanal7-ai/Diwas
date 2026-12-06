@@ -1,0 +1,17 @@
+.market-brief {
+  margin-block-start: clamp(1.5rem, 4vw, 2.75rem);
+  padding-block-start: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.market-brief h3 { margin: 0 0 .25rem; }
+.market-brief-meta, .market-brief-snippet, .market-brief-empty {
+  margin: .2rem 0 0;
+  color: var(--muted);
+}
+.market-brief-meta { font-size: .82rem; }
+.market-brief-meta time { font-variant-numeric: tabular-nums; }
+.market-brief-list { margin: .7rem 0 0; padding: 0; list-style: none; }
+.market-brief-list li { padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.market-brief-list li:last-child { border-bottom: 0; padding-block-end: 0; }
+.market-brief-list a { font-weight: 650; overflow-wrap: anywhere; }
+.market-brief-snippet { font-size: .9rem; }

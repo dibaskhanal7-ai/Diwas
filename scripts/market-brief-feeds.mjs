@@ -1,0 +1,154 @@
+import { readFile, rename, writeFile } from "node:fs/promises";
+
+const sources = [
+  {
+    name: "Global Voices", host: "globalvoices.org",
+    urls: ["https://globalvoices.org/-/world/south-asia/nepal/feed/"],
+    license: "https://creativecommons.org/licenses/by/3.0/",
+  },
+  {
+    name: "WeNepal", host: "wenepal.com",
+    urls: ["https://wenepal.com/feeds/economy.xml", "https://wenepal.com/feeds/nepse.xml"],
+    // https://wenepal.com/acceptable-use permits attributed short extracts and feed headlines.
+  },
+  {
+    name: "Reserve Bank of India", host: "rbi.org.in",
+    urls: ["https://rbi.org.in/pressreleases_rss.xml"],
+    defaultOffset: " +0530",
+    // https://www.rbi.org.in/scripts/Disclaimer.aspx permits accurately attributed first-party material.
+  },
+];
+
+const hour = 3600000;
+const keywords = [
+  /\b(?:NEPSE|SEBON|RBI|Sensex|Nifty|IPO|SEBI)\b/i,
+  /\b(?:Nepal Rastra Bank|Reserve Bank of India|equity research|corporate finance)\b/i,
+  /\b(?:M&A|mergers?|acquisitions?|valuation|bank(?:s|ing)?|interest rates?|monetary policy)\b/i,
+  /\b(?:stock market|equities|shares|securities|bonds?|earnings|market capitalisation|dividends?)\b/i,
+  /नेप्से|सेबोन|राष्ट्र बैंक|शेयर बजार|मौद्रिक नीति/u,
+];
+const entities = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…",
+};
+function decode(value) {
+  return value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (original, entity) => {
+    if (entity[0] !== "#") return entities[entity.toLowerCase()] ?? original;
+    const hex = entity[1].toLowerCase() === "x";
+    const code = Number.parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : original;
+  });
+}
+function field(item, name) {
+  const expression = new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i");
+  const value = item.match(expression)?.[1]?.trim() ?? "";
+  return value.startsWith("<![CDATA[") && value.endsWith("]]>") ? value.slice(9, -3) : decode(value);
+}
+function plain(value) {
+  return decode(value.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<!--[\s\S]*?-->|<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+}
+function excerpt(value) {
+  const text = Array.from(plain(value));
+  if (text.length <= 140) return text.join("");
+  return text.slice(0, 139).join("").replace(/\s+\S*$/, "").trimEnd() + "…";
+}
+function articleUrl(value, host) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password ||
+        (url.hostname !== host && url.hostname !== "www." + host)) return;
+    url.hash = "";
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(?:utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+    }
+    url.searchParams.sort();
+    return url.href;
+  } catch {
+    return;
+  }
+}
+export function parseFeed(xml, source) {
+  if (!/<rss\b/i.test(xml) || !/<channel\b/i.test(xml) || !/<\/rss>\s*$/i.test(xml) || /<!DOCTYPE/i.test(xml)) {
+    throw new Error("Invalid RSS document");
+  }
+  // Mask CDATA while finding item boundaries, then read fields from the original XML.
+  const structuralXml = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, match => " ".repeat(match.length));
+  const entries = [...structuralXml.matchAll(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi)];
+  if (!entries.length) throw new Error("RSS feed has no item records");
+  return entries.flatMap(entry => {
+    const item = xml.slice(entry.index, entry.index + entry[0].length);
+    const title = plain(field(item, "title"));
+    const link = articleUrl(field(item, "link"), source.host);
+    const date = field(item, "pubDate");
+    const hasZone = /(?:Z|GMT|UTC|[+-]\d{4}|[+-]\d{2}:\d{2})$/i.test(date);
+    const published = date && (hasZone || source.defaultOffset)
+      ? Date.parse(date + (hasZone ? "" : source.defaultOffset)) : NaN;
+    const snippet = excerpt(field(item, "description"));
+    const author = plain(field(item, "dc:creator"));
+    if (source.license && !author) return [];
+    if (!title || !link || !snippet || !Number.isFinite(published)) return [];
+    return [{ title, link, source: source.name, publishedAt: new Date(published).toISOString(), snippet,
+      ...(author && { author }), ...(source.license && { license: source.license }),
+    }];
+  });
+}
+
+export function rankStories(stories, now) {
+  const normalize = title => title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+  const score = ({ title, snippet, publishedAt }) => {
+    const relevance = keywords.reduce((total, pattern) => total + (pattern.test(title) ? 3 : pattern.test(snippet) ? 1 : 0), 0);
+    const age = (now - Date.parse(publishedAt)) / hour;
+    return relevance && age >= 0 && age <= 48 ? relevance + (48 - age) / 12 : 0;
+  };
+  const ranked = stories.map(story => ({ story, score: score(story) })).filter(item => item.score)
+    .sort((a, b) => b.score - a.score || b.story.publishedAt.localeCompare(a.story.publishedAt));
+  const links = new Set();
+  const titles = new Set();
+  const counts = new Map();
+  const result = [];
+  for (const { story } of ranked) {
+    const title = normalize(story.title);
+    const count = counts.get(story.source) ?? 0;
+    if (links.has(story.link) || titles.has(title) || count >= 2) continue;
+    links.add(story.link);
+    titles.add(title);
+    counts.set(story.source, count + 1);
+    result.push(story);
+    if (result.length === 5) break;
+  }
+  return result;
+}
+
+async function fetchFeed(url, source) {
+  const response = await fetch(url, {
+    headers: { Accept: "application/rss+xml, text/xml;q=0.9, application/xml;q=0.8" },
+    signal: AbortSignal.timeout(18000),
+  });
+  if (!response.ok) throw new Error(source.name + " returned HTTP " + response.status);
+  const stories = parseFeed(await response.text(), source);
+  if (!stories.length) throw new Error(source.name + " has no usable RSS entries");
+  console.log(source.name + ": " + stories.length + " usable entries from " + url);
+  return stories;
+}
+
+export async function refreshBrief(now = Date.now()) {
+  const results = await Promise.allSettled(sources.flatMap(source =>
+    source.urls.map(url => fetchFeed(url, source))
+  ));
+  const failures = results.filter(result => result.status === "rejected");
+  if (failures.length) {
+    throw new AggregateError(failures.map(result => result.reason), "Feed check failed; keeping the previous Market Brief");
+  }
+  const stories = rankStories(results.flatMap(result => result.value), now);
+  if (!stories.length) {
+    console.log("No qualifying stories in the past 48 hours; keeping the previous Market Brief");
+    return;
+  }
+  const output = new URL("../data/news.json", import.meta.url);
+  const previous = JSON.parse(await readFile(output, "utf8"));
+  if (JSON.stringify(previous.stories) === JSON.stringify(stories)) return;
+  const temporary = new URL("../data/news.json.tmp", import.meta.url);
+  await writeFile(temporary, JSON.stringify({ updatedAt: new Date(now).toISOString(), stories }, null, 2) + "\n");
+  await rename(temporary, output);
+}

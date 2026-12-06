@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
+import { renderMarketBrief } from "./market-brief-render.mjs";
 
 // Pages reports HTTP until the custom domain certificate is ready.
 const siteUrl = process.env.SITE_URL?.replace(/^http:\/\//, "https://").replace(/\/+$/, "");
@@ -9,6 +10,7 @@ if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteU
 
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
+const news = JSON.parse(await readFile("data/news.json", "utf8"));
 const yahooCloses = JSON.parse(await readFile("data/yahoo-last-close.json", "utf8"));
 const nepseClose = JSON.parse(await readFile("data/nepse-last-close.json", "utf8"));
 const marketCloses = { NEPSE: { ...nepseClose, label: "NEPSE", value: nepseClose.index }, ...yahooCloses };
@@ -41,6 +43,7 @@ await mkdir(output);
 await cp("assets", output + "/assets", { recursive: true });
 await mkdir(output + "/data");
 await cp("data/nepse-last-close.json", output + "/data/nepse-last-close.json");
+await cp("data/news.json", output + "/data/news.json");
 await cp(".nojekyll", output + "/.nojekyll");
 await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
@@ -53,6 +56,7 @@ for (const page of pages) {
     if (!block?.startsWith('<section id="' + id + '"')) {
       throw new Error("Portfolio section is missing its matching id: " + id);
     }
+    if (id === "research") return block.replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news) + "\n      " + ends);
     return block;
   }).join("\n      ") : "";
   const navLinks = isPortfolio ? portfolioSections.filter(({ label }) => label).map(({ id, label }) =>
