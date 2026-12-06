@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:22:07.109Z",
+  "updatedAt": "2026-12-06T21:50:15.570Z",
   "yahooCheckedOn": "2026-12-06",
   "stories": [
     {
@@ -58,11 +58,11 @@
       "publishedAt": "2026-12-04T13:50:00.000Z"
     },
     {
-      "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64129",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-04T13:35:00.000Z"
+      "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+      "source": "Federal Reserve",
+      "region": "United States",
+      "publishedAt": "2026-12-01T21:00:00.000Z"
     }
   ]
 }
