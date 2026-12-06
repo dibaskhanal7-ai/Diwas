@@ -1,2 +1,5 @@
 /content/
 /_site/
+/.env
+/.env.*
+!/.env.example
