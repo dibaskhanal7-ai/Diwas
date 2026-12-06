@@ -110,7 +110,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 {
   const role = document.querySelector("#hero-role");
   const line = role.closest(".hero-roles");
-  const phrases = [role.textContent, "a learner.", "an explorer."];
+  const phrases = [role.textContent.replace(/\.$/, ""), "a learner", "an explorer"];
   let timer;
   let index = 0;
 

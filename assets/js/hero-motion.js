@@ -28,7 +28,7 @@
   motto.className = "hero-mantra";
   phrases.forEach((phrase) => {
     const item = document.createElement("span");
-    item.textContent = phrase;
+    item.textContent = phrase.replace(/\.$/, "");
     motto.append(item, " ");
   });
   signoff.replaceWith(mottoLane);
