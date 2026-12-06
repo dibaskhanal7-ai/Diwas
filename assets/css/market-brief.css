@@ -15,3 +15,108 @@
 .market-brief-list li:last-child { border-bottom: 0; padding-block-end: 0; }
 .market-brief-list a { font-weight: 650; overflow-wrap: anywhere; }
 .market-brief-snippet { font-size: .9rem; }
+
+.policy-heading {
+  margin: 1rem 0 .55rem;
+  font-size: 1rem;
+  scroll-margin-top: 6rem;
+}
+.policy-rates, .policy-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.policy-rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+.policy-rate {
+  box-sizing: border-box;
+  padding: .7rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+}
+.policy-rate[data-policy-rate="FED"] { grid-column: 1 / -1; }
+.policy-rate[data-policy-selected] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.policy-bank {
+  display: inline-block;
+  padding: .1rem .38rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.policy-bank-name, .policy-rate-label {
+  color: var(--muted);
+  font-size: .8rem;
+}
+.policy-rate-label { margin-top: .4rem; }
+.policy-rate-value {
+  display: block;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.policy-calendar {
+  margin-top: 1.25rem;
+  padding-top: .2rem;
+  border-top: 1px solid var(--line);
+}
+.policy-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .45rem;
+}
+.policy-filters button {
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: .45rem .55rem;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.policy-events-scroll {
+  max-height: min(65vh, 32rem);
+  overflow-y: auto;
+  margin-top: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+}
+.policy-event {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.policy-event:last-child { border-bottom: 0; }
+.policy-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .5rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.policy-event-title { margin-top: .25rem; font-weight: 650; }
+.policy-event-status {
+  margin-inline-start: auto;
+  font-size: .75rem;
+  font-weight: 650;
+}
+.policy-event-status[data-policy-status="Upcoming"] { color: var(--accent); }
+.policy-top {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .3rem;
+  margin-top: .25rem;
+  font-weight: 650;
+}
+@media (min-width: 40rem) {
+  .policy-rates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .policy-rate[data-policy-rate="FED"] { grid-column: auto; }
+}
