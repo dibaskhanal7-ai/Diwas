@@ -1,6 +1,6 @@
 # Market Brief feeds
 
-The updater checks the official WeNepal Economy and NEPSE & Markets RSS feeds and the Reserve Bank of India press-release RSS feed, plus the Global Voices Nepal RSS feed. The two WeNepal feeds share a two-item cap. Links stay on the publisher's own site. Finance relevance is scored from the feed headline and excerpt, with publication time breaking ties and weighting the last 48 hours.
+The updater checks the official WeNepal Economy and NEPSE & Markets RSS feeds and the Reserve Bank of India press-release RSS feed, plus Global Voices Nepal and Capital Data Wire’s main finance RSS feed. The brief assigns two slots to Nepal, one to India, and two to world markets. When recent coverage is limited, the most recent published selection for that region remains available with the original publication dates. The two WeNepal feeds share a two-item cap. Links stay on the publisher's own site. Finance relevance is scored from the feed headline and excerpt, with publication time breaking ties and weighting the last 48 hours.
 
 - [WeNepal feed directory](https://wenepal.com/feeds) and [reuse policy](https://wenepal.com/acceptable-use)
 - [Global Voices reuse policy](https://globalvoices.org/about/global-voices-attribution-policy/)

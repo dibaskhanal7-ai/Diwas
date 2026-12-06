@@ -2,17 +2,22 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 
 const sources = [
   {
-    name: "Global Voices", host: "globalvoices.org",
+    name: "Capital Data Wire", host: "capitaldatawire.com", region: "World markets",
+    urls: ["https://capitaldatawire.com/feeds/main.rss"],
+    // https://capitaldatawire.com/for-publishers permits attributed excerpts.
+  },
+  {
+    name: "Global Voices", host: "globalvoices.org", region: "Nepal",
     urls: ["https://globalvoices.org/-/world/south-asia/nepal/feed/"],
     license: "https://creativecommons.org/licenses/by/3.0/",
   },
   {
-    name: "WeNepal", host: "wenepal.com",
+    name: "WeNepal", host: "wenepal.com", region: "Nepal",
     urls: ["https://wenepal.com/feeds/economy.xml", "https://wenepal.com/feeds/nepse.xml"],
     // https://wenepal.com/acceptable-use permits attributed short extracts and feed headlines.
   },
   {
-    name: "Reserve Bank of India", host: "rbi.org.in",
+    name: "Reserve Bank of India", host: "rbi.org.in", region: "India",
     urls: ["https://rbi.org.in/pressreleases_rss.xml"],
     defaultOffset: " +0530",
     // https://www.rbi.org.in/scripts/Disclaimer.aspx permits accurately attributed first-party material.
@@ -25,6 +30,7 @@ const keywords = [
   /\b(?:Nepal Rastra Bank|Reserve Bank of India|equity research|corporate finance)\b/i,
   /\b(?:M&A|mergers?|acquisitions?|valuation|bank(?:s|ing)?|interest rates?|monetary policy)\b/i,
   /\b(?:stock market|equities|shares|securities|bonds?|earnings|market capitalisation|dividends?)\b/i,
+  /\b(?:treasur(?:y|ies)|inflation|unemployment rate|stock|dividends?|institutional stake|yields?|markets?)\b/i,
   /नेप्से|सेबोन|राष्ट्र बैंक|शेयर बजार|मौद्रिक नीति/u,
 ];
 const entities = {
@@ -88,13 +94,13 @@ export function parseFeed(xml, source) {
     const author = plain(field(item, "dc:creator"));
     if (source.license && !author) return [];
     if (!title || !link || !snippet || !Number.isFinite(published)) return [];
-    return [{ title, link, source: source.name, publishedAt: new Date(published).toISOString(), snippet,
+    return [{ title, link, source: source.name, region: source.region, publishedAt: new Date(published).toISOString(), snippet,
       ...(author && { author }), ...(source.license && { license: source.license }),
     }];
   });
 }
 
-export function rankStories(stories, now) {
+export function rankStories(stories, now, limit = 5) {
   const normalize = title => title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
   const score = ({ title, snippet, publishedAt }) => {
     const relevance = keywords.reduce((total, pattern) => total + (pattern.test(title) ? 3 : pattern.test(snippet) ? 1 : 0), 0);
@@ -115,7 +121,7 @@ export function rankStories(stories, now) {
     titles.add(title);
     counts.set(story.source, count + 1);
     result.push(story);
-    if (result.length === 5) break;
+    if (result.length === limit) break;
   }
   return result;
 }
@@ -132,6 +138,25 @@ async function fetchFeed(url, source) {
   return stories;
 }
 
+const regionSlots = [["Nepal", 2], ["India", 1], ["World markets", 2]];
+const nepaliFinance = /\b(?:NEPSE|SEBON|NRB|Nepal(?:i)?|Kathmandu|Biratnagar|Rastra Bank|per tola)\b|नेपाल|नेप्से|सेबोन|राष्ट्र बैंक/iu;
+
+export function selectBrief(stories, previous, now) {
+  return regionSlots.flatMap(([region, limit]) => {
+    const candidates = stories.filter(story => story.region === region &&
+      (region !== "Nepal" || nepaliFinance.test(story.title + " " + story.snippet)));
+    const fresh = rankStories(candidates, now, limit);
+    const completed = [...fresh];
+    for (const story of previous.filter(item => item.region === region)) {
+      if (completed.length === limit) break;
+      if (completed.some(item => item.link === story.link || item.title === story.title) ||
+          completed.filter(item => item.source === story.source).length >= 2) continue;
+      completed.push(story);
+    }
+    return completed;
+  });
+}
+
 export async function refreshBrief(now = Date.now()) {
   const results = await Promise.allSettled(sources.flatMap(source =>
     source.urls.map(url => fetchFeed(url, source))
@@ -140,13 +165,13 @@ export async function refreshBrief(now = Date.now()) {
   if (failures.length) {
     throw new AggregateError(failures.map(result => result.reason), "Feed check failed; keeping the previous Market Brief");
   }
-  const stories = rankStories(results.flatMap(result => result.value), now);
-  if (!stories.length) {
-    console.log("No qualifying stories in the past 48 hours; keeping the previous Market Brief");
-    return;
-  }
   const output = new URL("../data/news.json", import.meta.url);
   const previous = JSON.parse(await readFile(output, "utf8"));
+  const stories = selectBrief(results.flatMap(result => result.value), previous.stories, now);
+  if (stories.length < 5) {
+    console.log("Not enough qualifying regional stories; keeping the previous Market Brief");
+    return;
+  }
   if (JSON.stringify(previous.stories) === JSON.stringify(stories)) return;
   const temporary = new URL("../data/news.json.tmp", import.meta.url);
   await writeFile(temporary, JSON.stringify({ updatedAt: new Date(now).toISOString(), stories }, null, 2) + "\n");

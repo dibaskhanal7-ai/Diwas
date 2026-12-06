@@ -1,19 +1,45 @@
 {
-  "updatedAt": "2026-12-06T19:43:18.589Z",
+  "updatedAt": "2026-12-06T19:49:07.322Z",
   "stories": [
+    {
+      "region": "Nepal",
+      "title": "Finance Minister urges Indian investors to put funds in Nepal",
+      "link": "https://wenepal.com/article/finance-minister-urges-indian-investors-to-put-funds-in-nepal-20261123",
+      "source": "WeNepal",
+      "publishedAt": "2026-11-23T00:39:48.000Z",
+      "snippet": "The appeal was made to business figures from India, inviting them to commit capital without hesitation."
+    },
+    {
+      "region": "Nepal",
+      "title": "NEPSE drops 27.60 points over four-day trading week in Kathmandu",
+      "link": "https://wenepal.com/article/nepse-drops-27-60-points-over-four-day-trading-week-in-kathmandu-20261121",
+      "source": "WeNepal",
+      "publishedAt": "2026-11-21T22:31:56.000Z",
+      "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
+    },
     {
       "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
       "source": "Reserve Bank of India",
       "publishedAt": "2026-12-04T13:50:00.000Z",
-      "snippet": "The extant regulatory framework for banks covers the issuance of debt capital instruments for regulatory capital purposes and Long Term…"
+      "snippet": "The extant regulatory framework for banks covers the issuance of debt capital instruments for regulatory capital purposes and Long Term…",
+      "region": "India"
     },
     {
-      "title": "Auction of State Government Securities",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64131",
-      "source": "Reserve Bank of India",
-      "publishedAt": "2026-12-04T13:45:00.000Z",
-      "snippet": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹31,960 Crore (Face Value)."
+      "region": "World markets",
+      "title": "Newmont Institutional Stake Value Rises to $84.17 Billion",
+      "link": "https://capitaldatawire.com/stories/newmont-institutional-stake-value-rises-to-84-17-billion",
+      "source": "Capital Data Wire",
+      "publishedAt": "2026-12-06T12:58:26.000Z",
+      "snippet": "Newmont Corp's tracked institutional investors reported a combined stake value of $84.17 billion in 13F filings…"
+    },
+    {
+      "region": "World markets",
+      "title": "Unemployment Rate Falls to 4.00% in November",
+      "link": "https://capitaldatawire.com/stories/unemployment-rate-falls-to-4-00-in-november",
+      "source": "Capital Data Wire",
+      "publishedAt": "2026-12-05T12:18:43.000Z",
+      "snippet": "The U.S. unemployment rate fell to 4.00% in November 2026, down from 4.10% in October 2026."
     }
   ]
 }

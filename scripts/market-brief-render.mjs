@@ -18,16 +18,16 @@ export function renderMarketBrief({ updatedAt, stories }) {
     if (url.protocol !== "https:" || url.username || url.password) throw new Error("Invalid Market Brief story URL");
     const publishedAt = escape(story.publishedAt);
     const publishedDate = day.format(new Date(story.publishedAt));
-    const credit = escape(story.source) + (story.author ? " · " + escape(story.author) : "");
+    const credit = (story.region ? escape(story.region) + " · " : "") + escape(story.source) + (story.author ? " · " + escape(story.author) : "");
     const license = story.license === "https://creativecommons.org/licenses/by/3.0/"
       ? ' · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · Excerpt'
       : "";
     return '            <li><a href="' + escape(url.href) + '" target="_blank" rel="noopener noreferrer">'
       + escape(story.title) + '</a><p class="market-brief-meta">' + credit + license
       + ' · <time datetime="' + publishedAt + '" title="' + publishedDate + '" data-market-brief-age>' + escape(age(story.publishedAt))
-      + '</time></p><p class="market-brief-snippet">' + escape(story.snippet) + '</p></li>';
+      + '</time> · ' + publishedDate + '</p><p class="market-brief-snippet">' + escape(story.snippet) + '</p></li>';
   }).join("\n");
-  const isOlderBrief = stories.length > 0 && stories.every(story => Date.now() - Date.parse(story.publishedAt) > 48 * 3600000);
+  const isOlderBrief = stories.some(story => Date.now() - Date.parse(story.publishedAt) > 48 * 3600000);
   const date = updatedAt
     ? ' · Last updated <time datetime="' + escape(updatedAt) + '">' + day.format(new Date(updatedAt)) + '</time>'
     : ' · Awaiting first update';
@@ -35,7 +35,7 @@ export function renderMarketBrief({ updatedAt, stories }) {
     '<section class="market-brief" aria-labelledby="market-brief-title">',
     '          <h3 id="market-brief-title">Market Brief</h3>',
     '          <p class="market-brief-meta">Updated daily · Links go to the original publishers' + date + '</p>',
-    ...(isOlderBrief ? ['          <p class="market-brief-meta">Latest available stories · Published more than 48 hours ago</p>'] : []),
+    ...(isOlderBrief ? ['          <p class="market-brief-meta">Some markets are showing their latest available stories. See each publication date.</p>'] : []),
     rows ? '          <ol class="market-brief-list">\n' + rows + '\n          </ol>'
       : '          <p class="market-brief-empty">No recent stories available.</p>',
     '        </section>',
