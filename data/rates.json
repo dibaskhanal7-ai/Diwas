@@ -8,5 +8,11 @@
     "percent": 6.00,
     "asOf": "2026-12-04",
     "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+  },
+  "FED": {
+    "lowerPercent": 3.75,
+    "upperPercent": 4.00,
+    "asOf": "2026-10-28",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
   }
 }
