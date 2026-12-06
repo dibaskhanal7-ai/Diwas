@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { portfolioSections } from "./portfolio-sections.mjs";
 
 // Pages reports HTTP until the custom domain certificate is ready.
 const siteUrl = process.env.SITE_URL?.replace(/^http:\/\//, "https://").replace(/\/+$/, "");
@@ -46,8 +47,24 @@ await writeFile(output + "/assets/js/contact-details.js", "const contactDetails 
 for (const page of pages) {
   const template = (await readFile(page.file, "utf8")).replaceAll("<!-- market-close-items -->", marketItems);
   const blocks = portfolio.pages[page.file.replace(/\.html$/, "")];
-  const source = template.replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
+  const isPortfolio = page.file === "index.html";
+  const sectionMarkup = isPortfolio ? portfolioSections.map(({ id }) => {
+    const block = blocks[id];
+    if (!block?.startsWith('<section id="' + id + '"')) {
+      throw new Error("Portfolio section is missing its matching id: " + id);
+    }
+    return block;
+  }).join("\n      ") : "";
+  const navLinks = isPortfolio ? portfolioSections.filter(({ label }) => label).map(({ id, label }) =>
+    '<a href="#' + id + '">' + label + '</a>'
+  ).join("\n          ") : "";
+  const source = template.replace("<!-- portfolio-sections -->", sectionMarkup).replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
+    if (isPortfolio && key === "header") {
+      return blocks.header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) =>
+        open + "\n          " + navLinks + "\n        " + close
+      );
+    }
     return blocks[key];
   });
   const marker = "<!-- pages-metadata -->";
