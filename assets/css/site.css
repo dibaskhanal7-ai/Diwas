@@ -435,6 +435,10 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   max-height: 4.2rem;
   border-radius: 4px;
 }
+.credential-excel .credential-logo img {
+  max-height: 4.8rem;
+  border-radius: .35rem;
+}
 .credential-card h3, .credential-card .credential-issuer, .credential-card .credential-link { margin: 0; }
 .credential-issuer, .credential-learnings p { color: var(--muted); font-size: .875rem; }
 .credential-learnings { border-top: 1px solid var(--line); margin-top: .15rem; padding-top: .45rem; }
