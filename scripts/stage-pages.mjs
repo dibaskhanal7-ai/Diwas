@@ -1,6 +1,8 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
 import { renderMarketBrief } from "./market-brief-render.mjs";
+import quotes from "../lib/market-quotes.js";
+import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
 // Pages reports HTTP until the custom domain certificate is ready.
 const siteUrl = process.env.SITE_URL?.replace(/^http:\/\//, "https://").replace(/\/+$/, "");
@@ -11,26 +13,26 @@ if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteU
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
 const news = JSON.parse(await readFile("data/news.json", "utf8"));
-const yahooCloses = JSON.parse(await readFile("data/yahoo-last-close.json", "utf8"));
-const nepseClose = JSON.parse(await readFile("data/nepse-last-close.json", "utf8"));
-const marketCloses = { NEPSE: { ...nepseClose, label: "NEPSE", value: nepseClose.index }, ...yahooCloses };
-const marketNumber = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const marketChange = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
-const marketTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", dateStyle: "medium", timeStyle: "short" });
-const marketItems = Object.entries(marketCloses).map(([id, quote]) => {
-  const direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
-  const arrow = direction === "up" ? "▲ " : direction === "down" ? "▼ " : "";
-  const value = marketNumber.format(quote.value) + (id === "US10Y" ? "%" : "");
-  const movement = marketChange.format(quote.change) + (id === "US10Y" ? " pp" : "") + " (" + marketChange.format(quote.percent) + "%)";
-  const asOf = (id === "NEPSE" ? "Closed · Unofficial · as of " : "Yahoo Finance · as of ")
-    + marketTime.format(new Date(quote.asOf)) + " NPT";
-  const label = quote.label.replaceAll("&", "&amp;");
-  return '<li data-market="' + id + '" data-direction="' + direction + '" title="' + asOf + ' · Delayed" aria-label="' + label + ' ' + value + ' ' + movement + '. ' + asOf + ' · Delayed">'
-    + '<span class="markets-label">' + label + '</span> <span class="markets-separator">·</span> '
-    + '<span class="markets-value">' + value + '</span> <span class="markets-separator">·</span> '
-    + '<span class="markets-change"><span class="markets-arrow" aria-hidden="true">' + arrow + '</span><span class="markets-movement">' + movement + '</span></span>'
-    + ' <small class="markets-delayed">delayed</small></li>';
-}).join("");
+const { marketCloses } = quotes;
+const marketNow = Date.now();
+const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
+const escapeHtml = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const markets = Object.entries(marketCloses).map(([id, quote]) => ({ id, quote, ...quoteDisplay(quote, marketNow) }));
+const shortLabels = { BRENT: "Brent", US10Y: "US 10Y" };
+const marketItems = markets.map(({ id, quote, direction, arrow, price, movement, state, detail }) =>
+  '<li data-market="' + id + '" data-direction="' + direction + '" class="is-stale" title="' + escapeHtml(detail) + '">' +
+  '<span class="markets-label">' + escapeHtml(quote.label) + '</span>' +
+  (shortLabels[id] ? '<span class="markets-label-short">' + shortLabels[id] + '</span>' : '') +
+  '<span class="markets-separator">·</span>' +
+  '<span class="markets-value">' + price + '</span><span class="markets-separator">·</span>' +
+  '<span class="markets-change"><span class="markets-arrow">' + arrow + ' </span>' +
+  '<span class="markets-movement">' + movement + '</span></span>' +
+  '<small class="markets-quote-state">' + state + '</small></li>'
+).join("");
+const marketSummary = markets.map(({ quote, price, movement, detail }) =>
+  '<li>' + escapeHtml(quote.label + ' ' + price + ', ' + movement + '. ' + detail) + '</li>'
+).join("");
 const contactParts = Object.fromEntries(
   Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
 );
@@ -48,7 +50,12 @@ await cp(".nojekyll", output + "/.nojekyll");
 await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
 for (const page of pages) {
-  const template = (await readFile(page.file, "utf8")).replaceAll("<!-- market-close-items -->", marketItems);
+  const template = (await readFile(page.file, "utf8"))
+    .replaceAll("<!-- market-close-items -->", marketItems)
+    .replace("<!-- market-close-summary -->", marketSummary)
+    .replace("<!-- market-status -->", escapeHtml(marketStatus.label))
+    .replace("<!-- market-timing -->", escapeHtml(marketStatus.detail))
+    .replace("<!-- market-close-data -->", JSON.stringify(marketCloses).replaceAll("<", "\u003c"));
   const blocks = portfolio.pages[page.file.replace(/\.html$/, "")];
   const isPortfolio = page.file === "index.html";
   const sectionMarkup = isPortfolio ? portfolioSections.map(({ id }) => {
