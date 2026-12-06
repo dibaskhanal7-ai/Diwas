@@ -425,12 +425,11 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   display: grid;
   place-items: center;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  width: 100%;
-  max-width: 15rem;
-  aspect-ratio: 2 / 1;
-  padding: .5rem;
+  width: min(100%, 10rem);
+  height: 4.2rem;
+  padding: .35rem;
   border: 1px solid var(--line);
-  border-radius: .65rem;
+  border-radius: .55rem;
   background: #fff;
 }
 .credential-logo img {
