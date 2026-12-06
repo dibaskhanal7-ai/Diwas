@@ -37,14 +37,32 @@
 const header = document.querySelector(".header");
 const menu = document.querySelector("#site-menu");
 const siteLinks = document.querySelector("#site-links");
+const hubNav = siteLinks?.querySelector(".hub-nav");
 const compact = window.matchMedia("(max-width: 48rem)");
 const sectionLinks = [...document.querySelectorAll("#site-links a, .case-contents a")]
+  .filter(link => link.pathname === location.pathname && link.hash && !link.closest(".hub-nav"))
   .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
   .filter(({ target }) => target);
 
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   siteLinks.hidden = compact.matches && !open;
+  if (!open && hubNav) hubNav.open = false;
+}
+
+if (hubNav) {
+  document.addEventListener("click", event => {
+    if (!hubNav.contains(event.target)) hubNav.open = false;
+  });
+  hubNav.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !hubNav.open) return;
+    event.stopPropagation();
+    hubNav.open = false;
+    hubNav.querySelector("summary").focus();
+  });
+  hubNav.addEventListener("click", event => {
+    if (event.target.closest("a")) hubNav.open = false;
+  });
 }
 
 if (menu && siteLinks) {
