@@ -453,6 +453,7 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
 }
 .toolkit-logo {
   display: block;
+  padding: .4rem;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: .7rem;
