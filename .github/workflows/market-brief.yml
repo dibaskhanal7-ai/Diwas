@@ -17,7 +17,7 @@ jobs:
   update:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,17 +27,34 @@ jobs:
         env:
           NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
         run: node scripts/update-market-brief.mjs
-      - name: Refresh the official FOMC calendar
+      - name: Refresh official central bank calendars
         continue-on-error: true
         run: node scripts/update-fed-calendar.mjs
+      - name: Install the NEPSE verifier
+        continue-on-error: true
+        run: npm ci --no-audit --no-fund
+      - name: Refresh Finance Hub data
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          MARKET_SYMBOL_NIFTY: ${{ vars.MARKET_SYMBOL_NIFTY }}
+          MARKET_SYMBOL_SENSEX: ${{ vars.MARKET_SYMBOL_SENSEX }}
+          MARKET_SYMBOL_GOLD: ${{ vars.MARKET_SYMBOL_GOLD }}
+          MARKET_SYMBOL_SP500: ${{ vars.MARKET_SYMBOL_SP500 }}
+          MARKET_SYMBOL_NASDAQ: ${{ vars.MARKET_SYMBOL_NASDAQ }}
+          MARKET_SYMBOL_DXY: ${{ vars.MARKET_SYMBOL_DXY }}
+          MARKET_SYMBOL_IN10: ${{ vars.MARKET_SYMBOL_IN10 }}
+          MARKET_SYMBOL_NP91: ${{ vars.MARKET_SYMBOL_NP91 }}
+        run: node scripts/update-finance-hub.mjs --verify-nepse
       - name: Commit the snapshots and refresh GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/news.json data/calendar.json; then exit 0; fi
+          if git diff --quiet -- data/news.json data/calendar.json data/finance-hub.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/news.json data/calendar.json
-          git commit -m "Refresh daily Market Brief and policy calendar"
+          git add -- data/news.json data/calendar.json data/finance-hub.json
+          git commit -m "Refresh daily Finance Hub and Market Brief data"
           git push
           gh workflow run pages.yml --ref "$GITHUB_REF_NAME"

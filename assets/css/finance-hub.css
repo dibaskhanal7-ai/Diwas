@@ -1,0 +1,113 @@
+.hub-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.hub-nav { position: relative; }
+.header:has(.hub-nav) { z-index: 3; }
+.hub-nav summary { min-height: 44px; display: flex; gap: .35rem; align-items: center; cursor: pointer; font-weight: 700; }
+.hub-nav summary::-webkit-details-marker { display: none; }
+.hub-nav summary::after { content: "▾"; color: var(--accent); }
+.hub-nav[open] summary::after { content: "▴"; }
+.hub-nav-links {
+  position: absolute; z-index: 2; inset-block-start: 100%; inset-inline-start: 0; min-inline-size: max-content;
+  padding: .35rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface);
+}
+.hub-nav-links a { display: flex; align-items: center; min-height: 44px; padding-inline: .7rem; }
+.hub-language select, .hub-main input {
+  color: var(--text); background: var(--surface); border: 1px solid var(--line); font: inherit;
+  border-radius: .38rem; padding: .4rem .55rem; min-height: 42px; max-width: 100%;
+}
+.hub-language select { font-size: .8rem; }
+.hub-main [hidden] { display: none !important; }
+.hub-main h2, .hub-main h3, .hub-main h4 { margin-block: 0 .45rem; }
+.hub-intro { padding-block: clamp(2rem,6vw,4.8rem) 1.25rem; }
+.hub-intro h1 { margin: 0; line-height: 1.1; }
+.hub-intro p { color: var(--muted); max-width: 62ch; }
+.hub-controls {
+  position: sticky; top: var(--header-height, 4.5rem); z-index: 1; background: var(--page);
+  border-block: 1px solid var(--line); padding: .3rem 0;
+}
+.hub-jumps { display: none; }
+.hub-pills { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.hub-pills button, .hub-main button, .hub-next {
+  border: 1px solid var(--line); border-radius: .5rem; padding: .4rem .7rem; color: var(--text); background: var(--surface);
+  font: inherit; font-weight: 600; min-height: 44px;
+}
+.hub-pills button { border-radius: 1.4rem; }
+.hub-main button { cursor: pointer; }
+.hub-pills button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.hub-main :focus-visible, .hub-nav :focus-visible, .hub-language :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hub-panel { padding-block: clamp(1.3rem,4vw,2.6rem); border-bottom: 1px solid var(--line); }
+.hub-panel, .hub-calendar { scroll-margin-top: 3.9rem; }
+.hub-grid { display: grid; gap: .75rem; grid-template-columns: minmax(0,1fr); }
+.hub-card, .hub-macro-country { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); overflow-wrap: anywhere; }
+.hub-card > :last-child, .hub-macro-country > :last-child { margin-bottom: 0; }
+.hub-card h3 { font-size: 1rem; }
+.hub-metric h3 { min-height: 1.35em; }
+.hub-value { margin: .28rem 0; font-weight: 750; font-size: clamp(1.12rem,3.2vw,1.55rem); font-variant-numeric: tabular-nums; }
+.hub-value small { font-size: .75rem; }
+.hub-value [data-hub-text=awaiting] { font-size: .96rem; color: var(--muted); font-weight: 600; }
+.hub-detail, .hub-stamp, .hub-disclaimer, .hub-news-list p, .hub-events p { color: var(--muted); font-size: .87rem; margin-block: .3rem .6rem; }
+.hub-stamp { margin-block-end: .7rem; }
+.hub-subhead { margin-block-start: 1.5rem !important; }
+.hub-source-row { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; color: var(--muted); font-size: .75rem; }
+.hub-source, .hub-bank-tag, .hub-event-state {
+  display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; color: var(--accent);
+  border: 1px solid var(--line); border-radius: .35rem; padding: .1rem .4rem; font-size: .75rem; font-weight: 700;
+}
+.hub-spark, .hub-spark-empty { display: block; width: 100%; height: 2.5rem; }
+.hub-spark { stroke: var(--accent); stroke-width: 1.6; }
+.hub-spark-empty { color: var(--muted); font-size: .75rem; line-height: 2.5rem; }
+.hub-direction { margin-inline-end: .3em; }
+.hub-rate-detail { display: grid; gap: .35rem; margin: .65rem 0; }
+.hub-rate-detail div { display: grid; grid-template-columns: minmax(5.5rem,.75fr) minmax(0,1fr); gap: .3rem; font-size: .83rem; }
+.hub-rate-detail dt { color: var(--muted); }
+.hub-rate-detail dd { margin: 0; font-weight: 600; }
+.hub-next { display: inline-flex; align-items: center; margin: 0; font-size: .79rem; }
+.hub-calendar { margin-block-start: 1.6rem; }
+.hub-events, .hub-news-list { margin: .65rem 0; padding: 0; list-style: none; }
+.hub-events li, .hub-news-list li { border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.hub-events li { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: .25rem .55rem; }
+.hub-events li :is(h4,p) { margin: 0; }
+.hub-event-state { grid-column: 2; justify-self: start; color: var(--muted); }
+.hub-calendar-actions { display: flex; align-items: center; gap: 1rem; }
+.hub-top { padding-block: .55rem; }
+.hub-macro-country .hub-card { padding: .65rem 0; border: none; border-top: 1px solid var(--line); border-radius: 0; }
+.hub-macro-country .hub-value { font-size: 1.24rem; }
+.hub-news-list a { display: inline-block; font-weight: 650; }
+.hub-tool { max-width: 65rem; }
+.hub-tool label, .hub-subscribe label { display: grid; gap: .3rem; }
+.hub-subscribe { max-width: 32rem; }
+.hub-subscribe div { display: flex; gap: .45rem; margin-top: .35rem; }
+.hub-subscribe input { flex: 1; min-width: 0; }
+.hub-profile { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.hub-profile a { padding: .45rem 0; }
+.hub-reader {
+  width: min(42rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem); padding: clamp(1rem,4vw,1.7rem);
+  border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--text);
+}
+.hub-reader::backdrop { background: var(--page); opacity: .84; }
+.hub-reader form { text-align: end; }
+.hub-reader aside { border-inline-start: .25rem solid var(--accent); padding: .75rem 1rem; background: var(--page); border-radius: .3rem; }
+.hub-reader aside ul { margin-block-end: .2rem; }
+.hub-disclaimer { margin-block: .25rem 0; }
+@media (min-width: 40rem) {
+  .hub-four, .hub-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hub-events li { grid-template-columns: auto minmax(0,1fr) auto; }
+  .hub-event-state { grid-column: auto; }
+}
+@media (min-width: 56rem) {
+  .hub-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .hub-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .hub-main[data-selected-region]:not([data-selected-region=All]) :is(#central-banks,#economic-indicators) .hub-three {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 48rem) {
+  .hub-nav-links { position: static; margin-block-end: .4rem; }
+  #site-links:has(.hub-nav) { align-items: start; flex-direction: column; gap: .2rem; }
+  #site-links:has(.hub-nav) > a { min-height: 44px; display: flex; align-items: center; }
+  .hub-jumps { display: flex; flex-wrap: nowrap; gap: 1rem; overflow-x: auto; white-space: nowrap; margin-bottom: .2rem; }
+  .hub-jumps a { display: flex; align-items: center; min-height: 38px; font-size: .85rem; }
+  .hub-panel, .hub-calendar { scroll-margin-top: 6.6rem; }
+}
