@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
 import { renderMarketBrief } from "./market-brief-render.mjs";
 import { disclaimer, financeHeader, renderFinanceHub } from "./finance-hub-render.mjs";
+import { advisoryCredentials, advisoryDrawer, advisoryServices, advisorySignup, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
@@ -71,15 +72,29 @@ for (const page of pages) {
     if (!block?.startsWith('<section id="' + id + '"')) {
       throw new Error("Portfolio section is missing its matching id: " + id);
     }
-    if (id === "research") return block.replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends);
+    if (id === "research") {
+      return block.replace("</h2>", "</h2>\n" + marketThesis)
+        .replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends) +
+        "\n" + selectedWork() + "\n" + advisoryServices(portfolio.contact.email);
+    }
+    if (id === "about") return block + "\n" + advisoryCredentials;
     return block;
   }).join("\n      ") : "";
   const source = template.replace("<!-- portfolio-sections -->", sectionMarkup)
-    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot, rates, calendar, news, portfolio }) : "")
+    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
+      .replace(/(id="research-title"[^>]*>[^<]*<\/h2>)/, "$1" + marketThesis) : "")
+    .replace("</head>", isPortfolio || isHub ? (
+      '  <link rel="stylesheet" href="assets/css/advisory-portfolio.css">\n' +
+      '    <script type="module" src="assets/js/advisory-portfolio.js"></script>\n  </head>'
+    ) : "</head>")
     .replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
-    if ((isPortfolio || isHub) && key === "header") return financeHeader(blocks.header, isHub);
-    if ((isPortfolio || isHub) && key === "footer") return blocks.footer.replace("</footer>", disclaimer + "</footer>");
+    if ((isPortfolio || isHub) && key === "header") {
+      return financeHeader(blocks.header, isHub).replace("</nav>", advisoryDrawer(isHub) + "</nav>");
+    }
+    if ((isPortfolio || isHub) && key === "footer") {
+      return (isPortfolio ? advisorySignup : "") + blocks.footer.replace("</footer>", disclaimer + "</footer>");
+    }
     return blocks[key];
   });
   const marker = "<!-- pages-metadata -->";
