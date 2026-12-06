@@ -50,10 +50,27 @@ async function loadQuote() {
     return verifyQuote(officialQuote(official), shareSansarQuote(unofficial));
   } catch (error) {
     console.warn("NEPSE: serving last close", error.message);
-    return lastClose;
+    return { ...(cached?.quote ?? lastClose), marketOpen: false, fallback: true };
   } finally {
     if (browser) await browser.close().catch(() => {});
   }
+}
+
+function nextCheck(now) {
+  const offset = 345 * 60000;
+  const local = new Date(now + offset);
+  const day = local.getUTCDay();
+  const minute = local.getUTCHours() * 60 + local.getUTCMinutes();
+  const midnight = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - offset;
+  if (day <= 4 && minute >= 660 && minute < 900) {
+    return Math.min(now + 10 * 60000, midnight + 905 * 60000);
+  }
+
+  const closeCheck = midnight + (minute < 905 ? 905 : 1440 + 905) * 60000;
+  let tradingDay = minute < 660 ? 0 : 1;
+  while ((day + tradingDay) % 7 > 4) tradingDay++;
+  const openCheck = midnight + (tradingDay * 1440 + 660) * 60000;
+  return Math.min(closeCheck, openCheck);
 }
 
 module.exports = async function handler(req, res) {
@@ -63,7 +80,7 @@ module.exports = async function handler(req, res) {
   }
   if (!cached || cached.expires <= Date.now()) {
     pending ||= loadQuote().then(quote => {
-      cached = { quote, expires: Date.now() + 60000 };
+      cached = { quote, expires: nextCheck(Date.now()) };
       return cached;
     }).finally(() => { pending = undefined; });
     await pending;
@@ -71,5 +88,5 @@ module.exports = async function handler(req, res) {
   const remaining = Math.max(0, Math.floor((cached.expires - Date.now()) / 1000));
   res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
   res.setHeader("Vercel-CDN-Cache-Control", "public, max-age=" + remaining);
-  return res.status(200).json(cached.quote);
+  return res.status(200).json({ ...cached.quote, refreshAt: cached.expires });
 };

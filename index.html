@@ -12,14 +12,14 @@
     <link rel="stylesheet" href="assets/css/finance-hero.css?v=minimal-actions">
     <link rel="stylesheet" href="assets/css/finance-about.css?v=location-fit">
     <link rel="stylesheet" href="assets/css/page-backdrop.css">
-    <link rel="stylesheet" href="assets/css/nepse.css">
+    <link rel="stylesheet" href="assets/css/nepse.css?v=sign">
     <script src="assets/js/finance-about.js?v=location-badge" defer></script>
     <script src="assets/js/contact-details.js" defer></script>
     <script src="assets/js/site.js?v=avatar-icons" defer></script>
     <script src="assets/js/hero-motion.js?v=avatar-icons" defer></script>
     <script src="assets/js/navigation.js?v=phase4" defer></script>
     <script src="assets/js/page-backdrop.js" defer></script>
-    <script src="assets/js/nepse.js" defer></script>
+    <script src="assets/js/nepse.js?v=sign" defer></script>
   </head>
   <body class="portfolio-page">
     <div class="page-backdrop" aria-hidden="true"><canvas></canvas></div>
@@ -29,7 +29,7 @@
       <div class="nepse-strip-inner">
         <strong>NEPSE</strong>
         <span data-nepse="index">—</span>
-        <span data-nepse="change">—</span>
+        <span><span data-nepse="arrow" aria-hidden="true"></span> <span data-nepse="change">—</span></span>
         <span>Turnover <span data-nepse="turnover">—</span></span>
         <span data-nepse="status">Checking</span>
         <small data-nepse="asOf">Loading market data</small>
