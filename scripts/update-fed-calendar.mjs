@@ -1,6 +1,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseFeed } from "./market-brief-feeds.mjs";
 
 export const banks = {
   NRB: { name: "Nepal Rastra Bank", country: "Nepal", host: "nrb.org.np", rate: "Policy rate", timeZone: "Asia/Kathmandu" },
@@ -9,6 +10,7 @@ export const banks = {
 };
 
 const fedUrl = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm";
+const rbiSchedule = "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=62422";
 const output = new URL("../data/calendar.json", import.meta.url);
 const dates = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC", day: "numeric", month: "short", year: "numeric",
@@ -86,6 +88,68 @@ export function parseFedCalendar(html, years, now = new Date()) {
   });
 }
 
+export function parseRbiSchedule(html, url, now = new Date()) {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ");
+  const table = text.match(/Dates of meetings of Monetary Policy Committee for\s+20\d{2}\s*[-–]\s*(?:20)?\d{2}(.{0,950}?)Press Release:/i)?.[1];
+  const rows = [...(table ?? "").matchAll(/\b([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{1,2})\s+and\s+(\d{1,2}),\s*(\d{4})\b/g)];
+  if (rows.length !== 6 || new Set(rows.map(row => row[1])).size !== 6) {
+    throw new Error("RBI schedule did not contain six unambiguous meeting ranges");
+  }
+  return rows.map(([, month, first, middle, last, year]) => {
+    if (Number(middle) !== Number(first) + 1 || Number(last) !== Number(middle) + 1) {
+      throw new Error("Unrecognized RBI meeting range");
+    }
+    return calendarEntry("RBI", "RBI MPC meeting", iso(year, monthNumber(month), first), iso(year, monthNumber(month), last), url, now);
+  });
+}
+
+const reading = { headers: { "User-Agent": "DiwasKhanalPortfolio/1.0 (+https://diwaskhanal.vercel.app/)" } };
+async function getCalendarPage(url) {
+  const response = await fetch(url, { ...reading, signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error("Official source HTTP " + response.status);
+  return response.text();
+}
+
+async function regionalCalendar(existing, now) {
+  const checked = await Promise.allSettled([
+    (async () => {
+      const feed = await getCalendarPage("https://www.rbi.org.in/pressreleases_rss.xml");
+      const notices = parseFeed(feed, { host: "rbi.org.in", headlineOnly: true, defaultOffset: " +0530" });
+      const linked = notices.find(item => /meeting schedule of the monetary policy committee for/i.test(item.title));
+      const url = linked?.link ?? existing.filter(event => event.bank === "RBI").at(-1)?.sourceUrl ?? rbiSchedule;
+      return parseRbiSchedule(await getCalendarPage(url), url, now);
+    })(),
+    (async () => {
+      const feed = await getCalendarPage("https://www.nrb.org.np/category/monetary-policy/feed/");
+      const notices = parseFeed(feed, { host: "nrb.org.np", headlineOnly: true });
+      const date = new Intl.DateTimeFormat("en-CA", { timeZone: banks.NRB.timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+      return notices.filter(item => /^Monetary Policy\s+\d{4}[-–]\d{2}\s+(?:.+\s+)?Review$/i.test(item.title) &&
+        Date.parse(item.publishedAt) <= now.getTime()).map(item => {
+        const day = date.format(new Date(item.publishedAt));
+        return calendarEntry("NRB", item.title + " published", day, day, item.link, now);
+      });
+    })(),
+  ]);
+  const merged = new Map(existing.map(entry => [entry.id, entry]));
+  checked.forEach((result, index) => {
+    if (result.status === "rejected") {
+      console.warn((index === 0 ? "RBI" : "NRB") + " calendar check failed. Keeping saved dates.");
+      return;
+    }
+    if (index === 0 && result.value.length) {
+      const first = result.value[0].sortDate;
+      const last = result.value.at(-1).endDate;
+      for (const entry of merged.values()) {
+        if (entry.bank === "RBI" && entry.sortDate >= first && entry.sortDate <= last) merged.delete(entry.id);
+      }
+    }
+    for (const entry of result.value) {
+      if (index === 0 || !merged.has(entry.id)) merged.set(entry.id, entry);
+    }
+  });
+  return [...merged.values()];
+}
+
 async function updateFedCalendar(args) {
   const now = new Date();
   const currentYear = now.getUTCFullYear();
@@ -93,32 +157,35 @@ async function updateFedCalendar(args) {
   if (requested.some(year => !Number.isInteger(year) || year < 2000 || year > 2100)) {
     throw new Error("Usage: node scripts/update-fed-calendar.mjs [year ...]");
   }
-  const response = await fetch(fedUrl, {
-    headers: { "User-Agent": "DiwasKhanalPortfolio/1.0 (+https://diwaskhanal.vercel.app/)" },
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!response.ok) throw new Error("Federal Reserve calendar returned HTTP " + response.status);
-  const html = await response.text();
-  const nextYear = currentYear + 1;
-  const years = requested.length ? requested : [currentYear];
-  if (!requested.length && html.includes(nextYear + " FOMC Meetings")) years.push(nextYear);
-  const entries = parseFedCalendar(html, years, now);
   const previous = await readFile(output, "utf8");
   const existing = JSON.parse(previous);
-  const preserved = existing.filter(event =>
-    event.bank !== "FED" || !years.includes(Number(event.sortDate.slice(0, 4))));
-  const merged = [...preserved, ...entries].map(event => ({
+  let entries = existing;
+  const regional = requested.length ? existing : regionalCalendar(existing, now);
+  try {
+    const html = await getCalendarPage(fedUrl);
+    const nextYear = currentYear + 1;
+    const years = requested.length ? requested : [currentYear];
+    if (!requested.length && html.includes(nextYear + " FOMC Meetings")) years.push(nextYear);
+    const fresh = parseFedCalendar(html, years, now);
+    entries = [...existing.filter(event => event.bank !== "FED" || !years.includes(Number(event.sortDate.slice(0, 4)))), ...fresh];
+  } catch (error) {
+    if (requested.length) throw error;
+    console.warn("Federal Reserve calendar check failed. Keeping saved dates.");
+  }
+  const regions = await regional;
+  const combined = [...entries.filter(entry => entry.bank === "FED"), ...regions.filter(entry => entry.bank !== "FED")];
+  const merged = combined.map(event => ({
     ...event, status: eventStatus(event.bank, event.endDate ?? event.sortDate, now),
   })).sort((a, b) => a.sortDate.localeCompare(b.sortDate) || a.id.localeCompare(b.id));
   const snapshot = JSON.stringify(merged, null, 2) + "\n";
   if (snapshot === previous) {
-    console.log("The official FOMC calendar and event statuses are unchanged.");
+    console.log("Official policy calendar and event statuses are unchanged.");
     return;
   }
   const temp = new URL(output.href + ".tmp");
   await writeFile(temp, snapshot);
   await rename(temp, output);
-  console.log("Updated " + entries.length + " Federal Reserve calendar entries for " + years.join(", ") + ".");
+  console.log("Saved " + merged.length + " official policy calendar entries.");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

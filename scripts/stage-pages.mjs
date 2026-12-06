@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
 import { renderMarketBrief } from "./market-brief-render.mjs";
+import { disclaimer, financeHeader, renderFinanceHub } from "./finance-hub-render.mjs";
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
@@ -15,6 +16,7 @@ const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
 const news = JSON.parse(await readFile("data/news.json", "utf8"));
 const rates = JSON.parse(await readFile("data/rates.json", "utf8"));
 const calendar = JSON.parse(await readFile("data/calendar.json", "utf8"));
+const snapshot = JSON.parse(await readFile("data/finance-hub.json", "utf8"));
 const { marketCloses } = quotes;
 const marketNow = Date.now();
 const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
@@ -41,13 +43,14 @@ const contactParts = Object.fromEntries(
 const pages = [
   { file: "index.html", url: siteUrl + "/" },
   { file: "case-study.html", url: siteUrl + "/case-study.html" },
+  { file: "finance-hub.html", url: siteUrl + "/finance-hub.html" },
 ];
 
 await mkdir(output);
 await cp("assets", output + "/assets", { recursive: true });
 await mkdir(output + "/data");
 await cp("data/nepse-last-close.json", output + "/data/nepse-last-close.json");
-for (const file of ["news.json", "rates.json", "calendar.json"]) {
+for (const file of ["news.json", "rates.json", "calendar.json", "finance-hub.json"]) {
   await cp("data/" + file, output + "/data/" + file);
 }
 await cp(".nojekyll", output + "/.nojekyll");
@@ -60,7 +63,8 @@ for (const page of pages) {
     .replace("<!-- market-status -->", escapeHtml(marketStatus.label))
     .replace("<!-- market-timing -->", escapeHtml(marketStatus.detail))
     .replace("<!-- market-close-data -->", JSON.stringify(marketCloses).replaceAll("<", "\u003c"));
-  const blocks = portfolio.pages[page.file.replace(/\.html$/, "")];
+  const isHub = page.file === "finance-hub.html";
+  const blocks = isHub ? portfolio.pages.index : portfolio.pages[page.file.replace(/\.html$/, "")];
   const isPortfolio = page.file === "index.html";
   const sectionMarkup = isPortfolio ? portfolioSections.map(({ id }) => {
     const block = blocks[id];
@@ -70,16 +74,12 @@ for (const page of pages) {
     if (id === "research") return block.replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends);
     return block;
   }).join("\n      ") : "";
-  const navLinks = isPortfolio ? portfolioSections.filter(({ label }) => label).map(({ id, label }) =>
-    '<a href="#' + id + '">' + label + '</a>'
-  ).join("\n          ") : "";
-  const source = template.replace("<!-- portfolio-sections -->", sectionMarkup).replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
+  const source = template.replace("<!-- portfolio-sections -->", sectionMarkup)
+    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot, rates, calendar, news, portfolio }) : "")
+    .replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
-    if (isPortfolio && key === "header") {
-      return blocks.header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) =>
-        open + "\n          " + navLinks + "\n        " + close
-      );
-    }
+    if ((isPortfolio || isHub) && key === "header") return financeHeader(blocks.header, isHub);
+    if ((isPortfolio || isHub) && key === "footer") return blocks.footer.replace("</footer>", disclaimer + "</footer>");
     return blocks[key];
   });
   const marker = "<!-- pages-metadata -->";
