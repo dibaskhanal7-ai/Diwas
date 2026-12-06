@@ -38,9 +38,10 @@ const header = document.querySelector(".header");
 const menu = document.querySelector("#site-menu");
 const siteLinks = document.querySelector("#site-links");
 const hubNav = siteLinks?.querySelector(".hub-nav");
+const executiveNav = siteLinks?.querySelector(".exec-switcher");
 const compact = window.matchMedia("(max-width: 48rem)");
 const sectionLinks = [...document.querySelectorAll("#site-links a, .case-contents a")]
-  .filter(link => link.pathname === location.pathname && link.hash && !link.closest(".hub-nav"))
+  .filter(link => link.pathname === location.pathname && link.hash && !link.matches("[data-mode-link]") && !link.closest(".hub-nav"))
   .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
   .filter(({ target }) => target);
 
@@ -79,11 +80,12 @@ if (menu && siteLinks) {
   siteLinks.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!compact.matches || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const destination = sectionLinks.find((section) => section.link === link)?.target;
+    const destination = link.pathname === location.pathname && link.hash
+      ? document.getElementById(link.hash.slice(1)) : null;
     setMenu(false);
     updateNavigation();
     if (destination) {
-      destination.setAttribute("tabindex", "-1");
+      if (!destination.hasAttribute("tabindex")) destination.setAttribute("tabindex", "-1");
       destination.focus({ preventScroll: true });
     } else {
       menu.focus({ preventScroll: true });
@@ -108,9 +110,10 @@ function updateNavigation() {
   const range = root.scrollHeight - root.clientHeight;
   const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
   const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
+  const activationTop = headerBottom + (executiveNav ? 64 : 40);
   const active = range > 0 && window.scrollY >= range - 1
     ? sectionLinks.at(-1)
-    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= headerBottom + 40);
+    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= activationTop);
   const nextLink = active?.link;
 
   if (currentHeaderHeight !== headerBottom) {
