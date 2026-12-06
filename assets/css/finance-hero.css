@@ -6,14 +6,17 @@
   background: #04121b;
   color: var(--text);
 }
-.portfolio-page .header .bar { width: min(94rem, 100% - 2rem); }
-.portfolio-page .finance-brand {
+.portfolio-page .header .bar { width: min(94rem, 90%); }
+.portfolio-page .header .finance-brand {
   display: inline-flex;
   align-items: center;
   gap: .65rem;
   white-space: nowrap;
   color: #f5f8fa;
   font-weight: 750;
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: normal;
 }
 .finance-monogram {
   display: inline-flex;
@@ -38,10 +41,10 @@
   --on-accent: #1b1309;
   --line: #49616f;
   --button-end: #ffab3d;
-  width: min(92rem, 100% - 2.5rem);
+  width: min(92rem, 88%);
   column-gap: clamp(1.5rem, 4vw, 4.5rem);
-  row-gap: clamp(1.65rem, 4vw, 3.9rem);
-  padding-block: clamp(2.6rem, 6vw, 5.8rem) 1.9rem;
+  row-gap: clamp(1.4rem, 3vw, 3rem);
+  padding-block: clamp(2.4rem, 4.2vw, 5rem) 1.9rem;
   color: var(--text);
 }
 .portfolio-page #home.finance-hero::before {
@@ -130,7 +133,7 @@
 }
 .market-chart span::before { inset-block: 0; width: 1px; }
 .market-chart span::after { inset-block: 26%; width: 37%; border-radius: 1px; }
-.portfolio-page #home.finance-hero .hero-portrait { width: min(100%, 31rem); }
+.portfolio-page #home.finance-hero .hero-portrait { width: min(100%, 27rem); }
 .portfolio-page #home.finance-hero .hero-portrait::before { inset: 3%; border: 1px solid #a9b9c239; }
 .portfolio-page #home.finance-hero .hero-portrait::after { inset: 0; background: radial-gradient(circle, #ffc16523, transparent 68%); }
 .portfolio-page #home.finance-hero .portrait {
@@ -201,7 +204,7 @@
   .portfolio-page #home.finance-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 }
 @media (max-width: 47.99rem) {
-  .portfolio-page #home.finance-hero { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-page #home.finance-hero { grid-template-columns: minmax(0, 1fr); width: calc(100% - 2rem); }
   .portfolio-page #home.finance-hero .hero-portrait { width: min(100%, 23rem); }
   .market-chart { inset: 20% -3% 18% 15%; opacity: .35; }
   .hero-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem .2rem; }

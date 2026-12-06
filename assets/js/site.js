@@ -110,41 +110,42 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 {
   const role = document.querySelector("#hero-role");
   const line = role.closest(".hero-roles");
-  const original = role.textContent;
-  const phrases = ["a learner.", "an explorer."];
+  const phrases = [role.textContent, "a learner.", "an explorer."];
   let timer;
   let index = 0;
 
-  function finish() {
-    window.clearTimeout(timer);
-    line.removeAttribute("data-playing");
-    role.textContent = original;
-  }
-
   function advance() {
-    const phrase = phrases[index++];
-    if (!phrase) {
-      finish();
-      return;
-    }
-
+    index = (index + 1) % phrases.length;
+    const phrase = phrases[index];
     let length = 0;
+
     function type() {
       length += 1;
       role.textContent = phrase.slice(0, length);
-      timer = window.setTimeout(length < phrase.length ? type : advance, length < phrase.length ? 45 : 850);
+      timer = window.setTimeout(typeOrAdvance, length < phrase.length ? 42 : 2400);
     }
+
+    function typeOrAdvance() {
+      if (length < phrase.length) type();
+      else advance();
+    }
+
     type();
   }
 
-  reducedMotion.addEventListener("change", finish);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) finish();
-  });
-  if (!reducedMotion.matches && !document.hidden) {
+  function syncRotation() {
+    window.clearTimeout(timer);
+    line.removeAttribute("data-playing");
+    index = 0;
+    role.textContent = phrases[0];
+    if (reducedMotion.matches || document.hidden) return;
     line.setAttribute("data-playing", "");
-    timer = window.setTimeout(advance, 1050);
+    timer = window.setTimeout(advance, 2400);
   }
+
+  reducedMotion.addEventListener("change", syncRotation);
+  document.addEventListener("visibilitychange", syncRotation);
+  syncRotation();
 }
 
 {
