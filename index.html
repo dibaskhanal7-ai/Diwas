@@ -12,29 +12,27 @@
     <link rel="stylesheet" href="assets/css/finance-hero.css?v=minimal-actions">
     <link rel="stylesheet" href="assets/css/finance-about.css?v=location-fit">
     <link rel="stylesheet" href="assets/css/page-backdrop.css">
-    <link rel="stylesheet" href="assets/css/nepse.css?v=sign">
+    <link rel="stylesheet" href="assets/css/nepse.css?v=markets">
     <script src="assets/js/finance-about.js?v=location-badge" defer></script>
     <script src="assets/js/contact-details.js" defer></script>
     <script src="assets/js/site.js?v=avatar-icons" defer></script>
     <script src="assets/js/hero-motion.js?v=avatar-icons" defer></script>
     <script src="assets/js/navigation.js?v=phase4" defer></script>
     <script src="assets/js/page-backdrop.js" defer></script>
-    <script src="assets/js/nepse.js?v=sign" defer></script>
+    <script src="assets/js/nepse.js?v=markets" defer></script>
   </head>
   <body class="portfolio-page">
     <div class="page-backdrop" aria-hidden="true"><canvas></canvas></div>
     <a class="skip" href="#main">Skip to content</a>
     <!-- content:header -->
-    <aside class="nepse-strip" aria-label="NEPSE market snapshot">
-      <div class="nepse-strip-inner">
-        <strong>NEPSE</strong>
-        <span data-nepse="index">—</span>
-        <span><span data-nepse="arrow" aria-hidden="true"></span> <span data-nepse="change">—</span></span>
-        <span>Turnover <span data-nepse="turnover">—</span></span>
-        <span data-nepse="status">Checking</span>
-        <small data-nepse="asOf">Loading market data</small>
-        <small data-nepse="fallback"></small>
+    <aside class="markets-strip" aria-label="Market ticker">
+      <div class="markets-window" tabindex="0" aria-label="Market quotes">
+        <div class="markets-track">
+          <ul class="markets-row"><!-- market-close-items --></ul>
+          <ul class="markets-row" aria-hidden="true"><!-- market-close-items --></ul>
+        </div>
       </div>
+      <small class="markets-footnote">Delayed data</small>
     </aside>
     <main id="main" tabindex="-1">
       <!-- content:home -->

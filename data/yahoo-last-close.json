@@ -1,0 +1,47 @@
+{
+  "SP500": {
+    "label": "S&P 500",
+    "symbol": "^GSPC",
+    "value": 7297.07,
+    "change": -108.91,
+    "percent": -1.47,
+    "asOf": "2026-12-04T16:45:25-05:00",
+    "delayed": true
+  },
+  "NIFTY": {
+    "label": "Nifty 50",
+    "symbol": "^NSEI",
+    "value": 25698.9,
+    "change": 50.4,
+    "percent": 0.2,
+    "asOf": "2026-12-04T15:31:15+05:30",
+    "delayed": true
+  },
+  "BRENT": {
+    "label": "Brent Crude",
+    "symbol": "BZ=F",
+    "value": 91.63,
+    "change": -1.31,
+    "percent": -1.41,
+    "asOf": "2026-12-04T16:59:30-05:00",
+    "delayed": true
+  },
+  "GOLD": {
+    "label": "Gold",
+    "symbol": "GC=F",
+    "value": 3783.3,
+    "change": 12.4,
+    "percent": 0.33,
+    "asOf": "2026-12-04T16:59:58-05:00",
+    "delayed": true
+  },
+  "US10Y": {
+    "label": "US 10Y Yield",
+    "symbol": "^TNX",
+    "value": 5.02,
+    "change": -0.06,
+    "percent": -1.18,
+    "asOf": "2026-12-04T13:59:54-06:00",
+    "delayed": true
+  }
+}

@@ -1,76 +1,65 @@
 (() => {
-  const strip = document.querySelector(".nepse-strip");
+  const strip = document.querySelector(".markets-strip");
   if (!strip) return;
 
-  const values = Object.fromEntries([...strip.querySelectorAll("[data-nepse]")].map(
-    element => [element.dataset.nepse, element]
-  ));
-  const number = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const signed = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
-  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", day: "numeric", month: "short", year: "numeric" });
-  const cacheKey = "portfolio-nepse-verified";
-  let lastQuote;
-  try { lastQuote = JSON.parse(localStorage.getItem(cacheKey)); } catch {}
+  const cacheKey = "portfolio-market-quotes";
+  const rows = [...strip.querySelectorAll("[data-market]")];
+  const valueFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const changeFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
+  const npt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", dateStyle: "medium", timeStyle: "short" });
+  let last = {};
+  try { last = JSON.parse(localStorage.getItem(cacheKey)) || {}; } catch {}
 
-  async function read(url) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
-    if (!response.ok) throw new Error("Market data unavailable");
-    const quote = await response.json();
-    if (!["index", "change", "percent", "turnover"].every(key => Number.isFinite(quote[key])) ||
-        !Number.isFinite(Date.parse(quote.asOf)) || typeof quote.marketOpen !== "boolean" ||
-        typeof quote.fallback !== "boolean") throw new Error("Invalid market data");
-    return quote;
+  function valid(quote) {
+    return quote && ["value", "change", "percent"].every(key => Number.isFinite(quote[key])) &&
+      Number.isFinite(Date.parse(quote.asOf));
   }
 
-  function render(quote) {
-    const asOf = new Date(quote.asOf);
-    const labels = {
-      index: number.format(quote.index),
-      arrow: quote.change > 0 ? "▲" : quote.change < 0 ? "▼" : "",
-      change: signed.format(quote.change) + " (" + signed.format(quote.percent) + "%)",
-      turnover: "Rs " + number.format(quote.turnover),
-      status: quote.fallback ? "Last close" : quote.marketOpen ? "Open" : "Closed",
-      asOf: "Unofficial · as of " + time.format(asOf) + " NPT",
-      fallback: quote.fallback ? date.format(asOf) : "",
-    };
-    for (const [key, label] of Object.entries(labels)) {
-      const element = values[key];
-      if (element.textContent === label) continue;
-      element.textContent = label;
-
+  function render(quotes, failed = false) {
+    for (const row of rows) {
+      const quote = quotes[row.dataset.market];
+      if (!valid(quote)) continue;
+      const yieldQuote = row.dataset.market === "US10Y";
+      const arrow = quote.change > 0 ? "▲ " : quote.change < 0 ? "▼ " : "";
+      const value = valueFormat.format(quote.value) + (yieldQuote ? "%" : "");
+      const movement = changeFormat.format(quote.change) + (yieldQuote ? " pp" : "") + " (" + changeFormat.format(quote.percent) + "%)";
+      const timing = row.dataset.market === "NEPSE"
+        ? (quote.marketOpen ? "Open" : "Closed") + " · Unofficial · as of " + npt.format(new Date(quote.asOf)) + " NPT"
+        : "Yahoo Finance · as of " + npt.format(new Date(quote.asOf)) + " NPT";
+      const delayed = failed || quote.delayed;
+      row.dataset.direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
+      row.querySelector(".markets-value").textContent = value;
+      row.querySelector(".markets-arrow").textContent = arrow;
+      row.querySelector(".markets-movement").textContent = movement;
+      row.querySelector(".markets-delayed").hidden = !delayed;
+      row.title = timing + (delayed ? " · Delayed" : "");
+      row.setAttribute("aria-label", row.querySelector(".markets-label").textContent + " " + value + " " + movement + ". " + row.title);
     }
-    strip.dataset.state = quote.fallback ? "fallback" : quote.marketOpen ? "open" : "closed";
-    strip.dataset.direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
-  }
-
-  function fromCache(quote) {
-    if (lastQuote && (!quote || Date.parse(lastQuote.asOf) >= Date.parse(quote.asOf))) {
-      return { ...lastQuote, marketOpen: false, fallback: true };
-    }
-    return quote;
   }
 
   async function refresh() {
-    let refreshAt = Date.now() + 24 * 60 * 60000;
     try {
-      const quote = await read("/api/nepse");
-      if (Number.isFinite(quote.refreshAt)) refreshAt = quote.refreshAt;
-      if (!quote.fallback) {
-        lastQuote = quote;
-        try { localStorage.setItem(cacheKey, JSON.stringify(quote)); } catch {}
+      const response = await fetch("/api/markets", { signal: AbortSignal.timeout(47000) });
+      if (!response.ok) throw new Error("Market quote unavailable");
+      const { instruments } = await response.json();
+      const display = {};
+      for (const [key, quote] of Object.entries(instruments)) {
+        if (!valid(quote)) continue;
+        if (valid(last[key]) && Date.parse(last[key].asOf) > Date.parse(quote.asOf)) {
+          display[key] = { ...last[key], delayed: true };
+        } else {
+          display[key] = quote;
+          last[key] = quote;
+        }
       }
-      render(quote.fallback ? fromCache(quote) : quote);
+      render(display);
+      try { localStorage.setItem(cacheKey, JSON.stringify(last)); } catch {}
     } catch {
-      try {
-        render(fromCache() ?? await read(new URL("data/nepse-last-close.json", document.baseURI)));
-      } catch {
-        values.asOf.textContent = "Market data unavailable";
-        values.status.textContent = "Unavailable";
-      }
+      render(last, true);
     }
-    setTimeout(refresh, Math.max(1000, refreshAt - Date.now()));
   }
 
+  render(last, true);
   refresh();
+  setInterval(refresh, 3600000);
 })();

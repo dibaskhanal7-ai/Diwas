@@ -8,6 +8,26 @@ if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteU
 
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
+const yahooCloses = JSON.parse(await readFile("data/yahoo-last-close.json", "utf8"));
+const nepseClose = JSON.parse(await readFile("data/nepse-last-close.json", "utf8"));
+const marketCloses = { NEPSE: { ...nepseClose, label: "NEPSE", value: nepseClose.index }, ...yahooCloses };
+const marketNumber = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const marketChange = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
+const marketTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", dateStyle: "medium", timeStyle: "short" });
+const marketItems = Object.entries(marketCloses).map(([id, quote]) => {
+  const direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
+  const arrow = direction === "up" ? "▲ " : direction === "down" ? "▼ " : "";
+  const value = marketNumber.format(quote.value) + (id === "US10Y" ? "%" : "");
+  const movement = marketChange.format(quote.change) + (id === "US10Y" ? " pp" : "") + " (" + marketChange.format(quote.percent) + "%)";
+  const asOf = (id === "NEPSE" ? "Closed · Unofficial · as of " : "Yahoo Finance · as of ")
+    + marketTime.format(new Date(quote.asOf)) + " NPT";
+  const label = quote.label.replaceAll("&", "&amp;");
+  return '<li data-market="' + id + '" data-direction="' + direction + '" title="' + asOf + ' · Delayed" aria-label="' + label + ' ' + value + ' ' + movement + '. ' + asOf + ' · Delayed">'
+    + '<span class="markets-label">' + label + '</span> <span class="markets-separator">·</span> '
+    + '<span class="markets-value">' + value + '</span> <span class="markets-separator">·</span> '
+    + '<span class="markets-change"><span class="markets-arrow" aria-hidden="true">' + arrow + '</span><span class="markets-movement">' + movement + '</span></span>'
+    + ' <small class="markets-delayed">delayed</small></li>';
+}).join("");
 const contactParts = Object.fromEntries(
   Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
 );
@@ -24,7 +44,7 @@ await cp(".nojekyll", output + "/.nojekyll");
 await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
 for (const page of pages) {
-  const template = await readFile(page.file, "utf8");
+  const template = (await readFile(page.file, "utf8")).replaceAll("<!-- market-close-items -->", marketItems);
   const blocks = portfolio.pages[page.file.replace(/\.html$/, "")];
   const source = template.replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);

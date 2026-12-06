@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/nepse.js": {
+    "api/markets.js": {
       "maxDuration": 45,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
