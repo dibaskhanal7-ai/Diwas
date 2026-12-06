@@ -1,0 +1,47 @@
+.header:has(.advisory-drawer) { z-index: 50; }
+.advisory-drawer { display: none; }
+.advisory-addon .button, .advisory-book { display: inline-block; }
+.advisory-thesis { margin-block: .85rem 1.15rem; }
+.advisory-thesis h3, .advisory-thesis h4, .advisory-addon h3, .advisory-addon h4 { margin-block: 0 .4rem; }
+.advisory-thesis h4 { margin-top: .85rem; }
+.advisory-thesis ul { margin-block: .35rem 0; }
+.advisory-meta { font-size: .85rem; color: var(--muted); }
+.advisory-grid { display: grid; gap: .85rem; grid-template-columns: minmax(0, 1fr); }
+.advisory-addon .advisory-grid { margin-block: .85rem 1.25rem; }
+.advisory-downloads { border-top: 1px solid var(--line); padding-top: .9rem; }
+.advisory-downloads ul { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; list-style: none; padding: 0; margin: .6rem 0 0; }
+.advisory-downloads a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.advisory-reader dt { font-weight: 700; color: var(--accent); }
+.advisory-reader dd { margin: .18rem 0 .85rem; }
+.advisory-reader > form { text-align: end; }
+.advisory-timeline { list-style: none; margin: .6rem 0 1.6rem; padding: 0; }
+.advisory-timeline li { display: grid; gap: .15rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.advisory-timeline li p { margin: .1rem 0 0; }
+.advisory-form-line { display: flex; gap: .65rem; flex-wrap: wrap; align-items: end; }
+.advisory-form-line label { display: grid; gap: .25rem; }
+.advisory-form-line :is(select,input) {
+  min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: .35rem;
+  background: var(--surface); color: var(--text); padding: .45rem .6rem; font: inherit;
+}
+.advisory-booking .advisory-form-line { margin-top: .9rem; }
+.advisory-newsletter-row { align-items: center; }
+.advisory-newsletter-row h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.advisory-newsletter-row input { flex: 1; max-width: 23rem; }
+.advisory-newsletter-status { margin: .4rem 0 0; }
+.advisory-newsletter-status:empty { display: none; }
+@media (min-width: 36rem) {
+  .advisory-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advisory-timeline li { grid-template-columns: 8rem minmax(0, 1fr); }
+}
+@media (min-width: 55rem) {
+  .advisory-recognition { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  #site-links:has(.advisory-drawer) > :is(.hub-nav, a) { display: none; }
+  #site-links .advisory-drawer { display: grid; gap: .7rem; width: 100%; max-height: 70dvh; overflow: auto; padding: .4rem .15rem .65rem; }
+  .advisory-drawer p { margin: 0 0 .35rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .advisory-drawer ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .advisory-drawer li a { display: flex; align-items: center; min-height: 44px; }
+  .advisory-drawer .advisory-book { justify-self: start; }
+  .advisory-newsletter-row h2 { flex-basis: 100%; }
+}
