@@ -9,8 +9,9 @@ The daily updater checks WeNepal, Global Voices Nepal, Capital Data Wire and Yah
 ## Central banks and policy data
 
 - The Central banks list is separate from the five news stories. It shows up to three qualifying headlines from the RBI press-release and notifications RSS feeds and the NRB Notices, Monetary Policy and Reports RSS feeds. Each bank can supply at most two. Routine auctions, Treasury bills and institution-specific co-operative-bank penalties are filtered out of RBI coverage. A variable-rate repo auction can qualify as a liquidity operation.
-- Edit `data/rates.json` by hand. For each bank, use a numeric `percent`, a Gregorian ISO `asOf` date and the official `source` URL. A missing rate is displayed as unavailable.
-- Edit `data/calendar.json` using the bank's official release. Each entry has a `bank` of `RBI` or `NRB`, a `title`, a Gregorian ISO `date`, an optional `endDate` and the official `source` URL. NRB review publication dates are labeled as publications. Add future review dates when NRB announces them.
+- Edit `data/rates.json` by hand. Use a numeric `percent` for NRB and RBI, or `lowerPercent` and `upperPercent` for the Fed's target range. Each record has a Gregorian ISO `asOf` date and an official `source` URL. A missing rate displays as unavailable.
+- Calendar entries in `data/calendar.json` contain `id`, `bank`, `bankFullName`, `country`, `title`, `dateLabel`, `sortDate`, `endDate`, `status` and `sourceUrl`. Use Gregorian ISO dates for `sortDate` and `endDate` and use the same date for single-day events. Keep RBI and NRB event dates tied to their official publications. The calendar switches an event to **Completed** after its final day in the bank's time zone.
+- The daily Market Brief workflow refreshes the current and following years of the [official FOMC schedule](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) when published. It retains earlier years and the RBI and NRB entries. To refresh specific years locally, run `node scripts/update-fed-calendar.mjs 2026 2027`. An unavailable or incomplete feed leaves the existing calendar intact.
 
 ## Yahoo Finance headlines
 
