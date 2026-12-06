@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:13:43.507Z",
+  "updatedAt": "2026-12-06T21:22:07.109Z",
   "yahooCheckedOn": "2026-12-06",
   "stories": [
     {
@@ -19,26 +19,27 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "Fed Interest Rates, Home Sales, Broadcom, Costco, Toll Brothers, Lululemon, and More to Watch This Week",
-      "link": "https://finance.yahoo.com/m/0e571dc3-4ef0-373a-bc48-cb115d67ccae/fed-interest-rates%2C-home.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-06T19:00:00.000Z"
-    },
-    {
-      "title": "5 Jim Cramer Stock Picks With the Most Upside Heading Into 2027",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/5-jim-cramer-stock-picks-155709971.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-06T15:57:09.000Z"
-    },
-    {
       "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
       "link": "https://capitaldatawire.com/stories/raymond-james-raises-quarterly-dividend-11-1-to-60-cents",
       "source": "Capital Data Wire",
       "region": "World markets",
       "publishedAt": "2026-12-06T12:26:31.000Z",
       "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
+    },
+    {
+      "title": "Iridium Raises Quarterly Dividend 6.7% to $0.16 a Share",
+      "link": "https://capitaldatawire.com/stories/iridium-raises-quarterly-dividend-6-7-to-0-16-a-share",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-05T15:51:10.000Z",
+      "snippet": "Iridium Communications Inc. declared a regular quarterly dividend of $0.16 per share, up from $0.15 per share, to be paid Dec. 31, 2026.…"
+    },
+    {
+      "title": "Fed Interest Rates, Home Sales, Broadcom, Costco, Toll Brothers, Lululemon, and More to Watch This Week",
+      "link": "https://finance.yahoo.com/m/0e571dc3-4ef0-373a-bc48-cb115d67ccae/fed-interest-rates%2C-home.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-06T19:00:00.000Z"
     }
   ],
   "centralBanks": [
