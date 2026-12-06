@@ -88,10 +88,11 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.about-location-pin { width: 1rem; height: 1rem; }
+.about-location-pin { flex: none; width: 1rem; height: 1rem; }
 .about-location-route {
   position: relative;
-  flex: 0 0 28px;
+  flex: none;
+  width: 28px;
   height: 6px;
 }
 .about-location-route::before {
@@ -113,7 +114,8 @@
 }
 .about-location-dot {
   position: relative;
-  flex: 0 0 7px;
+  flex: none;
+  width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #1d9e75;
