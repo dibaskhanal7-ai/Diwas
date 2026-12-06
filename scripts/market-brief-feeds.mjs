@@ -20,6 +20,11 @@ const sources = [
 
 const hour = 3600000;
 const userAgent = "DiwasKhanalPortfolio/1.0 (+https://diwaskhanal.vercel.app/)";
+const fed = {
+  name: "Federal Reserve", host: "federalreserve.gov", region: "United States", headlineOnly: true,
+  urls: ["press_all", "press_monetary", "speeches_and_testimony"].map(feed =>
+    "https://www.federalreserve.gov/feeds/" + feed + ".xml"),
+};
 const centralSources = [
   {
     name: "Reserve Bank of India", host: "rbi.org.in", region: "India", headlineOnly: true,
@@ -31,6 +36,7 @@ const centralSources = [
     urls: ["notices", "monetary-policy", "reports"].map(category =>
       "https://www.nrb.org.np/category/" + category + "/feed/"),
   },
+  fed,
 ];
 const yahoo = {
   name: "Yahoo Finance", host: "finance.yahoo.com", region: "World markets", headlineOnly: true,
@@ -216,9 +222,16 @@ async function fetchNewsData(key, request) {
 
 const regionSlots = [["Nepal", 2], ["India", 1], ["World markets", 2]];
 const nepaliFinance = /\b(?:NEPSE|SEBON|NRB|Nepal(?:i)?|Kathmandu|Biratnagar|Rastra Bank|per tola)\b|नेपाल|नेप्से|सेबोन|राष्ट्र बैंक/iu;
+const fedPolicy = /\b(?:FOMC|Federal Open Market Committee|federal funds|monetary policy|discount rate|economic projections|Beige Book|financial stability)\b/i;
 
 export function centralBankTopic(story) {
   const title = story.title.replace(/[‐‑–—]/g, "-");
+  if (story.source === fed.name) {
+    if (/\/(?:orders|enforcement)\d/i.test(story.link) ||
+        /\b(?:enforcement actions?|(?:tentative )?schedule of|opening remarks|college fed challenge|approval of (?:an? )?applications?)\b/i.test(title)) return false;
+    return fedPolicy.test(title) ||
+      /\b(?:U\.?S\.? economy|economic outlook|inflation|labor market|employment|interest rates?|liquidity|repo|reserve balances|balance sheet|capital requirements|stress tests?|financial institutions rating system|FedNow|banking supervision|supervision and regulation|banking regulations?|lending standards|payment systems?|holding company capital)\b/i.test(title);
+  }
   const repo = /\b(?:repo|vrr|vrrr|reverse repo)\b/i;
   if (story.source === "Reserve Bank of India") {
     if (/\b(?:treasury[ -]bills?|t[ -]bills?)\b/i.test(title) ||
@@ -236,14 +249,23 @@ export function selectCentralBanks(stories, previous, now) {
   const byTime = (a, b) => b.publishedAt.localeCompare(a.publishedAt);
   const candidates = [...stories, ...previous].filter(story =>
     isCentral(story) && centralBankTopic(story) && Date.parse(story.publishedAt) <= now).sort(byTime);
-  for (const story of candidates) {
-    if (result.some(item => linkKey(item.link) === linkKey(story.link) || titleKey(item.title) === titleKey(story.title)) ||
-        result.filter(item => item.source === story.source).length >= 2) continue;
-    const { title, link, source, region, publishedAt } = story;
-    result.push({ title, link, source, region, publishedAt });
-    if (result.length === 3) break;
+  const alreadySelected = story => result.some(item =>
+    linkKey(item.link) === linkKey(story.link) || titleKey(item.title) === titleKey(story.title));
+  const fedRank = story => {
+    const published = Date.parse(story.publishedAt);
+    return published + (now - published <= 7 * 24 * hour && fedPolicy.test(story.title) ? 48 * hour : 0);
+  };
+  for (const source of centralSources) {
+    const eligible = candidates.filter(story => story.source === source.name && !alreadySelected(story));
+    if (source === fed) eligible.sort((a, b) => fedRank(b) - fedRank(a) || byTime(a, b));
+    if (eligible[0]) result.push(eligible[0]);
   }
-  return result;
+  for (const story of candidates) {
+    if (result.length === 3) break;
+    if (!alreadySelected(story) && result.filter(item => item.source === story.source).length < 2) result.push(story);
+  }
+  return result.sort(byTime).map(({ title, link, source, region, publishedAt }) =>
+    ({ title, link, source, region, publishedAt }));
 }
 
 export function selectBrief(stories, previous, now) {
