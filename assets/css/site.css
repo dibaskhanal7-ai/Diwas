@@ -428,7 +428,7 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   width: 100%;
   max-width: 15rem;
   aspect-ratio: 2 / 1;
-  padding: 12px;
+  padding: .5rem;
   border: 1px solid var(--line);
   border-radius: .65rem;
   background: #fff;
@@ -444,7 +444,10 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   object-fit: contain;
   object-position: center;
 }
-.credential-logo img:is([src*="bloomberg-market-concepts-logo"], [src*="bloomberg-finance-fundamentals-logo"], [src*="advanced-excel-logo"]) {
+.credential-markets .credential-logo { background: #15110b; }
+.credential-finance .credential-logo { background: #10191d; }
+.credential-excel .credential-logo { background: #151117; }
+.credential-card:not(.credential-process) .credential-logo img {
   border-radius: 4px;
 }
 .credential-card h3, .credential-card .credential-issuer, .credential-card .credential-link { margin: 0; }
