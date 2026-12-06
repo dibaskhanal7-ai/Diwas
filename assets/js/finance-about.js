@@ -2,52 +2,9 @@
   const about = document.querySelector(".finance-about");
   if (!about) return;
 
-  const heading = about.querySelector("#about-title");
-  const highlighted = heading.querySelector("span");
-  let wordIndex = 0;
-  for (const parent of [heading, highlighted]) {
-    for (const node of [...parent.childNodes]) {
-      if (node.nodeType !== Node.TEXT_NODE) continue;
-      const words = document.createDocumentFragment();
-      for (const part of node.textContent.split(/(\s+)/)) {
-        if (!part.trim()) {
-          words.append(part);
-          continue;
-        }
-        const word = document.createElement("span");
-        word.className = "about-word";
-        word.style.setProperty("--about-delay", (wordIndex++ * 37) + "ms");
-        word.textContent = part;
-        words.append(word);
-      }
-      node.replaceWith(words);
-    }
-  }
-  highlighted.classList.add("about-underlined");
-
-  const destinations = ["projects", "experience", "research"];
-  const focusItems = [...about.querySelectorAll(".about-strengths li")];
-  focusItems.slice(0, destinations.length).forEach((item, index) => {
-    const link = document.createElement("a");
-    link.href = "#" + destinations[index];
-    link.append(...item.childNodes);
-    item.append(link);
-    item.classList.add("about-chip");
-    item.style.setProperty("--about-delay", (index * 82) + "ms");
-  });
-
-  const location = document.createElement("span");
-  location.className = "about-location";
-  const pill = document.createElement("button");
-  pill.type = "button";
-  pill.className = "about-location-pill";
-  pill.textContent = "Pune, India";
-  pill.setAttribute("aria-describedby", "about-pune-time");
-  const clock = document.createElement("time");
-  clock.id = "about-pune-time";
-  clock.className = "about-location-time";
-  location.append(pill, clock);
-  about.querySelector(".about-copy").prepend(location);
+  const location = about.querySelector(".about-location");
+  const pill = location.querySelector("button");
+  const clock = location.querySelector("time");
   const formatter = new Intl.DateTimeFormat("en-IN", {
     timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", second: "2-digit",
   });
@@ -67,19 +24,41 @@
   location.addEventListener("pointerleave", syncClock);
   location.addEventListener("focusin", syncClock);
   location.addEventListener("focusout", () => queueMicrotask(syncClock));
-  pill.addEventListener("click", updateClock);
+  pill.addEventListener("click", syncClock);
   updateClock();
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add("about-entered");
-        observer.unobserve(target);
-      }
-    }, {threshold: .18});
-    for (const target of [heading, about.querySelector(".about-strengths"), location]) {
-      observer.observe(target);
+
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const heading = about.querySelector("#about-title");
+  const keywords = about.querySelector(".about-keywords");
+  const chips = about.querySelector(".about-chips");
+  const words = document.createDocumentFragment();
+  let index = 0;
+  for (const part of heading.textContent.split(/(\s+)/)) {
+    if (!part.trim()) {
+      words.append(part);
+      continue;
     }
+    const word = document.createElement("span");
+    word.className = "about-word";
+    word.style.setProperty("--about-delay", (index++ * 38) + "ms");
+    word.textContent = part;
+    words.append(word);
   }
+  heading.replaceChildren(words);
+
+  [...chips.children].forEach((chip, index) => {
+    chip.style.setProperty("--about-delay", (index * 85) + "ms");
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("about-entered");
+      observer.unobserve(target);
+    }
+  }, {threshold: .2});
+  about.classList.add("about-motion");
+  for (const target of [heading, keywords, chips, location]) observer.observe(target);
 })();

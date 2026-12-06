@@ -1,158 +1,90 @@
 .portfolio-page #about.finance-about {
-  --about-gold: var(--accent);
-  --about-ink: var(--text);
-  --about-muted: var(--muted);
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.8rem, 4vw, 4rem);
   width: min(92rem, 88%);
-  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4rem);
-  color: var(--about-ink);
+  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(3rem, 6vw, 5rem);
+  color: var(--text);
 }
-.finance-about::before { display: none; }
-.about-copy { position: relative; z-index: 1; }
+.about-copy { max-width: 48rem; }
 .finance-about .about-kicker {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: .8rem;
   margin: 0;
-  color: var(--about-ink);
+  color: var(--accent);
   font: 700 .78rem/1.3 var(--body);
   text-transform: uppercase;
   letter-spacing: .19em;
 }
-.about-kicker::before {
+.about-kicker::before, .about-location-pill::before {
   content: "";
-  width: clamp(1.4rem, 3vw, 2.7rem);
-  height: 2px;
-  background: var(--about-gold);
+  flex: 0 0 .5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
 }
 .finance-about #about-title {
-  margin: .55em 0 .45em;
-  color: var(--about-ink);
-  font: 800 clamp(2.05rem, 4.1vw, 4.5rem)/1.08 var(--body);
-  letter-spacing: -.045em;
+  max-width: 16ch;
+  margin: .55em 0 .65em;
+  color: var(--text);
+  font: 700 clamp(2.15rem, 5vw, 4.4rem)/1.1 var(--display);
+  letter-spacing: -.035em;
 }
-.finance-about #about-title > span.about-underlined { color: var(--about-gold); }
-.about-copy p:not(.about-kicker) {
-  max-width: 57ch;
-  margin: 0 0 .85rem;
-  color: var(--about-muted);
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  line-height: 1.65;
+.about-bio {
+  margin: 0 0 1.25em;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.65vw, 1.25rem);
+  line-height: 1.6;
 }
-.finance-about .about-cv {
-  display: inline-flex;
-  gap: 1.2rem;
-  margin-top: .8rem;
-  padding: .65rem 1.15rem;
-  border: 1px solid var(--about-gold);
-  border-radius: .85rem;
-  background: var(--surface);
-  color: var(--about-ink);
-}
-.finance-about .about-cv span { color: var(--about-gold); }
-.finance-about .about-cv:hover, .finance-about .about-cv:focus-visible { background: var(--page); }
-.about-visual { position: relative; min-width: 0; }
-.about-strengths {
-  position: relative;
-  display: grid;
-  gap: 1.2rem;
-  width: fit-content;
-  margin: 0;
-  padding: 1.5rem 0 1.5rem clamp(1.1rem, 4vw, 3.5rem);
-  list-style: none;
-}
-.about-strengths::before {
+.about-bio:last-child { margin-bottom: 0; }
+.about-word, .about-keywords span { display: inline-block; }
+.about-keywords { color: var(--text); }
+.about-keywords span { position: relative; }
+.about-keywords span::after {
   content: "";
   position: absolute;
-  inset: .5rem auto .5rem 0;
-  width: clamp(2rem, 5vw, 4rem);
-  border-inline-start: 1px solid var(--line);
-  border-radius: 50%;
-  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
-}
-.about-strengths li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: .9rem;
-  color: var(--about-ink);
-  font-size: clamp(1rem, 1.5vw, 1.28rem);
-  font-weight: 650;
-}
-.about-strengths li:nth-child(1), .about-strengths li:nth-child(4) { margin-inline-start: 1.1rem; }
-.about-strengths li span {
-  display: grid;
-  place-items: center;
-  flex: 0 0 clamp(2.8rem, 5vw, 4.2rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--about-gold);
-  font-size: 1.65rem;
-}
-.about-interests {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-  padding-top: 1.3rem;
-  border-top: 1px solid var(--line);
-}
-.about-interests ul { display: flex; flex-wrap: wrap; gap: .8rem 0; margin: 0; padding: 0; list-style: none; }
-.about-interests li { display: flex; gap: .55rem; align-items: center; padding: 0 clamp(.6rem, 1.5vw, 1.4rem); border-inline-start: 1px solid var(--line); }
-.about-interests li span { color: var(--about-gold); font-size: 1.25rem; }
-@media (max-width: 48rem) {
-  .portfolio-page #about.finance-about { grid-template-columns: minmax(0, 1fr); width: calc(100% - 2rem); }
-  .about-strengths { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: .4rem 0; }
-  .about-strengths::before { display: none; }
-  .about-strengths li:nth-child(n) { margin: 0; gap: .45rem; font-size: .9rem; }
-  .about-strengths li span { flex-basis: 2.2rem; font-size: 1.25rem; }
-}
-
-.about-word { display: inline-block; }
-.about-underlined .about-word { position: relative; }
-.about-underlined .about-word::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -.09em;
-  height: .055em;
-  background: currentColor;
-  opacity: .55;
+  inset: auto 0 .02em;
+  height: 2px;
+  background: var(--accent);
   transform-origin: left center;
 }
-.about-chip a {
+.about-chips {
   display: flex;
-  align-items: center;
-  gap: inherit;
-  color: inherit;
-  text-decoration: none;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
 }
-.about-location { position: absolute; inset: -.45rem 0 auto auto; z-index: 2; }
-.about-location-pill {
+.about-chips a {
   display: inline-flex;
-  min-height: 2rem;
   align-items: center;
-  gap: .4rem;
-  padding: .2rem .65rem;
+  gap: .55rem;
+  min-height: 2.5rem;
+  padding: .35rem .8rem;
   border: 1px solid var(--line);
   border-radius: 2rem;
-  background: var(--surface);
-  color: var(--about-ink);
-  font: 650 .75rem/1.3 var(--body);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+  font: 600 .85rem/1.3 ui-monospace, monospace;
+  text-decoration: none;
 }
-.about-location-pill::before {
-  content: "";
-  width: .37rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--about-gold);
+.about-chips a:hover, .about-chips a:focus-visible { text-decoration: underline; }
+.about-location {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 auto 1.65rem;
+}
+.about-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.5rem;
+  padding: .35rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--text);
+  color: var(--surface);
+  font: 600 .8rem/1.3 ui-monospace, monospace;
 }
 .about-location-time {
   display: none;
@@ -162,25 +94,28 @@
   border: 1px solid var(--line);
   border-radius: .4rem;
   background: var(--surface);
-  color: var(--about-ink);
+  color: var(--text);
   font: 650 .73rem/1.25 var(--body);
   white-space: nowrap;
 }
 .about-location:is(:hover, :focus-within) .about-location-time { display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .about-entered .about-word, .about-entered .about-chip {
-    animation: about-rise 360ms ease-out var(--about-delay, 0ms) backwards;
-  }
-  .about-entered .about-underlined .about-word::after {
-    animation: about-draw 440ms ease-out 150ms backwards;
-  }
-  .about-location.about-entered .about-location-pill::before {
-    animation: about-pulse 560ms ease-out;
-  }
+
+@media (max-width: 48rem) {
+  .portfolio-page #about.finance-about { width: calc(100% - 2rem); }
 }
-@keyframes about-rise { from { opacity: 0; transform: translateY(.45rem); } }
+@media (prefers-reduced-motion: no-preference) {
+  .about-motion #about-title:not(.about-entered) .about-word,
+  .about-motion .about-chips:not(.about-entered) li { opacity: 0; }
+  .about-motion .about-keywords:not(.about-entered) span::after { transform: scaleX(0); }
+  .about-entered .about-word, .about-chips.about-entered li {
+    animation: about-rise 300ms ease-out var(--about-delay, 0ms) backwards;
+  }
+  .about-keywords.about-entered span::after { animation: about-draw 430ms ease-out; }
+  .about-location.about-entered .about-location-pill::before { animation: about-pulse 560ms ease-out; }
+}
+@keyframes about-rise { from { opacity: 0; transform: translateY(.4rem); } }
 @keyframes about-draw { from { opacity: 0; transform: scaleX(0); } }
 @keyframes about-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: .52; transform: scale(1.65); }
+  50% { opacity: .55; transform: scale(1.65); }
 }
