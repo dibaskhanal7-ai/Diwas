@@ -110,10 +110,11 @@ function updateNavigation() {
   const range = root.scrollHeight - root.clientHeight;
   const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
   const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
-  const activationTop = headerBottom + (executiveNav ? 64 : 40);
-  const active = range > 0 && window.scrollY >= range - 1
+  const drawerLocation = executiveNav && location.hash && sectionLinks.find(({ link }) =>
+    link.hash === location.hash && link.closest(".advisory-drawer"));
+  const active = drawerLocation || (range > 0 && window.scrollY >= range - 1
     ? sectionLinks.at(-1)
-    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= activationTop);
+    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= headerBottom + 40));
   const nextLink = active?.link;
 
   if (currentHeaderHeight !== headerBottom) {
