@@ -1,24 +1,29 @@
-const yahooCloses = require("../data/yahoo-last-close.json");
-const nepseClose = require("../data/nepse-last-close.json");
+const { marketCloses, nepseItem, yahooSource } = require("../lib/market-quotes");
 const loadNepse = require("../lib/nepse-source");
 
-const hour = 3600000;
+const cacheMs = 5 * 60_000;
 let cached;
 let pending;
 
-function nepseItem(quote) {
-  return {
-    label: "NEPSE", symbol: "NEPSE", value: quote.index, change: quote.change,
-    percent: quote.percent, asOf: quote.asOf, marketOpen: quote.marketOpen,
-    delayed: quote.fallback,
-  };
+function marketOpen(meta, now) {
+  if (meta.marketState === "REGULAR") return true;
+  if (["PRE", "PREPRE", "POST", "POSTPOST", "CLOSED"].includes(meta.marketState)) return false;
+
+  // The chart endpoint can supply the exchange's regular session instead of a state.
+  const { start, end } = meta.currentTradingPeriod?.regular ?? {};
+  if (Number.isFinite(start) && Number.isFinite(end) && start < end &&
+      Math.abs(now / 1000 - start) < 4 * 86400) {
+    return now >= start * 1000 && now < end * 1000;
+  }
+  return null;
 }
 
-function chartQuote(chart, instrument) {
+function chartQuote(chart, instrument, fetchedAt) {
   const { meta, timestamp, indicators } = chart;
-  const value = meta?.regularMarketPrice;
+  const price = meta?.regularMarketPrice;
   const quoteTime = meta?.regularMarketTime;
-  if (!Number.isFinite(value) || !Number.isFinite(quoteTime)) throw new Error("Quote missing");
+  if (!Number.isFinite(price) || !Number.isFinite(quoteTime) ||
+      quoteTime <= 0 || quoteTime * 1000 > fetchedAt + 60_000) throw new Error("Quote missing");
   const session = new Intl.DateTimeFormat("en-CA", {
     timeZone: meta.exchangeTimezoneName, year: "numeric", month: "2-digit", day: "2-digit",
   });
@@ -32,12 +37,13 @@ function chartQuote(chart, instrument) {
     }
   }
   if (!Number.isFinite(previous) || previous === 0) throw new Error("Previous close missing");
-  const change = value - previous;
+  const change = price - previous;
   return {
-    label: instrument.label, symbol: instrument.symbol, value,
+    label: instrument.label, symbol: instrument.symbol, price,
     change: Math.round(change * 10000) / 10000,
-    percent: Math.round(change / previous * 10000) / 100,
-    asOf: new Date(quoteTime * 1000).toISOString(), delayed: false,
+    pct: Math.round(change / previous * 10000) / 100,
+    asOf: new Date(quoteTime * 1000).toISOString(), source: yahooSource,
+    marketOpen: marketOpen(meta, fetchedAt), fetchedAt: new Date(fetchedAt).toISOString(),
   };
 }
 
@@ -48,28 +54,30 @@ async function yahooQuote(instrument) {
       const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(4500) });
       if (!response.ok) continue;
       const data = await response.json();
-      return chartQuote(data.chart.result[0], instrument);
+      return chartQuote(data.chart.result[0], instrument, Date.now());
     } catch {
-      // Try Yahoo Finance’s other chart host.
+      // Try Yahoo Finance's other chart host.
     }
   }
   return null;
 }
 
+async function nepseQuote() {
+  const quote = await loadNepse();
+  return quote.fallback ? null : { ...nepseItem(quote), fetchedAt: new Date().toISOString() };
+}
+
 async function refresh() {
-  const old = cached?.payload.instruments ?? { NEPSE: nepseItem(nepseClose), ...yahooCloses };
-  const entries = Object.entries(yahooCloses);
-  const [nepse, ...yahoo] = await Promise.all([
-    loadNepse(), ...entries.map(([, instrument]) => yahooQuote(instrument)),
-  ]);
-  const keepNewest = (quote, previous) => quote && !quote.delayed && Date.parse(quote.asOf) >= Date.parse(previous.asOf)
-    ? quote : { ...previous, delayed: true };
-  const instruments = Object.fromEntries([
-    ["NEPSE", keepNewest(nepseItem(nepse), old.NEPSE)],
-    ...entries.map(([id], index) => [id, keepNewest(yahoo[index], old[id])]),
-  ]);
-  const expires = Date.now() + hour;
-  return { payload: { instruments }, expires };
+  const old = cached?.payload.instruments ?? marketCloses;
+  const entries = Object.entries(marketCloses);
+  const quotes = await Promise.allSettled(entries.map(([id, instrument]) =>
+    id === "NEPSE" ? nepseQuote() : yahooQuote(instrument)));
+  const instruments = Object.fromEntries(entries.map(([id], index) => {
+    const quote = quotes[index].value;
+    return [id, quote && Date.parse(quote.asOf) >= Date.parse(old[id].asOf)
+      ? quote : { ...old[id], stale: true }];
+  }));
+  return { payload: { instruments }, expires: Date.now() + cacheMs };
 }
 
 module.exports = async function handler(req, res) {
