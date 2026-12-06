@@ -51,30 +51,55 @@ const experience = [
 const encode = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
-export function advisoryDrawer(isHub) {
+export function executiveNavigation(header, isHub) {
   const hub = isHub ? '' : 'finance-hub.html';
   const home = isHub ? 'index.html' : '';
-  const item = (prefix, id, label, translation) =>
-    '<li><a href="' + prefix + '#' + id + '" data-hub-text="' + translation + '">' + label + '</a></li>';
-  return `<div class="advisory-drawer">
-    <div role="group" aria-labelledby="advisory-drawer-hub">
-      <p id="advisory-drawer-hub" data-hub-text="finance">Finance Hub</p>
-      <ul>${[
-        ['dashboard', 'Dashboard', 'dashboard'], ['global-markets', 'Markets', 'jump-global-markets'],
-        ['central-banks', 'Central Banks', 'central-banks'], ['economic-indicators', 'Macro', 'jump-economic-indicators'],
-        ['market-news', 'News', 'jump-market-news'], ['financial-tools', 'Tools', 'jump-financial-tools'],
-        ['research', 'Research', 'research'],
-      ].map(([id, label, translation]) => item(hub, id, label, translation)).join('')}</ul>
-    </div>
-    <div role="group" aria-labelledby="advisory-drawer-portfolio">
-      <p id="advisory-drawer-portfolio">Portfolio &amp; Advisory</p>
-      <ul>${[
-        ['selected-work', 'Work &amp; Models', 'selected-work'], ['services', 'Services', 'services'],
-        ['about', 'About', 'about'], ['contact', 'Contact', 'contact'],
-      ].map(([id, label, translation]) => item(home, id, label, translation)).join('')}</ul>
-    </div>
-    <a class="button primary advisory-book" href="${home}#advisory-booking">Book a Call</a>
+  const label = (key, copy) => '<span data-hub-text="' + key + '">' + copy + '</span>';
+  const switcher = `<div class="exec-switcher" data-mode="${isHub ? 'finance' : 'about'}" role="group" aria-label="Switch site section">
+    <a data-mode-link href="${home}#about"${isHub ? '' : ' aria-current="page"'}>${label('about', 'About')}</a>
+    <a data-mode-link href="${hub}#dashboard"${isHub ? ' aria-current="page"' : ''}>${label('finance', 'Finance Hub')}</a>
   </div>`;
+  const contact = '<a class="exec-contact" href="' + home + '#contact">' + label('contact', 'Contact') + '</a>';
+  const booking = `<div class="exec-booking">
+    <a class="exec-book" href="${home}#advisory-booking">Book a Call <span aria-hidden="true">↗</span></a>
+    <small>Portfolio &amp; Advisory Consultation</small>
+  </div>`;
+  const row = (href, title, key, description = '') =>
+    '<li><a href="' + href + '">' + (key ? label(key, title) : title) +
+    (description ? '<small>' + description + '</small>' : '') + '</a></li>';
+
+  return header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open +
+    `<div class="exec-desktop">
+      <div class="exec-desktop-modes">${switcher}
+        <details class="hub-nav exec-explore">
+          <summary>Explore</summary>
+          <div class="hub-nav-links">${[
+            ['dashboard', 'Dashboard', 'dashboard'], ['global-markets', 'Global Markets', 'global-markets'],
+            ['central-banks', 'Central Banks', 'central-banks'], ['economic-indicators', 'Economic Indicators', 'economic-indicators'],
+            ['market-news', 'Market News', 'market-news'], ['financial-tools', 'Financial Tools', 'financial-tools'],
+            ['research', 'Research', 'research'],
+          ].map(([id, title, key]) => '<a href="' + hub + '#' + id + '">' + label(key, title) + '</a>').join('')}</div>
+        </details>
+      </div>
+      <div class="exec-desktop-utilities">${contact}${booking}</div>
+    </div>
+    <div class="advisory-drawer">
+      ${switcher}
+      <div class="exec-drawer-scroll">
+        <div role="group" aria-labelledby="exec-profile-title">
+          <p class="exec-group-label" id="exec-profile-title">Profile</p>
+          <ul>${row(home + '#home', 'Home')}${row(home + '#about', 'About', 'about', 'Personal &amp; Background')}</ul>
+        </div>
+        <div role="group" aria-labelledby="exec-finance-title">
+          <p class="exec-group-label" id="exec-finance-title">${label('finance', 'Finance Hub')}</p>
+          <ul>${row(hub + '#dashboard', 'Finance Hub', 'finance', 'Overview')}
+            ${row(hub + '#global-markets', 'Market', 'jump-global-markets')}
+            ${row(hub + '#financial-tools', 'Tools', 'jump-financial-tools')}
+            ${row(hub + '#research', 'Guides')}</ul>
+        </div>
+      </div>
+      <div class="exec-drawer-bottom">${contact}${booking}</div>
+    </div>` + close);
 }
 
 export const marketThesis = `<article class="card advisory-thesis" aria-labelledby="current-thesis-title">
