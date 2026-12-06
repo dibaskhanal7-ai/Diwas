@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/nepse.js": {
+      "maxDuration": 45,
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    }
+  }
+}

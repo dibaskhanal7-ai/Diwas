@@ -18,6 +18,8 @@ const pages = [
 
 await mkdir(output);
 await cp("assets", output + "/assets", { recursive: true });
+await mkdir(output + "/data");
+await cp("data/nepse-last-close.json", output + "/data/nepse-last-close.json");
 await cp(".nojekyll", output + "/.nojekyll");
 await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
