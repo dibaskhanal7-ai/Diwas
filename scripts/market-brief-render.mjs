@@ -1,13 +1,11 @@
+import { banks, eventStatus } from "./update-fed-calendar.mjs";
+
 const day = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kathmandu", day: "numeric", month: "short", year: "numeric",
 });
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto", style: "short" });
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escape = value => String(value).replace(/[&<>"']/g, character => entities[character]);
-const banks = {
-  NRB: { name: "Nepal Rastra Bank", host: "nrb.org.np", label: "NRB policy rate" },
-  RBI: { name: "Reserve Bank of India", host: "rbi.org.in", label: "RBI repo rate" },
-};
 
 function link(href, label, host) {
   const url = new URL(href);
@@ -50,21 +48,58 @@ function storyRows(stories) {
 function renderRates(rates) {
   const entries = Object.entries(banks).map(([key, bank]) => {
     const rate = rates[key];
-    if (!Number.isFinite(rate?.percent) || !rate.asOf || !rate.source) return escape(bank.label) + ' unavailable';
-    return escape(bank.label) + ' <strong>' + rate.percent.toFixed(2) + '%</strong> · as of ' +
-      dateLabel(rate.asOf) + ' (' + link(rate.source, bank.name, bank.host) + ')';
+    const pct = value => value.toFixed(2) + '%';
+    let amount = "Unavailable";
+    if (rate?.asOf && rate.source) {
+      if (Number.isFinite(rate.percent)) amount = pct(rate.percent);
+      if (Number.isFinite(rate.lowerPercent) && Number.isFinite(rate.upperPercent)
+          && rate.lowerPercent <= rate.upperPercent) {
+        amount = rate.lowerPercent.toFixed(2) + '–' + pct(rate.upperPercent);
+      }
+    }
+    return '              <li class="policy-rate" data-policy-rate="' + key + '">' +
+      '<span class="policy-bank">' + key + '</span> <span class="policy-bank-name">' + escape(bank.name) + '</span>' +
+      '<div class="policy-rate-label">' + escape(bank.rate) + '</div>' +
+      '<strong class="policy-rate-value">' + escape(amount) + '</strong>' +
+      (amount === "Unavailable" ? '' : '<p class="market-brief-meta">As of ' + dateLabel(rate.asOf) +
+        ' · ' + link(rate.source, 'Source', bank.host) + '</p>') + '</li>';
   });
-  return '          <p class="market-brief-meta"><strong>Policy rates</strong> · ' + entries.join(' &nbsp;|&nbsp; ') + '</p>';
+  return '            <h5 class="policy-heading">Policy rates</h5>\n' +
+    '            <ul class="policy-rates">\n' + entries.join("\n") + '\n            </ul>';
 }
 
 function renderCalendar(calendar) {
-  const entries = [...calendar].sort((a, b) => b.date.localeCompare(a.date)).map(event => {
-    const bank = banks[event.bank];
-    return '              <li>' + escape(event.title) + ' · ' + dateLabel(event.date) +
-      (event.endDate ? ' – ' + dateLabel(event.endDate) : '') + ' · ' + link(event.source, bank.name, bank.host) + '</li>';
-  });
-  return entries.length ? '          <details><summary>Policy calendar</summary>\n' +
-    '            <ul class="market-brief-list">\n' + entries.join("\n") + '\n            </ul>\n          </details>' : '';
+  const now = new Date();
+  const entries = [...calendar].sort((a, b) => a.sortDate.localeCompare(b.sortDate) || a.id.localeCompare(b.id))
+    .map(event => {
+      const bank = banks[event.bank];
+      const end = event.endDate ?? event.sortDate;
+      const status = eventStatus(event.bank, end, now);
+      return '                  <li id="' + escape(event.id) + '" class="policy-event" data-policy-bank="' + escape(event.bank) +
+        '" data-policy-end="' + escape(end) + '" data-policy-zone="' + escape(bank.timeZone) + '">' +
+        '<div class="policy-event-meta"><span class="policy-bank">' + escape(event.bank) + '</span>' +
+        '<span>' + escape(event.country) + '</span><span class="policy-event-status" data-policy-status="' + status + '">' +
+        status + '</span></div><div class="policy-event-title">' + escape(event.title) + '</div>' +
+        '<p class="market-brief-meta"><time datetime="' + escape(event.sortDate) + '">' + escape(event.dateLabel) + '</time>' +
+        ' · ' + link(event.sourceUrl, event.bankFullName, bank.host) + '</p></li>';
+    });
+  const filters = ["All", ...Object.keys(banks)].map(bank =>
+    '<button type="button" aria-controls="policy-calendar-events" aria-pressed="' + (bank === "All") +
+    '" data-policy-filter="' + bank + '">' + bank + '</button>');
+  return [
+    '            <section class="policy-calendar" aria-labelledby="policy-calendar-title">',
+    '              <h5 class="policy-heading" id="policy-calendar-title" tabindex="-1">Policy calendar</h5>',
+    '              <div class="policy-filters" role="group" aria-label="Filter policy calendar by bank" hidden>' +
+       filters.join('') + '</div>',
+    '              <p class="market-brief-meta" data-policy-count aria-live="polite">' + entries.length + ' events</p>',
+    '              <div class="policy-events-scroll" role="region" aria-label="Policy calendar events" tabindex="0">',
+    '                <ol id="policy-calendar-events" class="policy-events">',
+    entries.join("\n"),
+    '                </ol>',
+    '              </div>',
+    '              <a class="policy-top" href="#policy-calendar-title">Top <span aria-hidden="true">↑</span></a>',
+    '            </section>',
+  ].join("\n");
 }
 
 export function renderMarketBrief({ updatedAt, stories, centralBanks = [] }, rates, calendar) {
