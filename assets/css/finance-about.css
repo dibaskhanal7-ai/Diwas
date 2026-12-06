@@ -98,7 +98,12 @@
   font: 650 .73rem/1.25 var(--body);
   white-space: nowrap;
 }
-.about-location:is(:hover, :focus-within) .about-location-time { display: block; }
+.about-location-time time { font-variant-numeric: tabular-nums; text-align: end; }
+.about-location:is(:hover, :focus-within) .about-location-time {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35rem .85rem;
+}
 
 @media (max-width: 48rem) {
   .portfolio-page #about.finance-about { width: calc(100% - 2rem); }

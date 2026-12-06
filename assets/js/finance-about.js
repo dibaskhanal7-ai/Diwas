@@ -4,15 +4,23 @@
 
   const location = about.querySelector(".about-location");
   const pill = location.querySelector("button");
-  const clock = location.querySelector("time");
-  const formatter = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", second: "2-digit",
-  });
+  const clocks = [
+    { id: "about-nepal-time", zone: "Asia/Kathmandu", label: "NPT" },
+    { id: "about-pune-time", zone: "Asia/Kolkata", label: "IST" },
+  ].map(({ id, zone, label }) => ({
+    element: location.querySelector("#" + id),
+    formatter: new Intl.DateTimeFormat("en-IN", {
+      timeZone: zone, hour: "numeric", minute: "2-digit", second: "2-digit",
+    }),
+    label,
+  }));
   let timer;
   function updateClock() {
     const now = new Date();
-    clock.dateTime = now.toISOString();
-    clock.textContent = formatter.format(now) + " IST";
+    for (const { element, formatter, label } of clocks) {
+      element.dateTime = now.toISOString();
+      element.textContent = formatter.format(now) + " " + label;
+    }
   }
   function syncClock() {
     clearInterval(timer);
@@ -24,7 +32,10 @@
   location.addEventListener("pointerleave", syncClock);
   location.addEventListener("focusin", syncClock);
   location.addEventListener("focusout", () => queueMicrotask(syncClock));
-  pill.addEventListener("click", syncClock);
+  pill.addEventListener("click", () => {
+    pill.focus({ preventScroll: true });
+    syncClock();
+  });
   updateClock();
 
 
