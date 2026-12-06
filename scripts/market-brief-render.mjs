@@ -6,6 +6,8 @@ const day = new Intl.DateTimeFormat("en-GB", {
 const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto", style: "short" });
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escape = value => String(value).replace(/[&<>"']/g, character => entities[character]);
+// National flag artwork from Wikimedia Commons. The bank name supplies the accessible label.
+const rateFlags = { NRB: "nepal", RBI: "india", FED: "usa" };
 
 function link(href, label, host) {
   const url = new URL(href);
@@ -58,7 +60,9 @@ function renderRates(rates) {
       }
     }
     return '              <li class="policy-rate" data-policy-rate="' + key + '">' +
-      '<span class="policy-bank">' + key + '</span> <span class="policy-bank-name">' + escape(bank.name) + '</span>' +
+      '<span class="policy-bank"><img src="assets/img/flag-' + rateFlags[key] +
+      '.svg" alt="" width="18" height="14" style="object-fit:contain;vertical-align:middle"> ' + key +
+      '</span> <span class="policy-bank-name">' + escape(bank.name) + '</span>' +
       '<div class="policy-rate-label">' + escape(bank.rate) + '</div>' +
       '<strong class="policy-rate-value">' + escape(amount) + '</strong>' +
       (amount === "Unavailable" ? '' : '<p class="market-brief-meta">As of ' + dateLabel(rate.asOf) +
