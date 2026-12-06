@@ -78,20 +78,20 @@ function metricCard(key, snapshot, chart = false) {
 }
 
 const bankRegions = { RBI: 'IN', NRB: 'NP', FED: 'US' };
-const bankFlags = { RBI: '🇮🇳', NRB: '🇳🇵', FED: '🇺🇸' };
+const bankFlags = { RBI: 'india', NRB: 'nepal', FED: 'usa' };
 const decisions = {
   NRB: { date: '2026-11-30', bps: '0 bps', stance: 'Cautiously accommodative' },
   RBI: { date: '2026-12-04', bps: '+50 bps', stance: 'Calibrated tightening' },
   FED: { date: '2026-10-28', bps: '0 bps', stance: 'Target range maintained' },
 };
-const bankTag = bank => '<span class="hub-bank-tag"><span aria-hidden="true">' + bankFlags[bank] + '</span> ' + bank + '</span>';
+const bankTag = bank => '<span class="hub-bank-tag"><img src="assets/img/flag-' + bankFlags[bank] +
+  '.svg" alt="" width="17" height="12"> ' + bank + '</span>';
 
 function fedRate(rates, snapshot) {
   const lower = snapshot.values.fedLower;
   const upper = snapshot.values.fedUpper;
   const current = rates.FED;
-  if (!lower || !upper || lower.asOf !== upper.asOf || lower.asOf < current.asOf || lower.value > upper.value ||
-      snapshot.providers.fedLower?.status !== 'ok' || snapshot.providers.fedUpper?.status !== 'ok') return current;
+  if (!lower || !upper || lower.asOf !== upper.asOf || lower.asOf < current.asOf || lower.value > upper.value) return current;
   const history = new Map(upper.history?.map(row => [row.date, row.value]));
   const dates = (lower.history ?? []).filter(row => history.has(row.date));
   const previous = dates.findLast(({ date, value }) => value !== lower.value || history.get(date) !== upper.value);
@@ -99,10 +99,9 @@ function fedRate(rates, snapshot) {
   if (lower.value === current.lowerPercent && upper.value === current.upperPercent && previous?.date < current.asOf) return current;
   const lowerChange = Math.round((lower.value - (previous?.value ?? current.lowerPercent)) * 100);
   const upperChange = Math.round((upper.value - (history.get(previous?.date) ?? current.upperPercent)) * 100);
-  const firstNew = dates.find(({ date }) => date > (previous?.date ?? current.asOf));
   const bps = lowerChange === upperChange ? (lowerChange > 0 ? '+' : '') + lowerChange + ' bps' : '';
   return { lowerPercent: lower.value, upperPercent: upper.value, asOf: lower.asOf,
-    firstObserved: firstNew?.date, source: lower.url, bps, series: true };
+    source: lower.url, bps, series: true, saved: ['fedLower', 'fedUpper'].some(key => snapshot.providers[key]?.status === 'failed') };
 }
 
 function bankCard(bank, rates, calendar, snapshot) {
@@ -115,7 +114,8 @@ function bankCard(bank, rates, calendar, snapshot) {
     '<dl class="hub-rate-detail"><div><dt>' + t('last-change', 'Last change') + '</dt><dd>' + escape(official.bps || decision.bps || '—') +
     '</dd></div><div><dt>' + t('stance', 'Policy stance') + '</dt><dd>' + escape(decision.stance || 'See latest statement') + '</dd></div></dl>' +
     '<p class="hub-detail">' + (official.series ? t('observation', 'Observation') : t('decision-date', 'Decision date')) + ' · ' + escape(showDate(official.asOf)) +
-    ' · ' + source(official.series ? 'FRED' : bank, official.source) + '</p>' +
+    ' · ' + source(official.series ? 'FRED' : bank, official.source) +
+    (official.saved ? ' · ' + t('saved', 'Saved observation') : '') + '</p>' +
     (bank === 'FED' && snapshot.values.fedEffective ? '<p class="hub-detail">Effective rate · ' + number(snapshot.values.fedEffective.value) + '% · ' +
       escape(showDate(snapshot.values.fedEffective.asOf)) + ' · ' + source('FRED', snapshot.values.fedEffective.url) + '</p>' : '') +
     (next ? '<p><a class="hub-next" href="' + safeUrl(next.sourceUrl) + '" data-meeting="' + escape(next.sortDate) +
