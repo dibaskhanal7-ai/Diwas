@@ -1,0 +1,195 @@
+{
+  "profile": {
+    "name": "Diwas Khanal",
+    "portrait": {
+      "src": "assets/img/diwas-khanal.webp",
+      "alt": "Diwas Khanal in a suit",
+      "width": 855,
+      "height": 1011
+    },
+    "copyright": "© Diwas Khanal"
+  },
+  "seo": {
+    "title": "Diwas Khanal | Finance Portfolio",
+    "description": "Finance portfolio of Diwas Khanal covering education, experience, financial modeling, projects, and market research.",
+    "canonical": "https://dibaskhanal7-ai.github.io/Diwas/",
+    "image": "assets/img/og-card.png"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "nav": "Sections",
+    "menu": "Menu",
+    "theme": "Dark mode",
+    "failure": "The portfolio could not load. Please refresh and try again."
+  },
+  "sections": [
+    {
+      "id": "home",
+      "nav": "Home",
+      "kind": "hero",
+      "title": "Diwas Khanal",
+      "summary": "I’m a finance enthusiast focused on understanding businesses, analyzing financial data, and making informed decisions.",
+      "actions": [
+        {
+          "label": "Explore my work",
+          "href": "#projects"
+        },
+        {
+          "label": "Download CV",
+          "href": "assets/downloads/diwas-khanal-cv.pdf",
+          "download": true
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "nav": "About",
+      "kind": "text",
+      "title": "About",
+      "paragraphs": [
+        "I am a finance enthusiast with a curious mind and a strong inclination towards analytical and strategic thinking. I enjoy exploring complex business challenges, connecting data with insights, and transforming ideas into meaningful solutions.",
+        "Driven by curiosity, continuous learning, and a desire to create value, I believe every experience and interaction offers an opportunity to grow, regardless of the industry or discipline."
+      ]
+    },
+    {
+      "id": "education",
+      "nav": "Education",
+      "kind": "cards",
+      "title": "Education",
+      "items": [
+        {
+          "title": "MBA in Finance",
+          "subtitle": "SCMHRD",
+          "description": "Pune, India"
+        },
+        {
+          "title": "BBA in Finance",
+          "subtitle": "Kathmandu University",
+          "description": "Seventh-semester batch topper."
+        }
+      ]
+    },
+    {
+      "id": "toolkit",
+      "nav": "Toolkit",
+      "kind": "cards",
+      "title": "Toolkit",
+      "items": [
+        {
+          "title": "Microsoft Excel",
+          "description": "Financial modeling and spreadsheet-based business tools."
+        },
+        {
+          "title": "Bloomberg",
+          "description": "Financial markets and company research."
+        },
+        {
+          "title": "Power BI",
+          "description": "Data visualization and reporting."
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "nav": "Experience",
+      "kind": "cards",
+      "title": "Experience",
+      "items": [
+        {
+          "title": "Finance and Strategy Intern",
+          "subtitle": "Bottlers Nepal Limited",
+          "period": "Apr–Jun 2026",
+          "description": "Supported corporate finance and strategic planning activities."
+        },
+        {
+          "title": "Client Operations Intern",
+          "subtitle": "Himalayan Social Journey",
+          "period": "Sep–Dec 2024",
+          "description": "Supported client service and travel operations."
+        },
+        {
+          "title": "Capital Markets Intern",
+          "subtitle": "Nepal Stock Exchange",
+          "period": "Jun–Aug 2024",
+          "description": "Supported market research and listing operations."
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "nav": "Projects",
+      "kind": "cards",
+      "title": "Projects",
+      "items": [
+        {
+          "title": "Wholesale Grocery ERP",
+          "subtitle": "Microsoft Excel",
+          "description": "Built an Excel-based ERP for a large wholesale grocery business."
+        },
+        {
+          "title": "Nepal Inbound Tourism",
+          "subtitle": "Business concept",
+          "description": "Developed a business concept for inbound tourism in Nepal."
+        },
+        {
+          "title": "NEPSE and Macroeconomic Variables",
+          "subtitle": "Research",
+          "description": "Studied the relationship between the NEPSE index and macroeconomic variables.",
+          "link": {
+            "label": "Read the paper",
+            "href": "assets/downloads/nepse-index-macroeconomic-variables.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "certifications",
+      "nav": "Certifications",
+      "kind": "cards",
+      "title": "Certifications",
+      "items": [
+        {
+          "title": "Bloomberg Market Concepts",
+          "subtitle": "Bloomberg for Education"
+        },
+        {
+          "title": "Bloomberg Finance Fundamentals",
+          "subtitle": "Bloomberg for Education"
+        },
+        {
+          "title": "Financial Modeling",
+          "subtitle": "[FINANCIAL_MODELING_ISSUER]"
+        },
+        {
+          "title": "Data Visualization",
+          "subtitle": "[DATA_VISUALIZATION_ISSUER]"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "nav": "Contact",
+      "kind": "contact",
+      "title": "Contact",
+      "summary": "I’m open to conversations about finance, research, and business strategy.",
+      "links": [
+        {
+          "label": "Phone",
+          "value": "[PHONE]"
+        },
+        {
+          "label": "Email",
+          "value": "[EMAIL]"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/diwas-khanal-43197a288"
+        },
+        {
+          "label": "Instagram",
+          "value": "[INSTAGRAM]"
+        }
+      ]
+    }
+  ]
+}
