@@ -1,22 +1,17 @@
 name: Deploy portfolio to GitHub Pages
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: github-pages
   cancel-in-progress: false
-
 jobs:
   deploy:
-    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -26,14 +21,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-        id: pages
-      - name: Stage public files
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Copy static files unchanged
         run: |
-          node scripts/stage-pages.mjs
+          mkdir public
+          cp --parents index.html 404.html robots.txt sitemap.xml CNAME .nojekyll data/content.json assets/css/portfolio.css assets/js/portfolio.js assets/img/favicon.svg assets/img/og-card.png assets/img/diwas-khanal.webp assets/downloads/diwas-khanal-cv.pdf assets/downloads/nepse-index-macroeconomic-variables.pdf public/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
-      - uses: actions/deploy-pages@v4
-        id: deploy
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4

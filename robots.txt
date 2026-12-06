@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://dibaskhanal7-ai.github.io/Diwas/sitemap.xml
