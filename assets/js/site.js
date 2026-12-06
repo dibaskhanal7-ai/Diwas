@@ -300,7 +300,7 @@ if (topLink && homeSection) {
     const heading = homeSection.querySelector("h1");
     if (!heading) return;
     heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    requestAnimationFrame(() => heading.focus({ preventScroll: true }));
   });
   syncTopLink();
 }
