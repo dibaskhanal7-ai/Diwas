@@ -6,4 +6,10 @@ The updater checks the official WeNepal Economy and NEPSE & Markets RSS feeds an
 - [Global Voices reuse policy](https://globalvoices.org/about/global-voices-attribution-policy/)
 - [RBI feed directory](https://rbi.org.in/Scripts/rss.aspx) and [reuse policy](https://www.rbi.org.in/scripts/Disclaimer.aspx)
 
-Run `node scripts/update-market-brief.mjs` to refresh locally. Failed enabled feeds and runs with no recent matches preserve the previous snapshot. The workflow uses the repository token for its commit and explicitly dispatches the existing Pages deployment on change.
+Run `node scripts/update-market-brief.mjs` to refresh locally. Runs with no usable updates preserve the previous snapshot. The workflow uses the repository token for its commit and explicitly dispatches the existing Pages deployment on change.
+
+## News APIs
+
+- **NewsData.io** runs once after RSS if the repository Actions secret `NEWSDATA_API_KEY` is set. It uses the free v2 news endpoint, requests metadata only, and accepts results only from publishers already approved for excerpt reuse. See the [API documentation](https://newsdata.io/documentation/news-api) and [terms](https://newsdata.io/terms). A failed configured API request leaves the previous brief intact.
+- **Marketaux** is excluded because its [public terms](https://www.marketaux.com/tos) do not grant public republishing rights.
+- **Finnhub** is excluded because its [terms](https://finnhub.io/terms-of-service) expressly require written permission to redistribute data or derived results.

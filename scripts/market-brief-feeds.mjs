@@ -100,8 +100,14 @@ export function parseFeed(xml, source) {
   });
 }
 
+function titleKey(title) {
+  return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+}
+function linkKey(link) {
+  return link.replace(/^https:\/\/www\./i, "https://").replace(/\/(?=\?|$)/, "");
+}
+
 export function rankStories(stories, now, limit = 5) {
-  const normalize = title => title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
   const score = ({ title, snippet, publishedAt }) => {
     const relevance = keywords.reduce((total, pattern) => total + (pattern.test(title) ? 3 : pattern.test(snippet) ? 1 : 0), 0);
     const age = (now - Date.parse(publishedAt)) / hour;
@@ -114,10 +120,11 @@ export function rankStories(stories, now, limit = 5) {
   const counts = new Map();
   const result = [];
   for (const { story } of ranked) {
-    const title = normalize(story.title);
+    const title = titleKey(story.title);
+    const link = linkKey(story.link);
     const count = counts.get(story.source) ?? 0;
-    if (links.has(story.link) || titles.has(title) || count >= 2) continue;
-    links.add(story.link);
+    if (links.has(link) || titles.has(title) || count >= 2) continue;
+    links.add(link);
     titles.add(title);
     counts.set(story.source, count + 1);
     result.push(story);
@@ -126,8 +133,8 @@ export function rankStories(stories, now, limit = 5) {
   return result;
 }
 
-async function fetchFeed(url, source) {
-  const response = await fetch(url, {
+async function fetchFeed(url, source, request) {
+  const response = await request(url, {
     headers: { Accept: "application/rss+xml, text/xml;q=0.9, application/xml;q=0.8" },
     signal: AbortSignal.timeout(18000),
   });
@@ -138,36 +145,92 @@ async function fetchFeed(url, source) {
   return stories;
 }
 
+export function parseNewsData(payload, key) {
+  if (payload?.status !== "success" || !Array.isArray(payload.results)) {
+    throw new Error("NewsData.io did not return a successful result");
+  }
+  return payload.results.flatMap(item => {
+    if (typeof item?.url !== "string") return [];
+    const source = sources.find(candidate => articleUrl(item.url, candidate.host));
+    if (!source || typeof item.title !== "string" || typeof item.meta_description !== "string") return [];
+    const link = articleUrl(item.url, source.host);
+    const title = plain(item.title);
+    const snippet = excerpt(item.meta_description);
+    const published = Date.parse(item.published_at);
+    const author = Array.isArray(item.creator)
+      ? item.creator.filter(name => typeof name === "string").map(plain).filter(Boolean).join(", ")
+      : "";
+    if (!title || !snippet || !Number.isFinite(published) || (source.license && !author) ||
+        (key && [item.url, item.title, item.meta_description, author].some(value => value.includes(key)))) return [];
+    return [{ title, link, source: source.name, region: source.region, publishedAt: new Date(published).toISOString(), snippet,
+      ...(author && { author }), ...(source.license && { license: source.license }),
+    }];
+  });
+}
+
+async function fetchNewsData(key, request) {
+  const url = new URL("https://newsdata.io/api/2/news");
+  url.search = new URLSearchParams({
+    source_url: sources.map(source => source.host).join(","),
+    timeframe: "48", size: "10", content: "0", remove_duplicate: "1",
+  });
+  try {
+    const response = await request(url, {
+      headers: { Accept: "application/json", "X-ACCESS-KEY": key },
+      signal: AbortSignal.timeout(12000),
+      redirect: "error",
+    });
+    if (!response.ok) {
+      console.warn("NewsData.io skipped (HTTP " + response.status + ")");
+      return null;
+    }
+    const stories = parseNewsData(await response.json(), key);
+    console.log("NewsData.io: " + stories.length + " reusable entries");
+    return stories;
+  } catch {
+    // Do not log exceptions, headers, or response bodies from authenticated requests.
+    console.warn("NewsData.io skipped (request or response failed)");
+    return null;
+  }
+}
+
 const regionSlots = [["Nepal", 2], ["India", 1], ["World markets", 2]];
 const nepaliFinance = /\b(?:NEPSE|SEBON|NRB|Nepal(?:i)?|Kathmandu|Biratnagar|Rastra Bank|per tola)\b|नेपाल|नेप्से|सेबोन|राष्ट्र बैंक/iu;
 
 export function selectBrief(stories, previous, now) {
-  return regionSlots.flatMap(([region, limit]) => {
-    const candidates = stories.filter(story => story.region === region &&
+  const selected = [];
+  const available = story => !selected.some(item => linkKey(item.link) === linkKey(story.link) ||
+    titleKey(item.title) === titleKey(story.title)) && selected.filter(item => item.source === story.source).length < 2;
+
+  for (const [region, limit] of regionSlots) {
+    const candidates = stories.filter(story => story.region === region && available(story) &&
       (region !== "Nepal" || nepaliFinance.test(story.title + " " + story.snippet)));
-    const fresh = rankStories(candidates, now, limit);
-    const completed = [...fresh];
-    for (const story of previous.filter(item => item.region === region)) {
-      if (completed.length === limit) break;
-      if (completed.some(item => item.link === story.link || item.title === story.title) ||
-          completed.filter(item => item.source === story.source).length >= 2) continue;
-      completed.push(story);
+    const start = selected.length;
+    const fresh = rankStories(candidates, now, candidates.length);
+    for (const story of [...fresh, ...previous.filter(item => item.region === region)]) {
+      if (selected.length - start === limit) break;
+      if (available(story)) selected.push(story);
     }
-    return completed;
-  });
+  }
+  return selected;
 }
 
-export async function refreshBrief(now = Date.now()) {
+export async function refreshBrief(now = Date.now(), { key = process.env.NEWSDATA_API_KEY?.trim(), request = fetch } = {}) {
   const results = await Promise.allSettled(sources.flatMap(source =>
-    source.urls.map(url => fetchFeed(url, source))
+    source.urls.map(url => fetchFeed(url, source, request))
   ));
   const failures = results.filter(result => result.status === "rejected");
-  if (failures.length) {
-    throw new AggregateError(failures.map(result => result.reason), "Feed check failed; keeping the previous Market Brief");
+  if (failures.length) console.warn(failures.length + " RSS feed(s) skipped");
+  const apiStories = key ? await fetchNewsData(key, request) : [];
+  if (!key) console.log("NewsData.io skipped (NEWSDATA_API_KEY is missing)");
+  if (apiStories === null || (failures.length === results.length && !apiStories.length)) {
+    console.log("No usable update from the configured providers; keeping the previous Market Brief");
+    return;
   }
+  const rssStories = results.flatMap(result => result.status === "fulfilled" ? result.value : []);
   const output = new URL("../data/news.json", import.meta.url);
   const previous = JSON.parse(await readFile(output, "utf8"));
-  const stories = selectBrief(results.flatMap(result => result.value), previous.stories, now);
+  const stories = selectBrief([...rssStories, ...apiStories], previous.stories, now);
   if (stories.length < 5) {
     console.log("Not enough qualifying regional stories; keeping the previous Market Brief");
     return;
