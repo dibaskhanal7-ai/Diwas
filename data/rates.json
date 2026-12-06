@@ -1,0 +1,12 @@
+{
+  "NRB": {
+    "percent": 4.25,
+    "asOf": "2026-11-30",
+    "source": "https://www.nrb.org.np/contents/uploads/2026/11/Monetary_Policy_83_84_Q1_Review.pdf#page=5"
+  },
+  "RBI": {
+    "percent": 6.00,
+    "asOf": "2026-12-04",
+    "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+  }
+}
