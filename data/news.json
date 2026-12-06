@@ -1,4 +1,19 @@
 {
-  "updatedAt": null,
-  "stories": []
+  "updatedAt": "2026-12-06T19:43:18.589Z",
+  "stories": [
+    {
+      "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+      "source": "Reserve Bank of India",
+      "publishedAt": "2026-12-04T13:50:00.000Z",
+      "snippet": "The extant regulatory framework for banks covers the issuance of debt capital instruments for regulatory capital purposes and Long Term…"
+    },
+    {
+      "title": "Auction of State Government Securities",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64131",
+      "source": "Reserve Bank of India",
+      "publishedAt": "2026-12-04T13:45:00.000Z",
+      "snippet": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹31,960 Crore (Face Value)."
+    }
+  ]
 }
