@@ -1,0 +1,59 @@
+.portfolio-page {
+  --backdrop-start: #eeeaf8;
+  --backdrop-end: #dceef6;
+}
+
+:root[data-theme="dark"] .portfolio-page {
+  --backdrop-start: #191a30;
+  --backdrop-end: #172b3c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .portfolio-page {
+    --backdrop-start: #191a30;
+    --backdrop-end: #172b3c;
+  }
+}
+
+body.portfolio-page { isolation: isolate; }
+
+.page-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  background: linear-gradient(135deg, var(--backdrop-start) 20%, var(--backdrop-end) 80%);
+  transform: translate3d(var(--backdrop-shift, 0px), var(--backdrop-shift, 0px), 0);
+}
+
+.page-backdrop canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-page #home.finance-hero::before { background: transparent; }
+
+:root .portfolio-page .header,
+:root[data-theme] .portfolio-page .header {
+  --text: #192438;
+  --accent: #3730a0;
+  --on-accent: #fff;
+  --surface: #f5f4fb;
+  --line: #d6d9e3;
+  color: var(--text);
+  background: #fff;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-backdrop::before { transform: none; }
+}
