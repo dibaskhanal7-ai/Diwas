@@ -1,65 +1,225 @@
-(() => {
-  const strip = document.querySelector(".markets-strip");
-  if (!strip) return;
+import { quoteDisplay, tickerStatus, validQuote } from "./market-display.mjs";
 
-  const cacheKey = "portfolio-market-quotes";
-  const rows = [...strip.querySelectorAll("[data-market]")];
-  const valueFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const changeFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
-  const npt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kathmandu", dateStyle: "medium", timeStyle: "short" });
-  let last = {};
-  try { last = JSON.parse(localStorage.getItem(cacheKey)) || {}; } catch {}
+const strip = document.querySelector(".markets-strip");
+const viewport = strip.querySelector(".markets-window");
+const track = strip.querySelector(".markets-track");
+const primary = track.querySelector(".markets-row");
+const rows = [...track.querySelectorAll("[data-market]")];
+const summary = [...strip.querySelectorAll(".markets-summary li")];
+const status = strip.querySelector(".markets-status");
+const statusText = status.querySelector(".markets-status-text");
+const statusTip = strip.querySelector("#tickerTip");
+const quoteTip = strip.querySelector("#marketQuoteTip");
+const interval = 5 * 60_000;
+const cacheKey = "portfolio-market-quotes-v2";
+const baseline = JSON.parse(strip.querySelector("#market-close-data").textContent);
+const entries = Object.entries(baseline);
+const quoteDetails = new Map();
+let latest = baseline;
+let hovered;
+let focusedIndex = -1;
+let hoverTimer;
+let statusPinned = false;
+let statusHovered = false;
+let statusFocused = false;
+let statusDismissed = false;
+let expiryTimer;
 
-  function valid(quote) {
-    return quote && ["value", "change", "percent"].every(key => Number.isFinite(quote[key])) &&
-      Number.isFinite(Date.parse(quote.asOf));
+function chooseQuotes(received, previous) {
+  return Object.fromEntries(entries.map(([id, original]) => {
+    const quote = received?.[id];
+    const saved = previous[id];
+    if (validQuote(quote) && quote.symbol === original.symbol &&
+        Date.parse(quote.asOf) >= Date.parse(saved.asOf)) return [id, quote];
+    return [id, { ...saved, stale: true }];
+  }));
+}
+
+function showQuoteTip() {
+  const row = focusedIndex >= 0 ? primary.children[focusedIndex] : hovered;
+  const show = row && statusTip.hidden;
+  quoteTip.textContent = show ? quoteDetails.get(row.dataset.market) : "";
+  quoteTip.hidden = !show;
+  if (show) {
+    const stripBox = strip.getBoundingClientRect();
+    const rowBox = row.getBoundingClientRect();
+    const left = rowBox.left + (rowBox.width - quoteTip.offsetWidth) / 2 - stripBox.left;
+    quoteTip.style.insetInlineStart = Math.max(8, Math.min(left, stripBox.width - quoteTip.offsetWidth - 8)) + "px";
   }
+}
 
-  function render(quotes, failed = false) {
-    for (const row of rows) {
-      const quote = quotes[row.dataset.market];
-      if (!valid(quote)) continue;
-      const yieldQuote = row.dataset.market === "US10Y";
-      const arrow = quote.change > 0 ? "▲ " : quote.change < 0 ? "▼ " : "";
-      const value = valueFormat.format(quote.value) + (yieldQuote ? "%" : "");
-      const movement = changeFormat.format(quote.change) + (yieldQuote ? " pp" : "") + " (" + changeFormat.format(quote.percent) + "%)";
-      const timing = row.dataset.market === "NEPSE"
-        ? (quote.marketOpen ? "Open" : "Closed") + " · Unofficial · as of " + npt.format(new Date(quote.asOf)) + " NPT"
-        : "Yahoo Finance · as of " + npt.format(new Date(quote.asOf)) + " NPT";
-      const delayed = failed || quote.delayed;
-      row.dataset.direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
-      row.querySelector(".markets-value").textContent = value;
-      row.querySelector(".markets-arrow").textContent = arrow;
-      row.querySelector(".markets-movement").textContent = movement;
-      row.querySelector(".markets-delayed").hidden = !delayed;
-      row.title = timing + (delayed ? " · Delayed" : "");
-      row.setAttribute("aria-label", row.querySelector(".markets-label").textContent + " " + value + " " + movement + ". " + row.title);
-    }
+function showStatusTip() {
+  const show = !statusDismissed && (statusPinned || statusHovered || statusFocused);
+  statusTip.hidden = !show;
+  status.setAttribute("aria-expanded", String(show));
+  strip.toggleAttribute("data-status-open", show);
+  showQuoteTip();
+}
+
+function render() {
+  clearTimeout(expiryTimer);
+  const now = Date.now();
+  const displays = new Map(entries.map(([id]) => [id, quoteDisplay(latest[id], now)]));
+  for (const row of rows) {
+    const id = row.dataset.market;
+    const { direction, arrow, price, movement, state, detail } = displays.get(id);
+    row.dataset.direction = direction;
+    row.classList.toggle("is-stale", state === "Stale");
+    row.querySelector(".markets-value").textContent = price;
+    row.querySelector(".markets-arrow").textContent = arrow;
+    row.querySelector(".markets-movement").textContent = movement;
+    row.querySelector(".markets-quote-state").textContent = state;
+    quoteDetails.set(id, latest[id].label + " · " + detail);
   }
+  summary.forEach((item, index) => {
+    const id = entries[index][0];
+    const { price, movement, detail } = displays.get(id);
+    item.textContent = latest[id].label + " " + price + ", " + movement + ". " + detail;
+  });
+  const timing = tickerStatus(Object.values(latest), now);
+  statusText.textContent = timing.label;
+  statusTip.querySelector(".markets-timing").textContent = timing.detail;
+  showQuoteTip();
+  const staleAt = Math.min(...Object.values(latest)
+    .filter(quote => !quote.stale && quote.marketOpen)
+    .map(quote => Date.parse(quote.asOf) + 30 * 60_000 + 1)
+    .filter(expiry => expiry > now));
+  if (!document.hidden && Number.isFinite(staleAt)) expiryTimer = setTimeout(render, staleAt - now);
+}
 
-  async function refresh() {
-    try {
-      const response = await fetch("/api/markets", { signal: AbortSignal.timeout(47000) });
-      if (!response.ok) throw new Error("Market quote unavailable");
-      const { instruments } = await response.json();
-      const display = {};
-      for (const [key, quote] of Object.entries(instruments)) {
-        if (!valid(quote)) continue;
-        if (valid(last[key]) && Date.parse(last[key].asOf) > Date.parse(quote.asOf)) {
-          display[key] = { ...last[key], delayed: true };
-        } else {
-          display[key] = quote;
-          last[key] = quote;
-        }
-      }
-      render(display);
-      try { localStorage.setItem(cacheKey, JSON.stringify(last)); } catch {}
-    } catch {
-      render(last, true);
-    }
+try { latest = chooseQuotes(JSON.parse(localStorage.getItem(cacheKey)), baseline); } catch {}
+latest = chooseQuotes(null, latest);
+render();
+strip.dataset.tickerReady = "";
+rows.forEach(row => row.removeAttribute("title"));
+
+const measure = new ResizeObserver(() => {
+  const width = viewport.clientWidth;
+  if (!width) return;
+  track.style.setProperty("--viewport-width", width + "px");
+  track.style.setProperty("--dur", primary.offsetWidth / 60 + "s");
+  track.dataset.measured = "";
+});
+measure.observe(viewport);
+measure.observe(primary);
+
+track.addEventListener("pointerover", event => {
+  const row = event.target.closest("[data-market]");
+  if (!row) return;
+  clearTimeout(hoverTimer);
+  hovered = row;
+  showQuoteTip();
+});
+track.addEventListener("pointerout", event => {
+  if (!hovered || hovered.contains(event.relatedTarget)) return;
+  hoverTimer = setTimeout(() => { hovered = undefined; showQuoteTip(); }, 120);
+});
+quoteTip.addEventListener("pointerenter", () => clearTimeout(hoverTimer));
+quoteTip.addEventListener("pointerleave", () => { hovered = undefined; showQuoteTip(); });
+
+viewport.addEventListener("keydown", event => {
+  const steps = { ArrowLeft: -1, ArrowRight: 1, Home: 0, End: primary.children.length - 1 };
+  if (!(event.key in steps)) return;
+  event.preventDefault();
+  if (focusedIndex >= 0) primary.children[focusedIndex].classList.remove("is-focused");
+  const count = primary.children.length;
+  const step = steps[event.key];
+  focusedIndex = event.key === "Home" || event.key === "End" ? step :
+    focusedIndex < 0 ? (step > 0 ? 0 : count - 1) : (focusedIndex + step + count) % count;
+  const row = primary.children[focusedIndex];
+  row.classList.add("is-focused");
+  viewport.scrollLeft = row.offsetLeft - Math.max(0, (viewport.clientWidth - row.offsetWidth) / 2);
+  showQuoteTip();
+});
+viewport.addEventListener("blur", () => {
+  if (focusedIndex >= 0) primary.children[focusedIndex].classList.remove("is-focused");
+  focusedIndex = -1;
+  viewport.scrollLeft = 0;
+  showQuoteTip();
+});
+
+const statusGroup = status.parentElement;
+statusGroup.addEventListener("pointerenter", event => {
+  if (event.pointerType === "touch") return;
+  statusHovered = true;
+  statusDismissed = false;
+  showStatusTip();
+});
+statusGroup.addEventListener("pointerleave", () => {
+  statusHovered = false;
+  showStatusTip();
+});
+status.addEventListener("focus", () => {
+  statusFocused = status.matches(":focus-visible");
+  statusDismissed = false;
+  showStatusTip();
+});
+status.addEventListener("blur", () => {
+  statusFocused = false;
+  showStatusTip();
+});
+status.addEventListener("click", () => {
+  statusPinned = !statusPinned;
+  statusDismissed = !statusPinned;
+  showStatusTip();
+});
+document.addEventListener("pointerdown", event => {
+  if (statusGroup.contains(event.target)) return;
+  statusPinned = false;
+  showStatusTip();
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || (statusTip.hidden && quoteTip.hidden)) return;
+  statusPinned = false;
+  statusDismissed = true;
+  showStatusTip();
+  if (focusedIndex >= 0) primary.children[focusedIndex].classList.remove("is-focused");
+  focusedIndex = -1;
+  hovered = undefined;
+  showQuoteTip();
+});
+
+let timer;
+let request;
+let lastAttempt = 0;
+
+function schedule() {
+  clearTimeout(timer);
+  if (!document.hidden) timer = setTimeout(refresh, Math.max(0, interval - (Date.now() - lastAttempt)));
+}
+
+async function refresh() {
+  if (document.hidden || request) return;
+  lastAttempt = Date.now();
+  const controller = new AbortController();
+  request = controller;
+  try {
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(47_000)]);
+    const response = await fetch("/api/markets", { signal });
+    if (!response.ok) throw new Error("Market quotes unavailable");
+    const { instruments } = await response.json();
+    if (!instruments || typeof instruments !== "object") throw new Error("Invalid market quotes");
+    latest = chooseQuotes(instruments, latest);
+    try { localStorage.setItem(cacheKey, JSON.stringify(latest)); } catch {}
+    render();
+  } catch {
+    if (controller.signal.aborted) return;
+    latest = chooseQuotes(null, latest);
+    render();
+  } finally {
+    request = undefined;
+    schedule();
   }
+}
 
-  render(last, true);
-  refresh();
-  setInterval(refresh, 3600000);
-})();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearTimeout(expiryTimer);
+    if (request) lastAttempt = 0;
+    request?.abort();
+  } else {
+    render();
+  }
+  schedule();
+});
+schedule();
