@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="assets/css/finance-hero.css?v=minimal-actions">
     <link rel="stylesheet" href="assets/css/finance-about.css?v=location-fit">
     <link rel="stylesheet" href="assets/css/page-backdrop.css">
-    <link rel="stylesheet" href="assets/css/nepse.css?v=markets">
+    <link rel="stylesheet" href="assets/css/nepse.css?v=ticker">
     <link rel="stylesheet" href="assets/css/market-brief.css">
     <script src="assets/js/finance-about.js?v=location-badge" defer></script>
     <script src="assets/js/contact-details.js" defer></script>
@@ -20,21 +20,34 @@
     <script src="assets/js/hero-motion.js?v=avatar-icons" defer></script>
     <script src="assets/js/navigation.js?v=phase4" defer></script>
     <script src="assets/js/page-backdrop.js" defer></script>
-    <script src="assets/js/nepse.js?v=markets" defer></script>
+    <script type="module" src="assets/js/nepse.js?v=ticker"></script>
     <script src="assets/js/market-brief.js" defer></script>
   </head>
   <body class="portfolio-page">
     <div class="page-backdrop" aria-hidden="true"><canvas></canvas></div>
     <a class="skip" href="#main">Skip to content</a>
     <!-- content:header -->
-    <aside class="markets-strip" aria-label="Market ticker">
-      <div class="markets-window" tabindex="0" aria-label="Market quotes">
-        <div class="markets-track">
+    <aside class="markets-strip" aria-label="Market data, delayed">
+      <div class="markets-window" tabindex="0" role="group" aria-label="Quote details. Use the left and right arrow keys to browse."
+        aria-describedby="marketQuoteTip">
+        <div class="markets-track" aria-hidden="true">
           <ul class="markets-row"><!-- market-close-items --></ul>
-          <ul class="markets-row" aria-hidden="true"><!-- market-close-items --></ul>
+          <ul class="markets-row" data-copy><!-- market-close-items --></ul>
         </div>
       </div>
-      <small class="markets-footnote">Delayed data</small>
+      <div class="markets-status-group">
+        <button type="button" class="markets-status" aria-describedby="tickerTip" aria-expanded="false">
+          <span class="markets-status-text"><!-- market-status --></span>
+          <span class="markets-status-short" aria-hidden="true">Delayed <span class="markets-info">i</span></span>
+        </button>
+        <span id="tickerTip" class="markets-tip" role="tooltip" hidden>
+          <span class="markets-timing"><!-- market-timing --></span>
+          Quote delays vary by market and source. For information only, not for trading decisions.
+        </span>
+      </div>
+      <span id="marketQuoteTip" class="markets-tip markets-quote-tip" role="tooltip" hidden></span>
+      <ul class="visually-hidden markets-summary" aria-label="Market quotes"><!-- market-close-summary --></ul>
+      <script type="application/json" id="market-close-data"><!-- market-close-data --></script>
     </aside>
     <main id="main" tabindex="-1">
       <!-- portfolio-sections -->
