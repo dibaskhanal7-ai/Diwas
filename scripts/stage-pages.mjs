@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
 import { renderMarketBrief } from "./market-brief-render.mjs";
 import { disclaimer, financeHeader, renderFinanceHub } from "./finance-hub-render.mjs";
-import { advisoryCredentials, advisoryDrawer, advisoryServices, advisorySignup, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
+import { advisoryCredentials, advisoryServices, advisorySignup, executiveNavigation, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
@@ -90,7 +90,7 @@ for (const page of pages) {
     .replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
     if ((isPortfolio || isHub) && key === "header") {
-      return financeHeader(blocks.header, isHub).replace("</nav>", advisoryDrawer(isHub) + "</nav>");
+      return executiveNavigation(financeHeader(blocks.header, isHub), isHub);
     }
     if ((isPortfolio || isHub) && key === "footer") {
       return (isPortfolio ? advisorySignup : "") + blocks.footer.replace("</footer>", disclaimer + "</footer>");
