@@ -2,6 +2,7 @@ const lastClose = require("../data/nepse-last-close.json");
 const { officialQuote, shareSansarQuote, verifyQuote } = require("../lib/nepse-quotes");
 
 const officialUrl = "https://www.nepalstock.com.np/";
+const canonicalOfficialUrl = "https://nepalstock.com.np/";
 const unofficialUrl = "https://www.sharesansar.com/market";
 let cached;
 let pending;
@@ -43,7 +44,7 @@ async function loadQuote() {
       timeout: 12000,
     });
     const [official, unofficial] = await Promise.all([
-      withPage(browser, officialUrl, 4),
+      withPage(browser, officialUrl, 4).catch(() => withPage(browser, canonicalOfficialUrl, 4)),
       withPage(browser, unofficialUrl, 8),
     ]);
     return verifyQuote(officialQuote(official), shareSansarQuote(unofficial));
