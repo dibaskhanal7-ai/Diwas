@@ -10,9 +10,21 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
 });
 const hours = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
-function quoteDelay(asOf, now) {
+function quoteAge(asOf, now) {
   const age = Math.max(0, (now - asOf) / 3_600_000);
-  return (age > 0 && age < 0.005 ? "<0.01" : hours.format(age)) + " hr delayed";
+  return (age > 0 && age < 0.005 ? "<0.01" : hours.format(age)) + " hr";
+}
+
+function quoteState(quote, asOf, now) {
+  if (quote.stale || typeof quote.marketOpen !== "boolean" ||
+      (quote.marketOpen && now - asOf > 30 * 60_000)) return "Stale";
+  return quote.marketOpen ? "" : "Last close";
+}
+
+function quoteTiming(state, asOf, now) {
+  const age = quoteAge(asOf, now);
+  if (state === "Last close") return age + " since the last close";
+  return age + (state === "Stale" ? " old" : " delayed");
 }
 
 export function validQuote(quote) {
@@ -23,16 +35,14 @@ export function validQuote(quote) {
 
 export function quoteDisplay(quote, now) {
   const date = new Date(quote.asOf);
-  const state = quote.stale || typeof quote.marketOpen !== "boolean" ||
-    (quote.marketOpen && now - date.getTime() > 30 * 60_000)
-    ? "Stale" : quote.marketOpen ? "" : "Last close";
+  const state = quoteState(quote, date.getTime(), now);
   const isYield = quote.symbol === "^TNX";
   const price = number.format(quote.price) + (isYield ? "%" : "");
   const direction = quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat";
   const arrow = { up: "▲", down: "▼", flat: "–" }[direction];
   const movement = signed.format(quote.change) + (isYield ? " pp" : "") + " (" + signed.format(quote.pct) + "%)";
   const detail = quote.source + " · as of " + dateTime.format(date) + " IST · " +
-    quoteDelay(date.getTime(), now) + (state ? " · " + state : "");
+    quoteTiming(state, date.getTime(), now) + (state === "Stale" ? " · Stale" : "");
   return { direction, arrow, price, movement, state, detail };
 }
 
@@ -40,9 +50,10 @@ export function tickerStatus(quotes, now) {
   const latest = quotes.reduce((newest, quote) =>
     Date.parse(quote.asOf) > Date.parse(newest.asOf) ? quote : newest);
   const date = new Date(latest.asOf);
-  const delay = quoteDelay(date.getTime(), now);
+  const state = quoteState(latest, date.getTime(), now);
+  const timing = quoteTiming(state, date.getTime(), now);
   return {
-    label: delay + " · as of " + time.format(date) + " IST",
-    detail: "Newest quote: " + dateTime.format(date) + " IST · " + delay + ".",
+    label: (state || timing) + " · as of " + time.format(date) + " IST",
+    detail: "Newest quote: " + dateTime.format(date) + " IST · " + timing + ".",
   };
 }
