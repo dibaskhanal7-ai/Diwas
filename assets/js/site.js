@@ -278,12 +278,34 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   }
 }
 
-if ("IntersectionObserver" in window) {
-  const topLink = document.querySelector("#back-to-top");
-  new IntersectionObserver(([entry]) => {
-    topLink.hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
-  }).observe(document.querySelector("#home"));
+const topLink = document.querySelector("#back-to-top");
+const homeSection = document.querySelector("#home");
+if (topLink && homeSection) {
+  topLink.textContent = "Top";
+  topLink.setAttribute("aria-label", "Back to top");
+  topLink.hidden = false;
 
+  function syncTopLink() {
+    const visible = homeSection.getBoundingClientRect().bottom <= 0;
+    topLink.toggleAttribute("data-visible", visible);
+    topLink.tabIndex = visible ? 0 : -1;
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(syncTopLink).observe(homeSection);
+  } else {
+    window.addEventListener("scroll", syncTopLink, { passive: true });
+  }
+  topLink.addEventListener("click", () => {
+    const heading = homeSection.querySelector("h1");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  });
+  syncTopLink();
+}
+
+if ("IntersectionObserver" in window) {
   if (!reducedMotion.matches && typeof Element.prototype.animate === "function") {
     const activeReveals = new Set();
     const reveals = new IntersectionObserver((entries, observer) => {
