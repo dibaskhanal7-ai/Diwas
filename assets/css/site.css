@@ -435,6 +435,9 @@ button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ac
   max-height: 4.2rem;
   border-radius: 4px;
 }
+.credential-markets .credential-logo img {
+  max-width: min(100%, 8.25rem);
+}
 .credential-excel .credential-logo img {
   max-height: 4.8rem;
   border-radius: .35rem;
