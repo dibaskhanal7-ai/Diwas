@@ -13,6 +13,8 @@ if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteU
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
 const news = JSON.parse(await readFile("data/news.json", "utf8"));
+const rates = JSON.parse(await readFile("data/rates.json", "utf8"));
+const calendar = JSON.parse(await readFile("data/calendar.json", "utf8"));
 const { marketCloses } = quotes;
 const marketNow = Date.now();
 const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
@@ -45,7 +47,9 @@ await mkdir(output);
 await cp("assets", output + "/assets", { recursive: true });
 await mkdir(output + "/data");
 await cp("data/nepse-last-close.json", output + "/data/nepse-last-close.json");
-await cp("data/news.json", output + "/data/news.json");
+for (const file of ["news.json", "rates.json", "calendar.json"]) {
+  await cp("data/" + file, output + "/data/" + file);
+}
 await cp(".nojekyll", output + "/.nojekyll");
 await writeFile(output + "/assets/js/contact-details.js", "const contactDetails = " + JSON.stringify(contactParts) + ";\n");
 
@@ -63,7 +67,7 @@ for (const page of pages) {
     if (!block?.startsWith('<section id="' + id + '"')) {
       throw new Error("Portfolio section is missing its matching id: " + id);
     }
-    if (id === "research") return block.replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news) + "\n      " + ends);
+    if (id === "research") return block.replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends);
     return block;
   }).join("\n      ") : "";
   const navLinks = isPortfolio ? portfolioSections.filter(({ label }) => label).map(({ id, label }) =>

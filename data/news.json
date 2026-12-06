@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-06T19:58:34.467Z",
+  "updatedAt": "2026-12-06T21:13:43.507Z",
+  "yahooCheckedOn": "2026-12-06",
   "stories": [
     {
       "region": "Nepal",
@@ -18,12 +19,18 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
-      "source": "Reserve Bank of India",
-      "publishedAt": "2026-12-04T13:50:00.000Z",
-      "snippet": "The extant regulatory framework for banks covers the issuance of debt capital instruments for regulatory capital purposes and Long Term…",
-      "region": "India"
+      "title": "Fed Interest Rates, Home Sales, Broadcom, Costco, Toll Brothers, Lululemon, and More to Watch This Week",
+      "link": "https://finance.yahoo.com/m/0e571dc3-4ef0-373a-bc48-cb115d67ccae/fed-interest-rates%2C-home.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-06T19:00:00.000Z"
+    },
+    {
+      "title": "5 Jim Cramer Stock Picks With the Most Upside Heading Into 2027",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/5-jim-cramer-stock-picks-155709971.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-06T15:57:09.000Z"
     },
     {
       "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
@@ -32,14 +39,29 @@
       "region": "World markets",
       "publishedAt": "2026-12-06T12:26:31.000Z",
       "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
+    }
+  ],
+  "centralBanks": [
+    {
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.19",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-19/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-05T08:56:04.000Z"
     },
     {
-      "title": "Iridium Raises Quarterly Dividend 6.7% to $0.16 a Share",
-      "link": "https://capitaldatawire.com/stories/iridium-raises-quarterly-dividend-6-7-to-0-16-a-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-05T15:51:10.000Z",
-      "snippet": "Iridium Communications Inc. declared a regular quarterly dividend of $0.16 per share, up from $0.15 per share, to be paid Dec. 31, 2026.…"
+      "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-04T13:50:00.000Z"
+    },
+    {
+      "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 07, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64129",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-04T13:35:00.000Z"
     }
   ]
 }
