@@ -64,7 +64,7 @@
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-@media (min-width: 48.001rem) {
+@media (width > 56rem) {
   .exec-submenu {
     position: absolute;
     z-index: 1;
@@ -79,11 +79,12 @@
   }
   #site-links .exec-submenu a { border-radius: .375rem; }
 }
-@media (max-width: 48rem) {
+@media (max-width: 56rem) {
   .header:has(.exec-navigation) #site-menu {
     background: #f1f5f9;
     color: #475569;
     border-color: transparent;
+    margin-inline-start: auto;
   }
   #site-links.exec-navigation {
     flex-direction: column;
@@ -134,7 +135,7 @@
   #site-links .exec-book { transition: background-color 220ms ease-in-out; }
 }
 @supports selector(details::details-content) {
-  @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  @media (max-width: 56rem) and (prefers-reduced-motion: no-preference) {
     .exec-group::details-content {
       display: block;
       interpolate-size: allow-keywords;
