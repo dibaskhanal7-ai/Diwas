@@ -7,6 +7,10 @@ import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
 const siteUrl = "https://diwas-khanal.com.np";
+const siteName = "Diwas Khanal | MBA Finance Portfolio";
+const website = { "@id": siteUrl + "/#website" };
+const author = { "@type": "Person", "@id": siteUrl + "/#person", name: "Diwas Khanal", url: siteUrl + "/" };
+const metadataUpdated = "2026-12-08";
 
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
@@ -38,9 +42,36 @@ const contactParts = Object.fromEntries(
   Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
 );
 const pages = [
-  { file: "index.html", url: siteUrl + "/", lastmod: "2026-12-07" },
-  { file: "case-study.html", url: siteUrl + "/case-study.html", lastmod: "2026-12-07" },
-  { file: "finance-hub.html", url: siteUrl + "/finance-hub.html", lastmod: snapshot.updatedAt.slice(0, 10) },
+  { file: "index.html", url: siteUrl + "/", lastmod: metadataUpdated },
+  {
+    file: "case-study.html",
+    url: siteUrl + "/case-study.html",
+    lastmod: metadataUpdated,
+    openGraphType: "article",
+    structuredData: {
+      "@type": "WebPage",
+      name: "Headquarters relocation",
+      mainEntity: {
+        "@type": "Article",
+        "@id": siteUrl + "/case-study.html#article",
+        headline: "Headquarters relocation",
+        author,
+        mainEntityOfPage: { "@id": siteUrl + "/case-study.html#webpage" },
+      },
+    },
+  },
+  {
+    file: "finance-hub.html",
+    url: siteUrl + "/finance-hub.html",
+    lastmod: [metadataUpdated, snapshot.updatedAt.slice(0, 10)].sort().at(-1),
+    socialDescription: "Track markets, central bank decisions, and economic indicators for India, Nepal, and the United States.",
+    structuredData: {
+      "@type": "CollectionPage",
+      name: "Finance Hub",
+      about: ["Financial markets", "Monetary policy", "Macroeconomic indicators"].map(name => ({ "@type": "Thing", name })),
+      spatialCoverage: ["India", "Nepal", "United States"].map(name => ({ "@type": "Country", name })),
+    },
+  },
 ];
 
 await mkdir(output);
@@ -100,13 +131,31 @@ for (const page of pages) {
     throw new Error("Expected one metadata marker in " + page.file);
   }
   const imageUrl = siteUrl + "/assets/img/og-card.png";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@id": page.url + "#webpage",
+    url: page.url,
+    isPartOf: website,
+    inLanguage: "en",
+    ...page.structuredData,
+  };
   const metadata = [
     '<link rel="canonical" href="' + page.url + '">',
+    '<meta name="robots" content="max-image-preview:large">',
+    '<meta property="og:site_name" content="' + siteName + '">',
+    ...(isPortfolio ? [] : ['<meta property="og:type" content="' + (page.openGraphType ?? "website") + '">']),
     '<meta property="og:url" content="' + page.url + '">',
     '<meta property="og:image" content="' + imageUrl + '">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:image" content="' + imageUrl + '">',
+    ...(page.socialDescription ? [
+      '<meta property="og:description" content="' + escapeHtml(page.socialDescription) + '">',
+      '<meta name="twitter:card" content="summary_large_image">',
+    ] : []),
+    ...(page.structuredData ? [
+      '<script type="application/ld+json">' + JSON.stringify(structuredData).replaceAll("<", "\\u003c") + '</script>',
+    ] : []),
   ].join("\n    ");
   await writeFile(output + "/" + page.file, source.replace(marker, metadata));
 }
