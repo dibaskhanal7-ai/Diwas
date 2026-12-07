@@ -51,6 +51,9 @@
 .hub-stamp { margin-block-end: .7rem; }
 .hub-subhead { margin-block-start: 1.5rem !important; }
 .hub-source-row { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; color: var(--muted); font-size: .75rem; }
+.hub-source-slot { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hub-source-slot > .hub-source-row { grid-area: 1 / 1; align-self: start; }
+.hub-source-measure { visibility: hidden; }
 .hub-source, .hub-bank-tag, .hub-event-state {
   display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; color: var(--accent);
   border: 1px solid var(--line); border-radius: .35rem; padding: .1rem .4rem; font-size: .75rem; font-weight: 700;

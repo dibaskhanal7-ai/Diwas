@@ -1,3 +1,4 @@
+import { marketSession } from '../assets/js/market-sessions.mjs';
 import { regions, metrics, macroGroups, panelMetrics } from './finance-hub-data.mjs';
 import { banks, eventStatus } from './update-fed-calendar.mjs';
 
@@ -66,23 +67,32 @@ function metricCard(key, snapshot, chart = false, marketPanel = false) {
   const has = Number.isFinite(value);
   const period = quote ? (quote.marketOpen ? 'Intraday quote' : 'Last close') :
     metric.period ?? (key === 'np91' ? 'published observation' : 'daily observation');
-  const failed = online === 'failed' || (quote?.marketOpen && Date.now() - Date.parse(quote.asOf) > 60 * 60_000);
-  const marketSeed = metric.provider === 'market' && item?.source !== 'Twelve Data';
+  const failed = item?.quote?.symbol ? marketSession(item.quote, Date.now()).stale : online === 'failed';
+  const marketSeed = metric.provider === 'market' && item?.source !== 'Twelve Data' && !item?.quote?.fetchedAt;
   const displayedValue = has ? number(value) + (metric.unit === '%' ? '%' : ' <small>' + escape(metric.unit) + '</small>') :
     t('awaiting', 'Awaiting source');
   const last = item?.history?.at(-1)?.value;
   const prior = item?.history?.at(-2)?.value;
-  const change = quote?.change ?? (last - prior);
+  const change = item?.quote?.symbol ? item.quote.change : quote?.change ?? (last - prior);
   const arrow = chart && Number.isFinite(change) && change !== 0 ? '<span aria-label="' +
     (change > 0 ? 'up' : 'down') + '" class="hub-direction" data-direction="' + (change > 0 ? 'up">↑' : 'down">↓') + '</span>' : '';
   const dateLabel = quote ? nepalQuoteTime.format(new Date(quote.asOf)) + ' NPT' : item?.asOfLabel ?? showDate(item?.asOf);
+  const reference = metric.reference ? source(...metric.reference) : '';
+  const status = (isFailed, isSaved) => has && (isFailed || isSaved)
+    ? marketPanel && isFailed ? t('stale', 'Stale') : t('saved', 'Saved observation') : '';
+  const sourceRow = '<div class="hub-source-row">' + source(item?.source ?? metric.source, item?.url ?? metric.url) +
+    reference + status(failed, marketSeed) + '</div>';
+  // Keep the original row's wrapping geometry while source and status text change.
+  const layoutRow = item?.layoutSource
+    ? '<div class="hub-source-row hub-source-measure" aria-hidden="true" inert><span class="hub-source">' +
+      escape(item.layoutSource) + '</span>' + reference +
+      status(online === 'failed', metric.provider === 'market' && item.layoutSource !== 'Twelve Data') + '</div>'
+    : '';
   return '<article class="hub-card hub-metric"' + (metric.countries ? ' data-hub-country="' + metric.countries + '"' : '') + '>' +
     '<h3>' + escape(metric.label) + '</h3><p class="hub-value">' + arrow + displayedValue + '</p>' +
     (chart ? sparkline(item?.history) : '') + '<p class="hub-detail">' +
-    (has ? escape(dateLabel) + ' · ' : '') + escape(period) + '</p><div class="hub-source-row">' +
-    source(item?.source ?? metric.source, item?.url ?? metric.url) +
-    (metric.reference ? source(...metric.reference) : '') +
-    (has && (failed || marketSeed) ? marketPanel && failed ? t('stale', 'Stale') : t('saved', 'Saved observation') : '') + '</div></article>';
+    (has ? escape(dateLabel) + ' · ' : '') + escape(period) + '</p>' +
+    (layoutRow ? '<div class="hub-source-slot">' + sourceRow + layoutRow + '</div>' : sourceRow) + '</article>';
 }
 
 const bankRegions = { RBI: 'IN', NRB: 'NP', FED: 'US' };
@@ -242,7 +252,7 @@ export function renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
       t('calculate', 'Calculate') + '</button> <button type="button" id="hub-copy-summary">' + t('copy-summary', 'Copy summary') +
       '</button></p></form><output id="hub-calculation" aria-live="polite"></output><p id="hub-copy-status" role="status"></p></div>') +
     panel('research', 'Research', research()) +
-    panel('weekly-brief', 'Subscribe to Weekly Macro Brief', '<form id="hub-subscribe" class="hub-subscribe" action="api/subscribe" method="post">' +
+    panel('weekly-brief', 'Subscribe to Weekly Macro Brief', '<form id="hub-subscribe" class="hub-subscribe" action="api/subscribe" method="post"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>' +
       '<label for="hub-email">' + t('email-address', 'Email address') + '</label><div><input id="hub-email" name="email" type="email" ' +
       'autocomplete="email" required maxlength="254"><button type="submit">' + t('subscribe', 'Subscribe') +
       '</button></div><p id="hub-subscription-status" role="status"></p></form>') +

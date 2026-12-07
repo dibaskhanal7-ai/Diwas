@@ -4,5 +4,18 @@
       "maxDuration": 45,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "diwaskhanal.vercel.app"
+        }
+      ],
+      "destination": "https://diwas-khanal.com.np/:path*",
+      "statusCode": 301
+    }
+  ]
 }
