@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { metrics } from './finance-hub-data.mjs';
+import { metrics, panelMetrics } from './finance-hub-data.mjs';
 import loadNepse from '../lib/nepse-source.js';
 
 const agent = 'DiwasFinanceHub/1.0 (+https://diwaskhanal.vercel.app/finance-hub.html)';
@@ -26,7 +26,7 @@ function record(points, metric, now, previous) {
   };
 }
 
-export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, nepse, env = process.env, now = new Date(), log = console } = {}) {
+export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, nepse, marketsOnly = false, env = process.env, now = new Date(), log = console } = {}) {
   const next = { values: { ...snapshot.values }, providers: { ...snapshot.providers } };
   const config = Object.fromEntries(Object.entries(metrics).filter(([, entry]) => entry.provider === 'market')
     .map(([key]) => [key, env['MARKET_SYMBOL_' + key.toUpperCase()]]));
@@ -94,7 +94,9 @@ export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, neps
     }
   }
 
+  const marketKeys = [...panelMetrics.markets, ...panelMetrics.fx];
   const jobs = Object.entries(metrics).filter(([key, metric]) => metric.provider &&
+    (!marketsOnly || marketKeys.includes(key)) &&
     (metric.provider !== 'market' || (marketKey && (config[key] || metric.id))));
   for (let offset = 0; offset < jobs.length; offset += 8) {
     await Promise.all(jobs.slice(offset, offset + 8).map(async ([key, metric]) => {
@@ -122,13 +124,23 @@ export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, neps
   if (nepse) {
     try {
       const quote = await nepse();
-      if (quote.fallback || !(quote.index > 0) || typeof quote.asOf !== 'string') throw new Error();
+      const observed = Date.parse(quote.asOf);
+      const previous = next.values.nepse;
+      if (quote.fallback || !(quote.index > 0) || !Number.isFinite(quote.change) ||
+          !Number.isFinite(observed) || observed > now.getTime() + 60000 ||
+          typeof quote.marketOpen !== 'boolean' || quote.asOf < (previous?.quote?.asOf ?? previous?.asOf ?? '')) {
+        throw new Error('No current exchange quote');
+      }
       const date = quote.asOf.slice(0, 10);
-      next.values.nepse = record(validPoints([{ date, value: quote.index }]), metrics.nepse, now, next.values.nepse);
+      // The exchange can publish several quotes per trading day. Only a close belongs in daily history.
+      const close = quote.marketOpen ? previous : record([{ date, value: quote.index }], metrics.nepse, now, previous);
+      next.values.nepse = { ...close, checkedAt: now.toISOString(), quote: {
+        value: quote.index, change: quote.change, asOf: quote.asOf, marketOpen: quote.marketOpen,
+      } };
       next.providers.nepse = { status: 'ok', attemptedAt: now.toISOString() };
     } catch {
-      next.providers.nepse = { status: 'failed', attemptedAt: now.toISOString(), message: 'No cross-checked close' };
-      log.warn('nepse: keeping the last verified close');
+      next.providers.nepse = { status: 'failed', attemptedAt: now.toISOString(), message: 'Official quote unavailable' };
+      log.warn('nepse: keeping the last verified exchange observation');
     }
   }
   next.updatedAt = now.toISOString();
@@ -140,6 +152,7 @@ async function main() {
   const next = await syncFinanceHub({
     snapshot: await parse(path), baseline: await parse(baselinePath),
     nepse: process.argv.includes('--verify-nepse') ? loadNepse : undefined,
+    marketsOnly: process.argv.includes('--markets-only'),
   });
   const temporary = new URL(path.href + '.tmp');
   await writeFile(temporary, JSON.stringify(next, null, 2) + '\n');

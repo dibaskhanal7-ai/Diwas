@@ -1817,8 +1817,9 @@
       ]
     },
     "nepse": {
-      "value": 2608.78,
-      "asOf": "2026-12-04",
+      "value": 2596.16,
+      "asOf": "2026-12-07",
+      "checkedAt": "2026-12-07T10:36:34.794Z",
       "source": "NEPSE",
       "url": "https://www.nepalstock.com.np/",
       "history": [
@@ -1829,8 +1830,18 @@
         {
           "date": "2026-12-04",
           "value": 2608.78
+        },
+        {
+          "date": "2026-12-07",
+          "value": 2596.16
         }
-      ]
+      ],
+      "quote": {
+        "value": 2596.16,
+        "change": -12.61,
+        "asOf": "2026-12-07T15:00:00+05:45",
+        "marketOpen": false
+      }
     },
     "nifty": {
       "value": 25698.9,
@@ -1991,10 +2002,9 @@
       "attemptedAt": "2026-12-07T08:18:29.048Z"
     },
     "nepse": {
-      "status": "failed",
-      "attemptedAt": "2026-12-07T08:18:29.048Z",
-      "message": "No cross-checked close"
+      "status": "ok",
+      "attemptedAt": "2026-12-07T10:36:34.794Z"
     }
   },
-  "updatedAt": "2026-12-07T08:18:29.048Z"
+  "updatedAt": "2026-12-07T10:36:34.794Z"
 }

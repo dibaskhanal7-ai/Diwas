@@ -3,6 +3,7 @@ name: Update Market Brief
 on:
   schedule:
     - cron: '15 0 * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,15 +25,18 @@ jobs:
         with:
           node-version: '22'
       - name: Fetch and validate the Market Brief
+        if: github.event.schedule != '7 * * * *'
+        continue-on-error: true
         env:
           NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
         run: node scripts/update-market-brief.mjs
       - name: Refresh official central bank calendars
+        if: github.event.schedule != '7 * * * *'
         continue-on-error: true
         run: node scripts/update-fed-calendar.mjs
-      - name: Install the NEPSE verifier
+      - name: Install the exchange quote reader
         continue-on-error: true
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-package-lock --no-audit --no-fund
       - name: Refresh Finance Hub data
         continue-on-error: true
         env:
@@ -46,7 +50,13 @@ jobs:
           MARKET_SYMBOL_DXY: ${{ vars.MARKET_SYMBOL_DXY }}
           MARKET_SYMBOL_IN10: ${{ vars.MARKET_SYMBOL_IN10 }}
           MARKET_SYMBOL_NP91: ${{ vars.MARKET_SYMBOL_NP91 }}
-        run: node scripts/update-finance-hub.mjs --verify-nepse
+          HOURLY: ${{ github.event.schedule == '7 * * * *' }}
+        run: |
+          if [ "$HOURLY" = true ]; then
+            node scripts/update-finance-hub.mjs --verify-nepse --markets-only
+          else
+            node scripts/update-finance-hub.mjs --verify-nepse
+          fi
       - name: Commit the snapshots and refresh GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,6 +65,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- data/news.json data/calendar.json data/finance-hub.json
-          git commit -m "Refresh daily Finance Hub and Market Brief data"
+          git commit -m "Refresh Finance Hub and Market Brief data"
           git push
           gh workflow run pages.yml --ref "$GITHUB_REF_NAME"

@@ -14,6 +14,8 @@ const dictionary = {
   stance: ['नीतिको रुख', 'नीति का रुख'], 'decision-date': ['निर्णय मिति', 'निर्णय की तारीख'],
   observation: ['अवलोकन', 'अवलोकन'], updated: ['पछिल्लो अद्यावधिक', 'पिछला अपडेट'],
   'source-dates': ['स्रोतको मिति हेर्नुहोस्', 'स्रोत की तारीख देखें'], saved: ['सुरक्षित तथ्याङ्क', 'सहेजा गया आँकड़ा'],
+  stale: ['पुरानो तथ्याङ्क', 'पुराना आँकड़ा'],
+  'market-refresh-failed': ['बजारको अद्यावधिक उपलब्ध छैन।', 'बाज़ार का अपडेट उपलब्ध नहीं है।'],
   awaiting: ['स्रोतको प्रतीक्षामा', 'स्रोत की प्रतीक्षा'], 'no-history': ['ऐतिहासिक तथ्याङ्क उपलब्ध छैन', 'ऐतिहासिक आँकड़े उपलब्ध नहीं'],
   'no-meeting': ['अर्को मिति घोषणा भएको छैन', 'अगली तारीख घोषित नहीं'], calendar: ['नीति पात्रो', 'नीति कैलेंडर'],
   upcoming: ['आगामी', 'आगामी'], completed: ['सम्पन्न', 'संपन्न'],
@@ -67,15 +69,60 @@ if (select) {
 const main = document.querySelector('.hub-main');
 if (main) {
   const regionControls = [...main.querySelectorAll('[data-region]')];
+  function filterRegion() {
+    const selected = main.dataset.selectedRegion ?? 'All';
+    main.querySelectorAll('[data-hub-country]').forEach(row => {
+      row.hidden = selected !== 'All' && !row.dataset.hubCountry.split(' ').includes(selected);
+    });
+  }
   for (const button of regionControls) {
     button.addEventListener('click', () => {
       const selected = button.dataset.region;
       main.dataset.selectedRegion = selected;
       regionControls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
-      main.querySelectorAll('[data-hub-country]').forEach(row => {
-        row.hidden = selected !== 'All' && !row.dataset.hubCountry.split(' ').includes(selected);
-      });
+      filterRegion();
     });
+  }
+
+  // GitHub Pages serves the staged snapshot. Vercel can fetch fresh snapshots without a redeploy.
+  if (location.hostname.endsWith('.vercel.app') || location.hostname === 'diwas-khanal.com.np') {
+    let cards = main.querySelector('[data-hub-market-cards]');
+    const interval = 60 * 60_000;
+    let checked = 0;
+    async function refreshMarkets() {
+      if (!cards || document.hidden || Date.now() - checked < interval) return;
+      checked = Date.now();
+      try {
+        const response = await fetch('/api/finance-market-snapshot', { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error('Snapshot unavailable');
+        const { updatedAt, html } = await response.json();
+        if (!(Date.parse(updatedAt) >= Date.parse(cards.dataset.hubMarketCards)) || typeof html !== 'string') {
+          throw new Error('Invalid market snapshot');
+        }
+        if (updatedAt !== cards.dataset.hubMarketCards || cards.querySelector('[data-market-refresh-failed]')) {
+          const template = document.createElement('template');
+          template.innerHTML = html;
+          const updated = template.content.firstElementChild;
+          if (updated?.dataset.hubMarketCards !== updatedAt) throw new Error('Invalid market cards');
+          cards.replaceWith(updated);
+          cards = updated;
+          filterRegion();
+          applyLanguage();
+        }
+      } catch {
+        if (cards.querySelector('[data-market-refresh-failed]')) return;
+        const status = document.createElement('p');
+        status.className = 'hub-stamp';
+        status.dataset.marketRefreshFailed = '';
+        status.dataset.hubText = 'market-refresh-failed';
+        status.textContent = 'Market refresh unavailable. Showing the last saved values.';
+        cards.prepend(status);
+        applyLanguage();
+      }
+    }
+    refreshMarkets();
+    setInterval(refreshMarkets, interval);
+    document.addEventListener('visibilitychange', refreshMarkets);
   }
 
   for (const badge of main.querySelectorAll('[data-meeting]')) {

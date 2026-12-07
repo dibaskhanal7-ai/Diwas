@@ -34,6 +34,9 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sh
 const numberFormat = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const showDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? dateFormat.format(new Date(iso)) : iso;
 const number = value => numberFormat.format(value);
+const nepalQuoteTime = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kathmandu',
+});
 
 function stamp(values) {
   const checked = values.map(value => value?.checkedAt).filter(Boolean).sort().at(-1);
@@ -54,27 +57,32 @@ function sparkline(history) {
     '"><polyline fill="none" vector-effect="non-scaling-stroke" points="' + points + '"/></svg>';
 }
 
-function metricCard(key, snapshot, chart = false) {
+function metricCard(key, snapshot, chart = false, marketPanel = false) {
   const metric = metrics[key];
   const item = snapshot.values[key];
+  const quote = key === 'nepse' ? item?.quote : undefined;
   const online = snapshot.providers[key]?.status;
-  const has = Number.isFinite(item?.value);
-  const period = metric.period ?? (key === 'np91' ? 'published observation' : 'daily observation');
-  const failed = online === 'failed';
+  const value = quote?.value ?? item?.value;
+  const has = Number.isFinite(value);
+  const period = quote ? (quote.marketOpen ? 'Intraday quote' : 'Last close') :
+    metric.period ?? (key === 'np91' ? 'published observation' : 'daily observation');
+  const failed = online === 'failed' || (quote?.marketOpen && Date.now() - Date.parse(quote.asOf) > 60 * 60_000);
   const marketSeed = metric.provider === 'market' && item?.source !== 'Twelve Data';
-  const displayedValue = has ? number(item.value) + (metric.unit === '%' ? '%' : ' <small>' + escape(metric.unit) + '</small>') :
+  const displayedValue = has ? number(value) + (metric.unit === '%' ? '%' : ' <small>' + escape(metric.unit) + '</small>') :
     t('awaiting', 'Awaiting source');
   const last = item?.history?.at(-1)?.value;
   const prior = item?.history?.at(-2)?.value;
-  const arrow = chart && Number.isFinite(prior) && last !== prior ? '<span aria-label="' +
-    (last > prior ? 'up' : 'down') + '" class="hub-direction" data-direction="' + (last > prior ? 'up">↑' : 'down">↓') + '</span>' : '';
+  const change = quote?.change ?? (last - prior);
+  const arrow = chart && Number.isFinite(change) && change !== 0 ? '<span aria-label="' +
+    (change > 0 ? 'up' : 'down') + '" class="hub-direction" data-direction="' + (change > 0 ? 'up">↑' : 'down">↓') + '</span>' : '';
+  const dateLabel = quote ? nepalQuoteTime.format(new Date(quote.asOf)) + ' NPT' : item?.asOfLabel ?? showDate(item?.asOf);
   return '<article class="hub-card hub-metric"' + (metric.countries ? ' data-hub-country="' + metric.countries + '"' : '') + '>' +
     '<h3>' + escape(metric.label) + '</h3><p class="hub-value">' + arrow + displayedValue + '</p>' +
     (chart ? sparkline(item?.history) : '') + '<p class="hub-detail">' +
-    (has ? escape(item.asOfLabel ?? showDate(item.asOf)) + ' · ' : '') + escape(period) + '</p><div class="hub-source-row">' +
+    (has ? escape(dateLabel) + ' · ' : '') + escape(period) + '</p><div class="hub-source-row">' +
     source(item?.source ?? metric.source, item?.url ?? metric.url) +
     (metric.reference ? source(...metric.reference) : '') +
-    ((failed || marketSeed) && has ? t('saved', 'Saved observation') : '') + '</div></article>';
+    (has && (failed || marketSeed) ? marketPanel && failed ? t('stale', 'Stale') : t('saved', 'Saved observation') : '') + '</div></article>';
 }
 
 const bankRegions = { RBI: 'IN', NRB: 'NP', FED: 'US' };
@@ -189,6 +197,14 @@ function research() {
     '</button><p role="status" class="hub-feedback"></p></dialog>').join('') + '</div>';
 }
 
+export function renderGlobalMarkets(snapshot) {
+  return '<div data-hub-market-cards="' + escape(snapshot.updatedAt) + '"><h3>' + t('pulse', 'Equity & commodity pulse') + '</h3>' +
+    stamp(panelMetrics.markets.map(key => snapshot.values[key])) + '<div class="hub-grid hub-four">' +
+    panelMetrics.markets.map(key => metricCard(key, snapshot, true, true)).join('') + '</div><h3 class="hub-subhead">' +
+    t('fx', 'FX & sovereign yields') + '</h3>' + stamp(panelMetrics.fx.map(key => snapshot.values[key])) +
+    '<div class="hub-grid hub-four">' + panelMetrics.fx.map(key => metricCard(key, snapshot, false, true)).join('') + '</div></div>';
+}
+
 export function renderFinanceHub({ snapshot, rates, calendar, news, portfolio }) {
   const sorted = calendar.slice().sort((a, b) => a.sortDate.localeCompare(b.sortDate) || a.id.localeCompare(b.id));
   const cards = (keys, sparklines) => keys.map(key => metricCard(key, snapshot, sparklines)).join('');
@@ -207,10 +223,7 @@ export function renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
     panel('central-banks', 'Central Banks', '<h3>' + t('policy-rates', 'Policy rates') + '</h3>' + panelStamp('central') +
       '<div class="hub-grid hub-three">' + ['RBI', 'NRB', 'FED'].map(bank => bankCard(bank, rates, sorted, snapshot)).join('') +
       '</div>' + policyCalendar(sorted)) +
-    panel('global-markets', 'Global Markets', '<h3>' + t('pulse', 'Equity & commodity pulse') + '</h3>' + panelStamp('markets') +
-      '<div class="hub-grid hub-four">' + cards(panelMetrics.markets, true) + '</div><h3 class="hub-subhead">' +
-      t('fx', 'FX & sovereign yields') + '</h3>' + panelStamp('fx') +
-      '<div class="hub-grid hub-four">' + cards(panelMetrics.fx, false) + '</div>') +
+    panel('global-markets', 'Global Markets', renderGlobalMarkets(snapshot)) +
     panel('economic-indicators', 'Economic Indicators', '<h3>' + t('macro', 'Macro health comparison') + '</h3>' + panelStamp('macro') +
       '<p class="hub-detail">' + t('cadence', 'Compare observation dates and measurement periods. India and Nepal World Bank series are annual.') +
       '</p><div class="hub-grid hub-three">' + Object.entries(regions).map(([code, label]) => '<section class="hub-macro-country" data-hub-country="' +
