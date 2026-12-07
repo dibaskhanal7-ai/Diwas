@@ -20,7 +20,7 @@ const jumps = [
 
 export function financeHeader(header, hub = false) {
   const prefix = hub ? '' : 'finance-hub.html';
-  const home = hub ? 'index.html' : '';
+  const home = hub ? '/' : '';
   const links = sections.map(([id, title]) => '<a href="' + prefix + '#' + id + '">' + t(id, title) + '</a>').join('');
   return header.replace('href="#home"', 'href="' + home + '#home"').replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/,
     (_, open, close) => open + '<details class="hub-nav"><summary>' + t('finance', 'Finance Hub') + '</summary><div class="hub-nav-links">' + links +
@@ -259,7 +259,7 @@ export function renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
     '<section id="hub-about" class="hub-panel"><h2>' + t('about', 'About') + ' Diwas Khanal</h2><p>' +
     escape('MBA Finance at SCMHRD, Pune, with a BBA in Finance from Kathmandu University.') +
     '</p><div class="hub-profile"><a href="assets/downloads/diwas-khanal-cv.pdf" download>' + t('resume', 'Download resume / profile') + '</a> ' +
-    '<a href="index.html#contact">' + t('get-in-touch', 'Get in touch') + '</a> ' +
+    '<a href="/#contact">' + t('get-in-touch', 'Get in touch') + '</a> ' +
     '<a href="' + safeUrl(portfolio.pages.index.contact.match(/https:\/\/www\.linkedin\.com\/[^"\s]+/)?.[0]) + '">LinkedIn</a> ' +
     '<a href="mailto:' + escape(portfolio.contact.email) + '">Email</a></div></section></main>';
 }

@@ -38,9 +38,9 @@ const contactParts = Object.fromEntries(
   Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
 );
 const pages = [
-  { file: "index.html", url: siteUrl + "/" },
-  { file: "case-study.html", url: siteUrl + "/case-study.html" },
-  { file: "finance-hub.html", url: siteUrl + "/finance-hub.html" },
+  { file: "index.html", url: siteUrl + "/", lastmod: "2026-12-07" },
+  { file: "case-study.html", url: siteUrl + "/case-study.html", lastmod: "2026-12-07" },
+  { file: "finance-hub.html", url: siteUrl + "/finance-hub.html", lastmod: snapshot.updatedAt.slice(0, 10) },
 ];
 
 await mkdir(output);
@@ -76,7 +76,9 @@ for (const page of pages) {
     if (id === "about") return block + "\n" + advisoryCredentials;
     return block;
   }).join("\n      ") : "";
-  const source = template.replace("<!-- portfolio-sections -->", sectionMarkup)
+  const source = template
+    .replace("<html lang=\"en\">", process.env.VERCEL === "1" ? '<html lang="en" data-live-markets>' : '<html lang="en">')
+    .replace("<!-- portfolio-sections -->", sectionMarkup)
     .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot: quotes.applyQuotes(snapshot, marketCloses), rates, calendar, news, portfolio })
       .replace(/(id="research-title"[^>]*>[^<]*<\/h2>)/, "$1" + marketThesis) : "")
     .replace("</head>", isPortfolio || isHub ? (
@@ -109,12 +111,13 @@ for (const page of pages) {
   await writeFile(output + "/" + page.file, source.replace(marker, metadata));
 }
 
-const urls = pages.map(({ url }) => "<url><loc>" + url + "</loc></url>").join("\n");
+const urls = pages.map(({ url, lastmod }) =>
+  "  <url><loc>" + url + "</loc><lastmod>" + lastmod + "</lastmod></url>"
+).join("\n");
 await writeFile(
   output + "/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls + "\n</urlset>\n",
 );
-const robots = await readFile("robots.txt", "utf8");
-await writeFile(output + "/robots.txt", robots.trimEnd() + "\nSitemap: " + siteUrl + "/sitemap.xml\n");
+await cp("robots.txt", output + "/robots.txt");
