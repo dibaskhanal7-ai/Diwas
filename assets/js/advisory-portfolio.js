@@ -22,22 +22,48 @@ for (const link of document.querySelectorAll('[data-advisory-reader]')) {
 const scope = document.querySelector('#advisory-project-scope');
 const booking = document.querySelector('#advisory-book-link');
 if (scope && booking) {
-  const address = booking.getAttribute('href').split('?')[0];
+  const address = booking.href.split('?')[0];
+  const fields = scope.closest('.advisory-request-fields');
+  const context = fields.querySelector('#advisory-context');
+  const availability = fields.querySelector('#advisory-availability');
+  const cards = document.querySelectorAll('[data-service]');
   const update = () => {
-    const subject = '15-minute discovery call | ' + scope.value;
-    const body = 'Hi Diwas,\r\n\r\nI would like to request a 15-minute call about ' + scope.value +
-      '.\r\n\r\nProject context:\r\nPreferred dates and time zone:\r\n';
+    const topic = scope.value ? scope.selectedOptions[0].textContent : '';
+    const subject = topic ? '15-minute discovery call | ' + topic : '15-minute discovery call';
+    const body = [
+      'Hi Diwas,',
+      '',
+      'I would like to request a 15-minute discovery call.',
+      '',
+      'Project scope: ' + topic,
+      'Project context: ' + context.value.trim(),
+      'Preferred times and time zone: ' + availability.value.trim(),
+    ].join('\r\n');
     booking.href = address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    for (const card of cards) card.toggleAttribute('data-selected', card.dataset.service === scope.value);
   };
   scope.addEventListener('change', update);
+  fields.addEventListener('input', update);
   for (const link of document.querySelectorAll('[data-advisory-scope]')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       scope.value = link.dataset.advisoryScope;
       update();
+      requestAnimationFrame(() => scope.focus({ preventScroll: true }));
     });
   }
+  fields.hidden = false;
   update();
+}
+
+if (document.getElementById('home')) {
+  const followMovedSection = () => {
+    if (location.hash === '#services' || location.hash === '#advisory-booking') {
+      location.replace(new URL('advisory.html' + location.hash, location.href));
+    }
+  };
+  followMovedSection();
+  addEventListener('hashchange', followMovedSection);
 }
 const signup = document.querySelector('#advisory-newsletter');
 signup?.addEventListener('submit', async event => {
