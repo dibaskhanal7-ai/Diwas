@@ -34,48 +34,49 @@ const cases = [
   },
 ];
 const services = [
-  ['Financial Modeling & Valuation', 'DCF, comparable-company analysis, and sensitivities with clear assumptions and an auditable model.', 'Valuation'],
-  ['Fractional CFO Advisory', 'Project-based support for cash-flow forecasts, budgets, KPI reporting, and management decision materials.', 'Advisory'],
-  ['Cross-Border India–Nepal Analysis', 'Compare pricing, FX exposure, trade costs, and market conditions for a defined business question.', 'Research'],
-  ['Custom Macro Briefings', 'Focused notes on policy, market developments, and the indicators that matter to your decision.', 'Research'],
+  ['valuation', 'Financial Modeling & Valuation', 'DCF, comparable-company analysis, and sensitivities with clear assumptions and an auditable model.'],
+  ['cfo', 'Fractional CFO Advisory', 'Project-based support for cash-flow forecasts, budgets, KPI reporting, and management decision materials.'],
+  ['cross-border', 'Cross-Border India–Nepal Analysis', 'Compare pricing, FX exposure, trade costs, and market conditions for a defined business question.'],
+  ['macro', 'Custom Macro Briefings', 'Focused notes on policy, market developments, and the indicators that matter to your decision.'],
 ];
 const encode = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
-export function executiveNavigation(header, isHub) {
-  const home = isHub ? '/' : '';
-  const hub = isHub ? '' : 'finance-hub.html';
+export function executiveNavigation(header, page) {
+  const home = page === 'index.html' ? '' : '/';
+  const hub = page === 'finance-hub.html' ? '' : 'finance-hub.html';
+  const advisory = page === 'advisory.html' ? '' : 'advisory.html';
   const chevron = '<svg class="exec-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const groups = [
-    ['home', 'Home', home, [
-      ['home', 'Overview'], ['selected-work', 'Selected Work &amp; Financial Models'],
-      ['services', 'Advisory &amp; Services'], ['macro-brief-signup', 'Weekly Macro Brief'],
+    ['home', 'Home', [
+      [home + '#home', 'Overview'], [home + '#selected-work', 'Selected Work'],
+      [advisory || '#main', 'Advisory &amp; Services'], [home + '#macro-brief-signup', 'Weekly Macro Brief'],
     ]],
-    ['about', 'About', home, [
-      ['home', 'Home'], ['about', 'About'], ['journey', 'My Journey'],
-      ['research', 'Research &amp; Writing'], ['toolkit', 'Toolkit'],
+    ['about', 'About', [
+      [home + '#home', 'Home'], [home + '#about', 'About'], [home + '#journey', 'My Journey'],
+      [home + '#research', 'Research &amp; Writing'], [home + '#toolkit', 'Toolkit'],
     ]],
-    ['financial-hub', 'Financial Hub', hub, [
-      ['global-markets', 'Markets'], ['financial-tools', 'Tools'], ['research', 'Guides'],
+    ['financial-hub', 'Financial Hub', [
+      [hub + '#global-markets', 'Markets'], [hub + '#financial-tools', 'Tools'], [hub + '#research', 'Guides'],
     ]],
   ];
 
-  const items = groups.map(([key, title, page, links]) =>
+  const items = groups.map(([key, title, links]) =>
     `<details class="exec-group" name="primary-navigation">
       <summary aria-controls="exec-${key}">${title}${chevron}</summary>
       <ul class="exec-submenu" id="exec-${key}">
-        ${links.map(([id, label]) => `<li><a href="${page}#${id}">${label}</a></li>`).join('')}
+        ${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}
       </ul>
     </details>`).join('');
 
-  return header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) =>
+  return header.replace('href="#home"', `href="${home}#home"`).replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) =>
     open.replace('id="site-links"', 'id="site-links" class="exec-navigation"') + `
     <div class="exec-items">
       ${items}
       <a class="exec-contact" href="${home}#contact">Contact</a>
     </div>
     <div class="exec-booking">
-      <a class="exec-book" href="${home}#advisory-booking">Schedule Consultation</a>
+      <a class="exec-book" href="${advisory}#advisory-booking">Schedule Consultation</a>
     </div>` + close);
 }
 
@@ -107,47 +108,41 @@ export function selectedWork() {
     </dialog>
   </article>`).join('');
   return `<section id="selected-work" class="wrap section advisory-addon" aria-labelledby="selected-work-title">
-    <h2 id="selected-work-title">Selected Work &amp; Financial Models</h2>
+    <h2 id="selected-work-title">Selected Work</h2>
     <div class="advisory-grid advisory-work-grid">${cards}</div>
-    <div class="advisory-downloads">
-      <h3>Models &amp; Templates</h3><p>Download published research and methodology examples.</p>
-      <ul>${cases.filter(item => item.link.endsWith('.pdf')).map(item =>
-        '<li><a href="' + item.link + '" download>' + item.title + ' (PDF)</a></li>').join('')}</ul>
-    </div>
   </section>`;
 }
 
 export function advisoryServices(email) {
-  const cards = services.map(([title, copy, scope]) => `<article class="card"><h3>${encode(title)}</h3>
-    <p>${copy}</p><p><a href="#advisory-booking" data-advisory-scope="${scope}">Discuss this scope</a></p></article>`).join('');
-  return `<section id="services" class="wrap section advisory-addon" aria-labelledby="services-title">
-    <h2 id="services-title">Advisory &amp; Services</h2>
-    <div class="advisory-grid advisory-work-grid">${cards}</div>
-    <div id="advisory-booking" class="card advisory-booking">
-      <h3>Discovery call</h3>
-      <p>Choose a project scope and send a 15-minute call request by email.</p>
-      <div class="advisory-form-line">
-        <label for="advisory-project-scope">Project scope
-          <select id="advisory-project-scope"><option>Valuation</option><option>Advisory</option><option>Research</option><option>Career Opportunity</option></select>
+  const cards = services.map(([id, title, copy]) => `<article class="card advisory-service-card" data-service="${id}">
+      <h3>${encode(title)}</h3>
+      <p>${encode(copy)}</p>
+      <a href="#advisory-booking" data-advisory-scope="${id}">Discuss this service<span class="visually-hidden">: ${encode(title)}</span> <span aria-hidden="true">↗</span></a>
+    </article>`).join('');
+  const topics = services.map(([id, title]) => `<option value="${id}">${encode(title)}</option>`).join('');
+  return `<div class="advisory-page-layout">
+    <section id="services" class="advisory-addon" aria-labelledby="services-title">
+      <h2 id="services-title">Services</h2>
+      <div class="advisory-grid advisory-work-grid">${cards}</div>
+    </section>
+    <section id="advisory-booking" class="card advisory-booking" aria-labelledby="advisory-booking-title">
+      <h2 id="advisory-booking-title">15-minute discovery call</h2>
+      <p>Tell me what you’re working on and when you’re available. The request opens in your email app.</p>
+      <div class="advisory-request-fields" hidden>
+        <label>Project scope
+          <select id="advisory-project-scope"><option value="">Choose a topic</option>${topics}<option value="career">Career Opportunity</option></select>
         </label>
-        <a id="advisory-book-link" class="button primary" href="mailto:${encode(email)}?subject=15-minute%20discovery%20call%20%7C%20Valuation">Book a 15-Min Discovery Call</a>
+        <label>Project context <span>(optional)</span>
+          <textarea id="advisory-context" rows="3" maxlength="1200"></textarea>
+        </label>
+        <label>Preferred times and time zone <span>(optional)</span>
+          <input id="advisory-availability" type="text" maxlength="160">
+        </label>
       </div>
-    </div>
-  </section>`;
+      <a id="advisory-book-link" class="button primary" href="mailto:${encode(email)}?subject=15-minute%20discovery%20call">Open email draft</a>
+    </section>
+  </div>`;
 }
-
-export const journeyRecognition = `<div id="credentials-endorsements" class="advisory-addon journey-recognition">
-  <p><a class="button primary" href="${downloads}diwas-khanal-executive-cv.pdf" download>Download Executive CV</a></p>
-  <h3>Documented Recognition</h3>
-  <div class="advisory-grid advisory-recognition">
-    <article class="card"><h4>Management approval</h4><p>The headquarters relocation business case received formal approval during the 2026 internship.</p>
-      <p><a href="case-study.html">Relocation case study</a></p></article>
-    <article class="card"><h4>Batch topper</h4><p>Recognised for seventh-semester academic performance in the BBA Finance programme.</p>
-      <p><a href="${downloads}diwas-khanal-executive-cv.pdf">Executive CV (PDF)</a></p></article>
-    <article class="card"><h4>Lean Six Sigma Green Belt</h4><p>Professional certification from Grant Thornton Bharat, 2026.</p>
-      <p><a href="assets/img/credentials/lean-six-sigma-green-belt.webp">View certificate</a></p></article>
-  </div>
-</div>`;
 
 export const advisorySignup = `<section id="macro-brief-signup" class="wrap section advisory-addon" aria-labelledby="advisory-brief-title">
   <form id="advisory-newsletter" action="api/subscribe" method="post"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>

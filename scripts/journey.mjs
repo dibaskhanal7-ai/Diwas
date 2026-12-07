@@ -7,7 +7,7 @@ const categoryLabels = new Map([
 const escape = text => text.replace(/[&<>"']/g, character =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 
-export function renderJourney(milestones, recognition) {
+export function renderJourney(milestones) {
   const categories = [...categoryLabels].map(([id, label]) =>
     `<a class="journey-category" href="#${id}" data-category="${id}">${label}</a>`).join("");
   const seen = new Set();
@@ -56,6 +56,6 @@ export function renderJourney(milestones, recognition) {
       </svg>
       <ol class="journey-stops" role="list">${stops}</ol>
     </div>
-    ${recognition}
+    <p id="credentials-endorsements" class="journey-download"><a class="button primary" href="assets/downloads/diwas-khanal-executive-cv.pdf" download>Download Executive CV</a></p>
   </section>`;
 }

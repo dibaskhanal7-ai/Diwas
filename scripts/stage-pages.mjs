@@ -1,9 +1,8 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
 import { renderJourney } from "./journey.mjs";
-import { renderMarketBrief } from "./market-brief-render.mjs";
 import { disclaimer, financeHeader, renderFinanceHub } from "./finance-hub-render.mjs";
-import { journeyRecognition, advisoryServices, advisorySignup, executiveNavigation, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
+import { advisoryServices, advisorySignup, executiveNavigation, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
@@ -73,6 +72,17 @@ const pages = [
       spatialCoverage: ["India", "Nepal", "United States"].map(name => ({ "@type": "Country", name })),
     },
   },
+  {
+    file: "advisory.html",
+    url: siteUrl + "/advisory.html",
+    lastmod: metadataUpdated,
+    socialDescription: "Explore financial modeling, fractional CFO advisory, India–Nepal analysis, and macro briefings. Request a 15-minute discovery call.",
+    structuredData: {
+      "@type": "WebPage",
+      name: "Advisory & Services",
+      author,
+    },
+  },
 ];
 
 await mkdir(output);
@@ -93,36 +103,38 @@ for (const page of pages) {
     .replace("<!-- market-timing -->", escapeHtml(marketStatus.detail))
     .replace("<!-- market-close-data -->", JSON.stringify(marketCloses).replaceAll("<", "\u003c"));
   const isHub = page.file === "finance-hub.html";
-  const blocks = isHub ? portfolio.pages.index : portfolio.pages[page.file.replace(/\.html$/, "")];
+  const isAdvisory = page.file === "advisory.html";
   const isPortfolio = page.file === "index.html";
+  const usesExecutiveNavigation = isPortfolio || isHub || isAdvisory;
+  const blocks = usesExecutiveNavigation ? portfolio.pages.index : portfolio.pages[page.file.replace(/\.html$/, "")];
   const sectionMarkup = isPortfolio ? portfolioSections.map(({ id }) => {
-    if (id === "journey") return renderJourney(blocks.journey, journeyRecognition);
+    if (id === "journey") return renderJourney(blocks.journey);
     const block = blocks[id];
     if (!block?.startsWith('<section id="' + id + '"')) {
       throw new Error("Portfolio section is missing its matching id: " + id);
     }
     if (id === "research") {
-      return block.replace("</h2>", "</h2>\n" + marketThesis)
-        .replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends) +
-        "\n" + selectedWork() + "\n" + advisoryServices(portfolio.contact.email);
+      return block.replace("</h2>", "</h2>\n" + marketThesis) + "\n" + selectedWork();
     }
     return block;
   }).join("\n      ") : "";
   const source = template
     .replace("<html lang=\"en\">", process.env.VERCEL === "1" ? '<html lang="en" data-live-markets>' : '<html lang="en">')
     .replace("<!-- portfolio-sections -->", sectionMarkup)
+    .replace("<!-- advisory-services -->", () => isAdvisory ? advisoryServices(portfolio.contact.email) : "")
     .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot: quotes.applyQuotes(snapshot, marketCloses), rates, calendar, news, portfolio })
       .replace(/(id="research-title"[^>]*>[^<]*<\/h2>)/, "$1" + marketThesis) : "")
-    .replace("</head>", isPortfolio || isHub ? (
+    .replace("</head>", usesExecutiveNavigation ? (
       '  <link rel="stylesheet" href="assets/css/advisory-portfolio.css">\n' +
       '    <script type="module" src="assets/js/advisory-portfolio.js"></script>\n  </head>'
     ) : "</head>")
     .replace(/<!-- content:([\w-]+) -->/g, (_, key) => {
     if (typeof blocks[key] !== "string") throw new Error("Missing content block: " + page.file + "#" + key);
-    if ((isPortfolio || isHub) && key === "header") {
-      return executiveNavigation(financeHeader(blocks.header, isHub), isHub);
+      if (usesExecutiveNavigation && key === "header") {
+        const header = isAdvisory ? blocks.header : financeHeader(blocks.header, isHub);
+        return executiveNavigation(header, page.file);
     }
-    if ((isPortfolio || isHub) && key === "footer") {
+      if (usesExecutiveNavigation && key === "footer") {
       return (isPortfolio ? advisorySignup : "") + blocks.footer.replace("</footer>", disclaimer + "</footer>");
     }
     return blocks[key];
