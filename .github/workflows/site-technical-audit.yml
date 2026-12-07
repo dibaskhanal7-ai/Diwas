@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   compare:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -57,6 +57,17 @@ jobs:
               "$lighthouse" "http://localhost:$port/$page.html" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="audit-results/lighthouse-$page-$version.json"
             done
           done
+      - name: Summarize the comparisons
+        if: always()
+        run: |
+          if [ -f audit-results/visual-report.json ]; then cat audit-results/visual-report.json; fi
+          node --input-type=module -e '
+            import { readdirSync, readFileSync } from "node:fs";
+            for (const file of readdirSync("audit-results").filter(name => name.startsWith("lighthouse-")).sort()) {
+              const report = JSON.parse(readFileSync("audit-results/" + file));
+              console.log(file, Object.fromEntries(Object.entries(report.categories ?? {}).map(([id, category]) => [id, Math.round(category.score * 100)])));
+            }
+          '
       - uses: actions/upload-artifact@v4
         if: always()
         with:
