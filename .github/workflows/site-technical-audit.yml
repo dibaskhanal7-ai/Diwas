@@ -30,7 +30,6 @@ jobs:
       - name: Build base and proposed site from the same repository snapshot
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          SITE_URL: https://diwaskhanal.vercel.app
         run: |
           git worktree add --detach "$RUNNER_TEMP/base-site" "$BASE_SHA"
           (cd "$RUNNER_TEMP/base-site" && node scripts/stage-pages.mjs)

@@ -103,7 +103,7 @@ export function parseRbiSchedule(html, url, now = new Date()) {
   });
 }
 
-const reading = { headers: { "User-Agent": "DiwasKhanalPortfolio/1.0 (+https://diwaskhanal.vercel.app/)" } };
+const reading = { headers: { "User-Agent": "DiwasKhanalPortfolio/1.0 (+https://diwas-khanal.com.np/)" } };
 async function getCalendarPage(url) {
   const response = await fetch(url, { ...reading, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error("Official source HTTP " + response.status);

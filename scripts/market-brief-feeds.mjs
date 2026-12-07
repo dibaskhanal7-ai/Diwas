@@ -19,7 +19,7 @@ const sources = [
 ];
 
 const hour = 3600000;
-const userAgent = "DiwasKhanalPortfolio/1.0 (+https://diwaskhanal.vercel.app/)";
+const userAgent = "DiwasKhanalPortfolio/1.0 (+https://diwas-khanal.com.np/)";
 const fed = {
   name: "Federal Reserve", host: "federalreserve.gov", region: "United States", headlineOnly: true,
   urls: ["press_all", "press_monetary", "speeches_and_testimony"].map(feed =>

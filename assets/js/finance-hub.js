@@ -85,7 +85,7 @@ if (main) {
   }
 
   // GitHub Pages serves the staged snapshot. Vercel can fetch fresh snapshots without a redeploy.
-  if (location.hostname.endsWith('.vercel.app') || location.hostname === 'diwas-khanal.com.np') {
+  if (document.documentElement.hasAttribute('data-live-markets') || location.hostname === 'diwas-khanal.com.np') {
     let cards = main.querySelector('[data-hub-market-cards]');
     const interval = 5 * 60_000;
     let checked = 0;
