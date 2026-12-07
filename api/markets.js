@@ -1,83 +1,40 @@
-const { marketCloses, nepseItem, yahooSource } = require("../lib/market-quotes");
-const loadNepse = require("../lib/nepse-source");
+const { createHash } = require("node:crypto");
+const { selectQuotes, applyQuotes } = require("../lib/market-quotes");
+const { refreshQuotes } = require("../lib/market-upstream");
+const bundled = require("../data/finance-hub.json");
 
 const cacheMs = 5 * 60_000;
 let cached;
 let pending;
 
-function marketOpen(meta, now) {
-  if (meta.marketState === "REGULAR") return true;
-  if (["PRE", "PREPRE", "POST", "POSTPOST", "CLOSED"].includes(meta.marketState)) return false;
-
-  // The chart endpoint can supply the exchange's regular session instead of a state.
-  const { start, end } = meta.currentTradingPeriod?.regular ?? {};
-  if (Number.isFinite(start) && Number.isFinite(end) && start < end &&
-      Math.abs(now / 1000 - start) < 4 * 86400) {
-    return now >= start * 1000 && now < end * 1000;
+async function latestSnapshot() {
+  const branch = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_GIT_COMMIT_REF : "main";
+  if (!branch) return bundled;
+  try {
+    const url = "https://raw.githubusercontent.com/dibaskhanal7-ai/Diwas/refs/heads/" + branch.split("/").map(encodeURIComponent).join("/") + "/data/finance-hub.json";
+    const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!response.ok) return bundled;
+    const snapshot = await response.json();
+    return snapshot.values && snapshot.providers && Date.parse(snapshot.updatedAt) >= Date.parse(bundled.updatedAt)
+      ? snapshot : bundled;
+  } catch {
+    return bundled;
   }
-  return null;
-}
-
-function chartQuote(chart, instrument, fetchedAt) {
-  const { meta, timestamp, indicators } = chart;
-  const price = meta?.regularMarketPrice;
-  const quoteTime = meta?.regularMarketTime;
-  if (!Number.isFinite(price) || !Number.isFinite(quoteTime) ||
-      quoteTime <= 0 || quoteTime * 1000 > fetchedAt + 60_000) throw new Error("Quote missing");
-  const session = new Intl.DateTimeFormat("en-CA", {
-    timeZone: meta.exchangeTimezoneName, year: "numeric", month: "2-digit", day: "2-digit",
-  });
-  const quoteDate = session.format(quoteTime * 1000);
-  const closes = indicators?.quote?.[0]?.close;
-  let previous;
-  for (let i = (timestamp?.length ?? 0) - 1; i >= 0; i--) {
-    if (session.format(timestamp[i] * 1000) < quoteDate && Number.isFinite(closes?.[i])) {
-      previous = closes[i];
-      break;
-    }
-  }
-  if (!Number.isFinite(previous) || previous === 0) throw new Error("Previous close missing");
-  const change = price - previous;
-  return {
-    label: instrument.label, symbol: instrument.symbol, price,
-    change: Math.round(change * 10000) / 10000,
-    pct: Math.round(change / previous * 10000) / 100,
-    asOf: new Date(quoteTime * 1000).toISOString(), source: yahooSource,
-    marketOpen: marketOpen(meta, fetchedAt), fetchedAt: new Date(fetchedAt).toISOString(),
-  };
-}
-
-async function yahooQuote(instrument) {
-  for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
-    try {
-      const url = "https://" + host + "/v8/finance/chart/" + encodeURIComponent(instrument.symbol) + "?range=5d&interval=1d";
-      const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(4500) });
-      if (!response.ok) continue;
-      const data = await response.json();
-      return chartQuote(data.chart.result[0], instrument, Date.now());
-    } catch {
-      // Try Yahoo Finance's other chart host.
-    }
-  }
-  return null;
-}
-
-async function nepseQuote() {
-  const quote = await loadNepse();
-  return quote.fallback ? null : { ...nepseItem(quote), fetchedAt: new Date().toISOString() };
 }
 
 async function refresh() {
-  const old = cached?.payload.instruments ?? marketCloses;
-  const entries = Object.entries(marketCloses);
-  const quotes = await Promise.allSettled(entries.map(([id, instrument]) =>
-    id === "NEPSE" ? nepseQuote() : yahooQuote(instrument)));
-  const instruments = Object.fromEntries(entries.map(([id], index) => {
-    const quote = quotes[index].value;
-    return [id, quote && Date.parse(quote.asOf) >= Date.parse(old[id].asOf)
-      ? quote : { ...old[id], stale: true }];
-  }));
-  return { payload: { instruments }, expires: Date.now() + cacheMs };
+  const { renderGlobalMarkets } = await import("../scripts/finance-hub-render.mjs");
+  const snapshot = await latestSnapshot();
+  const previous = { ...snapshot.quotes, ...cached?.upstream };
+  // The persisted or cached feed record is retained if either upstream is unavailable.
+  const upstream = await refreshQuotes(previous);
+  const instruments = selectQuotes(snapshot, upstream);
+  const revision = createHash("sha256").update(JSON.stringify([snapshot.updatedAt, instruments])).digest("hex");
+  return {
+    upstream,
+    payload: { instruments, updatedAt: snapshot.updatedAt, revision, html: renderGlobalMarkets(applyQuotes(snapshot, instruments)) },
+    expires: Date.now() + cacheMs,
+  };
 }
 
 module.exports = async function handler(req, res) {

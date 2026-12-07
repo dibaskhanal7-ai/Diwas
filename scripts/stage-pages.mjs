@@ -6,11 +6,7 @@ import { advisoryCredentials, advisoryServices, advisorySignup, executiveNavigat
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
-// Pages reports HTTP until the custom domain certificate is ready.
-const siteUrl = process.env.SITE_URL?.replace(/^http:\/\//, "https://").replace(/\/+$/, "");
-if (!siteUrl || !/^https:\/\/[a-zA-Z0-9.-]+(?:\/[a-zA-Z0-9._~/-]+)?$/.test(siteUrl)) {
-  throw new Error("Expected an HTTPS GitHub Pages base URL.");
-}
+const siteUrl = "https://diwas-khanal.com.np";
 
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
@@ -18,7 +14,7 @@ const news = JSON.parse(await readFile("data/news.json", "utf8"));
 const rates = JSON.parse(await readFile("data/rates.json", "utf8"));
 const calendar = JSON.parse(await readFile("data/calendar.json", "utf8"));
 const snapshot = JSON.parse(await readFile("data/finance-hub.json", "utf8"));
-const { marketCloses } = quotes;
+const marketCloses = quotes.selectQuotes(snapshot);
 const marketNow = Date.now();
 const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
 const escapeHtml = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -26,7 +22,7 @@ const escapeHtml = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
 const markets = Object.entries(marketCloses).map(([id, quote]) => ({ id, quote, ...quoteDisplay(quote, marketNow) }));
 const shortLabels = { BRENT: "Brent", US10Y: "US 10Y" };
 const marketItems = markets.map(({ id, quote, direction, arrow, price, movement, state, detail }) =>
-  '<li data-market="' + id + '" data-direction="' + direction + '" class="is-stale" title="' + escapeHtml(detail) + '">' +
+  '<li data-market="' + id + '" data-direction="' + direction + '"' + (state === "Stale" ? ' class="is-stale"' : '') + ' title="' + escapeHtml(detail) + '">' +
   '<span class="markets-label">' + escapeHtml(quote.label) + '</span>' +
   (shortLabels[id] ? '<span class="markets-label-short">' + shortLabels[id] + '</span>' : '') +
   '<span class="markets-separator">·</span>' +
@@ -81,7 +77,7 @@ for (const page of pages) {
     return block;
   }).join("\n      ") : "";
   const source = template.replace("<!-- portfolio-sections -->", sectionMarkup)
-    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
+    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot: quotes.applyQuotes(snapshot, marketCloses), rates, calendar, news, portfolio })
       .replace(/(id="research-title"[^>]*>[^<]*<\/h2>)/, "$1" + marketThesis) : "")
     .replace("</head>", isPortfolio || isHub ? (
       '  <link rel="stylesheet" href="assets/css/advisory-portfolio.css">\n' +

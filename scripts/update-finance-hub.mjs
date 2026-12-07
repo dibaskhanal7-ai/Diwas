@@ -2,8 +2,9 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { metrics, panelMetrics } from './finance-hub-data.mjs';
 import loadNepse from '../lib/nepse-source.js';
+import marketUpstream from '../lib/market-upstream.js';
 
-const agent = 'DiwasFinanceHub/1.0 (+https://diwaskhanal.vercel.app/finance-hub.html)';
+const agent = 'DiwasFinanceHub/1.0 (+https://diwas-khanal.com.np/finance-hub.html)';
 const path = new URL('../data/finance-hub.json', import.meta.url);
 const baselinePath = new URL('../data/nepse-last-close.json', import.meta.url);
 const datePattern = /^(?:\d{4}|\d{4}-\d{2}-\d{2})$/;
@@ -19,7 +20,7 @@ function record(points, metric, now, previous) {
   const latest = points.at(-1);
   if (!latest) throw new Error('No usable observations');
   const checkedAt = now.toISOString();
-  if (previous?.asOf > latest.date) return { ...previous, checkedAt };
+  if (previous?.asOf > latest.date) return previous;
   return {
     value: latest.value, asOf: latest.date, checkedAt, source: metric.source, url: metric.url,
     history: validPoints([...(previous?.source === metric.source ? previous.history ?? [] : []), ...points]).slice(-30),
@@ -86,6 +87,7 @@ export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, neps
       case 'market': {
         const params = new URLSearchParams({ apikey: marketKey, symbol: config[key] || metric.id, interval: '1day', outputsize: '30' });
         const response = await request('https://api.twelvedata.com/time_series?' + params);
+        if (Number(response.code) === 429) throw new Error('HTTP 429');
         if (!Array.isArray(response.values)) throw new Error('No entitled time series');
         return response.values.map(row => ({ date: row.datetime, value: row.close }));
       }
@@ -149,11 +151,13 @@ export async function syncFinanceHub({ snapshot, baseline, fetcher = fetch, neps
 
 async function main() {
   const parse = async file => JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
+  const snapshot = await parse(path);
   const next = await syncFinanceHub({
-    snapshot: await parse(path), baseline: await parse(baselinePath),
+    snapshot, baseline: await parse(baselinePath),
     nepse: process.argv.includes('--verify-nepse') ? loadNepse : undefined,
     marketsOnly: process.argv.includes('--markets-only'),
   });
+  next.quotes = await marketUpstream.refreshQuotes(snapshot.quotes);
   const temporary = new URL(path.href + '.tmp');
   await writeFile(temporary, JSON.stringify(next, null, 2) + '\n');
   await rename(temporary, path);

@@ -3,7 +3,7 @@ name: Update Market Brief
 on:
   schedule:
     - cron: '15 0 * * *'
-    - cron: '7 * * * *'
+    - cron: '24 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,20 +25,18 @@ jobs:
         with:
           node-version: '22'
       - name: Fetch and validate the Market Brief
-        if: github.event.schedule != '7 * * * *'
+        if: github.event.schedule != '24 * * * *'
         continue-on-error: true
         env:
           NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
         run: node scripts/update-market-brief.mjs
       - name: Refresh official central bank calendars
-        if: github.event.schedule != '7 * * * *'
+        if: github.event.schedule != '24 * * * *'
         continue-on-error: true
         run: node scripts/update-fed-calendar.mjs
       - name: Install the exchange quote reader
-        continue-on-error: true
         run: npm install --no-package-lock --no-audit --no-fund
       - name: Refresh Finance Hub data
-        continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
@@ -50,7 +48,7 @@ jobs:
           MARKET_SYMBOL_DXY: ${{ vars.MARKET_SYMBOL_DXY }}
           MARKET_SYMBOL_IN10: ${{ vars.MARKET_SYMBOL_IN10 }}
           MARKET_SYMBOL_NP91: ${{ vars.MARKET_SYMBOL_NP91 }}
-          HOURLY: ${{ github.event.schedule == '7 * * * *' }}
+          HOURLY: ${{ github.event.schedule == '24 * * * *' }}
         run: |
           if [ "$HOURLY" = true ]; then
             node scripts/update-finance-hub.mjs --verify-nepse --markets-only

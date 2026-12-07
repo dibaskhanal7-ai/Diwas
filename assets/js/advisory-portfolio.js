@@ -49,7 +49,7 @@ signup?.addEventListener('submit', async event => {
   try {
     const result = await fetch(signup.action, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: signup.elements.email.value.trim() }),
+      body: JSON.stringify({ email: signup.elements.email.value.trim(), website: signup.elements.website.value }),
       signal: AbortSignal.timeout(10000),
     });
     if (!result.ok) throw new Error();

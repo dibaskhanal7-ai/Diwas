@@ -11,7 +11,7 @@ const statusText = status.querySelector(".markets-status-text");
 const statusTip = strip.querySelector("#tickerTip");
 const quoteTip = strip.querySelector("#marketQuoteTip");
 const interval = 5 * 60_000;
-const cacheKey = "portfolio-market-quotes-v2";
+const cacheKey = "portfolio-market-quotes-v3";
 const baseline = JSON.parse(strip.querySelector("#market-close-data").textContent);
 const entries = Object.entries(baseline);
 const quoteDetails = new Map();
@@ -23,15 +23,14 @@ let statusPinned = false;
 let statusHovered = false;
 let statusFocused = false;
 let statusDismissed = false;
-let expiryTimer;
 
-function chooseQuotes(received, previous) {
+function chooseQuotes(received, previous, failed = true) {
   return Object.fromEntries(entries.map(([id, original]) => {
     const quote = received?.[id];
     const saved = previous[id];
     if (validQuote(quote) && quote.symbol === original.symbol &&
         Date.parse(quote.asOf) >= Date.parse(saved.asOf)) return [id, quote];
-    return [id, { ...saved, stale: true }];
+    return [id, failed ? { ...saved, stale: true } : saved];
   }));
 }
 
@@ -57,7 +56,6 @@ function showStatusTip() {
 }
 
 function render() {
-  clearTimeout(expiryTimer);
   const now = Date.now();
   const displays = new Map(entries.map(([id]) => [id, quoteDisplay(latest[id], now)]));
   for (const row of rows) {
@@ -80,15 +78,9 @@ function render() {
   statusText.textContent = timing.label;
   statusTip.querySelector(".markets-timing").textContent = timing.detail;
   showQuoteTip();
-  const staleAt = Math.min(...Object.values(latest)
-    .filter(quote => !quote.stale && quote.marketOpen)
-    .map(quote => Date.parse(quote.asOf) + 30 * 60_000 + 1)
-    .filter(expiry => expiry > now));
-  if (!document.hidden && Number.isFinite(staleAt)) expiryTimer = setTimeout(render, staleAt - now);
 }
 
-try { latest = chooseQuotes(JSON.parse(localStorage.getItem(cacheKey)), baseline); } catch {}
-latest = chooseQuotes(null, latest);
+try { latest = chooseQuotes(JSON.parse(localStorage.getItem(cacheKey)), baseline, false); } catch {}
 render();
 strip.dataset.tickerReady = "";
 rows.forEach(row => row.removeAttribute("title"));
@@ -214,8 +206,7 @@ async function refresh() {
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    clearTimeout(expiryTimer);
-    if (request) lastAttempt = 0;
+      if (request) lastAttempt = 0;
     request?.abort();
   } else {
     render();

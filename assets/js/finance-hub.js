@@ -87,25 +87,27 @@ if (main) {
   // GitHub Pages serves the staged snapshot. Vercel can fetch fresh snapshots without a redeploy.
   if (location.hostname.endsWith('.vercel.app') || location.hostname === 'diwas-khanal.com.np') {
     let cards = main.querySelector('[data-hub-market-cards]');
-    const interval = 60 * 60_000;
+    const interval = 5 * 60_000;
     let checked = 0;
+    let displayedRevision;
     async function refreshMarkets() {
       if (!cards || document.hidden || Date.now() - checked < interval) return;
       checked = Date.now();
       try {
-        const response = await fetch('/api/finance-market-snapshot', { signal: AbortSignal.timeout(10000) });
+        const response = await fetch('/api/markets', { signal: AbortSignal.timeout(47000) });
         if (!response.ok) throw new Error('Snapshot unavailable');
-        const { updatedAt, html } = await response.json();
+        const { updatedAt, html, revision } = await response.json();
         if (!(Date.parse(updatedAt) >= Date.parse(cards.dataset.hubMarketCards)) || typeof html !== 'string') {
           throw new Error('Invalid market snapshot');
         }
-        if (updatedAt !== cards.dataset.hubMarketCards || cards.querySelector('[data-market-refresh-failed]')) {
+        if (revision !== displayedRevision || cards.querySelector('[data-market-refresh-failed]')) {
           const template = document.createElement('template');
           template.innerHTML = html;
           const updated = template.content.firstElementChild;
           if (updated?.dataset.hubMarketCards !== updatedAt) throw new Error('Invalid market cards');
           cards.replaceWith(updated);
           cards = updated;
+          displayedRevision = revision;
           filterRegion();
           applyLanguage();
         }
@@ -242,7 +244,7 @@ if (main) {
     try {
       const response = await fetch(subscription.action, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: subscription.elements.email.value.trim() }),
+        body: JSON.stringify({ email: subscription.elements.email.value.trim(), website: subscription.elements.website.value }),
         signal: AbortSignal.timeout(10000),
       });
       if (!response.ok) throw new Error();

@@ -163,7 +163,7 @@ export const advisoryCredentials = `<section id="credentials-endorsements" class
 </section>`;
 
 export const advisorySignup = `<section id="macro-brief-signup" class="wrap section advisory-addon" aria-labelledby="advisory-brief-title">
-  <form id="advisory-newsletter" action="api/subscribe" method="post">
+  <form id="advisory-newsletter" action="api/subscribe" method="post"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
     <div class="advisory-form-line advisory-newsletter-row">
       <h2 id="advisory-brief-title">Weekly Macro Brief</h2>
       <label for="advisory-email" class="hub-visually-hidden">Email address</label>

@@ -1,0 +1,64 @@
+name: Portfolio visual and Lighthouse comparison
+
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'api/**'
+      - 'data/**'
+      - 'lib/**'
+      - 'scripts/**'
+      - 'vercel.json'
+      - '.github/workflows/site-technical-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Build base and proposed site from the same repository snapshot
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SITE_URL: https://diwaskhanal.vercel.app
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base-site" "$BASE_SHA"
+          (cd "$RUNNER_TEMP/base-site" && node scripts/stage-pages.mjs)
+          node scripts/stage-pages.mjs
+          python3 -m http.server 4173 --directory "$RUNNER_TEMP/base-site/_site" &
+          python3 -m http.server 4174 --directory "$PWD/_site" &
+          mkdir -p "$RUNNER_TEMP/site-audit"
+      - name: Install browser audit utilities
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.57.0 lighthouse@12.8.2 pixelmatch@7.1.0 pngjs@7.0.0
+          "$RUNNER_TEMP/site-audit/node_modules/.bin/playwright" install --with-deps chromium
+          cp scripts/check-site-visuals.mjs "$RUNNER_TEMP/site-audit/"
+      - name: Compare full-page screenshots at 1440 and 390 pixels
+        run: node "$RUNNER_TEMP/site-audit/check-site-visuals.mjs" http://localhost:4173 http://localhost:4174 audit-results
+      - name: Compare mobile Lighthouse reports
+        if: always()
+        run: |
+          mkdir -p audit-results
+          lighthouse="$RUNNER_TEMP/site-audit/node_modules/.bin/lighthouse"
+          for page in index case-study finance-hub; do
+            for version in before after; do
+              port=4173
+              if [ "$version" = after ]; then port=4174; fi
+              "$lighthouse" "http://localhost:$port/$page.html" --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="audit-results/lighthouse-$page-$version.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-visual-and-lighthouse-results
+          path: audit-results/
