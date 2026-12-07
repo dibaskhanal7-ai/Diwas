@@ -170,3 +170,4 @@ await writeFile(
     urls + "\n</urlset>\n",
 );
 await cp("robots.txt", output + "/robots.txt");
+await cp("llms.txt", output + "/llms.txt");
