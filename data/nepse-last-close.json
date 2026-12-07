@@ -1,9 +1,10 @@
 {
-  "index": 2608.78,
-  "change": -16.16,
-  "percent": -0.61,
-  "turnover": 4459761971.76,
-  "asOf": "2026-12-04T15:00:00+05:45",
+  "asOf": "2026-12-07T15:00:00+05:45",
   "marketOpen": false,
-  "fallback": true
+  "index": 2596.16,
+  "change": -12.61,
+  "percent": -0.48,
+  "turnover": 4101583881.87,
+  "fallback": true,
+  "source": "Nepal Stock Exchange"
 }
