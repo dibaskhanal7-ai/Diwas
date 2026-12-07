@@ -174,7 +174,7 @@
 }
 .journey-details[open] .journey-chevron { transform: translateY(.1rem) rotate(225deg); }
 .journey-preview { display: none; }
-.journey-recognition { margin-block-start: clamp(1.5rem, 4vw, 3rem); }
+.journey-download { margin: clamp(1.5rem, 4vw, 3rem) 0 0; }
 
 @media (min-width: 48rem) {
   .journey { --journey-node-size: 4rem; --journey-swerve: 2.5rem; --journey-gap: 1.1rem; }
