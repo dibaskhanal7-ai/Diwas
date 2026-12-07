@@ -68,7 +68,7 @@ function metricCard(key, snapshot, chart = false, marketPanel = false) {
   const period = quote ? (quote.marketOpen ? 'Intraday quote' : 'Last close') :
     metric.period ?? (key === 'np91' ? 'published observation' : 'daily observation');
   const failed = item?.quote?.symbol ? marketSession(item.quote, Date.now()).stale : online === 'failed';
-  const marketSeed = !item?.quote?.symbol && metric.provider === 'market' && item?.source !== 'Twelve Data';
+  const marketSeed = metric.provider === 'market' && item?.source !== 'Twelve Data' && !item?.quote?.fetchedAt;
   const displayedValue = has ? number(value) + (metric.unit === '%' ? '%' : ' <small>' + escape(metric.unit) + '</small>') :
     t('awaiting', 'Awaiting source');
   const last = item?.history?.at(-1)?.value;
@@ -77,13 +77,22 @@ function metricCard(key, snapshot, chart = false, marketPanel = false) {
   const arrow = chart && Number.isFinite(change) && change !== 0 ? '<span aria-label="' +
     (change > 0 ? 'up' : 'down') + '" class="hub-direction" data-direction="' + (change > 0 ? 'up">↑' : 'down">↓') + '</span>' : '';
   const dateLabel = quote ? nepalQuoteTime.format(new Date(quote.asOf)) + ' NPT' : item?.asOfLabel ?? showDate(item?.asOf);
+  const reference = metric.reference ? source(...metric.reference) : '';
+  const status = (isFailed, isSaved) => has && (isFailed || isSaved)
+    ? marketPanel && isFailed ? t('stale', 'Stale') : t('saved', 'Saved observation') : '';
+  const sourceRow = '<div class="hub-source-row">' + source(item?.source ?? metric.source, item?.url ?? metric.url) +
+    reference + status(failed, marketSeed) + '</div>';
+  // Keep the original row's wrapping geometry while source and status text change.
+  const layoutRow = item?.layoutSource
+    ? '<div class="hub-source-row hub-source-measure" aria-hidden="true" inert><span class="hub-source">' +
+      escape(item.layoutSource) + '</span>' + reference +
+      status(online === 'failed', metric.provider === 'market' && item.layoutSource !== 'Twelve Data') + '</div>'
+    : '';
   return '<article class="hub-card hub-metric"' + (metric.countries ? ' data-hub-country="' + metric.countries + '"' : '') + '>' +
     '<h3>' + escape(metric.label) + '</h3><p class="hub-value">' + arrow + displayedValue + '</p>' +
     (chart ? sparkline(item?.history) : '') + '<p class="hub-detail">' +
-    (has ? escape(dateLabel) + ' · ' : '') + escape(period) + '</p><div class="hub-source-row">' +
-    source(item?.source ?? metric.source, item?.url ?? metric.url) +
-    (metric.reference ? source(...metric.reference) : '') +
-    (has && (failed || marketSeed) ? marketPanel && failed ? t('stale', 'Stale') : t('saved', 'Saved observation') : '') + '</div></article>';
+    (has ? escape(dateLabel) + ' · ' : '') + escape(period) + '</p>' +
+    (layoutRow ? '<div class="hub-source-slot">' + sourceRow + layoutRow + '</div>' : sourceRow) + '</article>';
 }
 
 const bankRegions = { RBI: 'IN', NRB: 'NP', FED: 'US' };

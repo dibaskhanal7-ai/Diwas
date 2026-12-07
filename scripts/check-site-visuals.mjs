@@ -8,7 +8,7 @@ const pages = ['index.html', 'case-study.html', 'finance-hub.html'];
 const widths = [1440, 390];
 const changing = [
   '.markets-strip', '#global-markets .hub-stamp', '#global-markets .hub-value',
-  '#global-markets .hub-detail', '#global-markets .hub-source-row', '#global-markets .hub-spark',
+  '#global-markets .hub-detail', '#global-markets .hub-source-slot', '#global-markets .hub-source-row', '#global-markets .hub-spark',
   '#advisory-newsletter-status', '#hub-subscription-status',
 ].join(', ');
 const browser = await chromium.launch({ args: ['--no-sandbox'] });

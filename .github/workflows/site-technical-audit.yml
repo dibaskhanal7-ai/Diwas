@@ -44,7 +44,11 @@ jobs:
           "$RUNNER_TEMP/site-audit/node_modules/.bin/playwright" install --with-deps chromium
           cp scripts/check-site-visuals.mjs "$RUNNER_TEMP/site-audit/"
       - name: Compare full-page screenshots at 1440 and 390 pixels
-        run: node "$RUNNER_TEMP/site-audit/check-site-visuals.mjs" http://localhost:4173 http://localhost:4174 audit-results
+        run: |
+          result=0
+          node "$RUNNER_TEMP/site-audit/check-site-visuals.mjs" http://localhost:4173 http://localhost:4174 audit-results || result=$?
+          if [ -f audit-results/visual-report.json ]; then cat audit-results/visual-report.json; fi
+          exit "$result"
       - name: Compare mobile Lighthouse reports
         if: always()
         run: |
