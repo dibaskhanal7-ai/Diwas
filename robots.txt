@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://diwas-khanal.com.np/sitemap.xml

@@ -1,6 +1,6 @@
 # Finance Hub
 
-Preview the static site with Node 22 and the same build used by Vercel. Set SITE_URL to https://diwaskhanal.vercel.app and run node scripts/stage-pages.mjs. The generated page is _site/finance-hub.html.
+Preview the static site with Node 22 and the same build used by Vercel. Run node scripts/stage-pages.mjs. The generated page is _site/finance-hub.html.
 
 ## Daily data
 

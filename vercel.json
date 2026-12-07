@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/stage-pages.mjs",
+  "outputDirectory": "_site",
   "functions": {
     "api/markets.js": {
       "maxDuration": 45,
@@ -6,6 +8,28 @@
     }
   },
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "diwaskhanal.vercel.app"
+        }
+      ],
+      "destination": "https://diwas-khanal.com.np/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.diwas-khanal.com.np"
+        }
+      ],
+      "destination": "https://diwas-khanal.com.np/",
+      "statusCode": 301
+    },
     {
       "source": "/:path*",
       "has": [
@@ -15,6 +39,22 @@
         }
       ],
       "destination": "https://diwas-khanal.com.np/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.diwas-khanal.com.np"
+        }
+      ],
+      "destination": "https://diwas-khanal.com.np/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
       "statusCode": 301
     }
   ]
