@@ -1,8 +1,9 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { portfolioSections } from "./portfolio-sections.mjs";
+import { renderJourney } from "./journey.mjs";
 import { renderMarketBrief } from "./market-brief-render.mjs";
 import { disclaimer, financeHeader, renderFinanceHub } from "./finance-hub-render.mjs";
-import { advisoryCredentials, advisoryServices, advisorySignup, executiveNavigation, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
+import { journeyRecognition, advisoryServices, advisorySignup, executiveNavigation, marketThesis, selectedWork } from "./advisory-portfolio.mjs";
 import quotes from "../lib/market-quotes.js";
 import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 
@@ -95,6 +96,7 @@ for (const page of pages) {
   const blocks = isHub ? portfolio.pages.index : portfolio.pages[page.file.replace(/\.html$/, "")];
   const isPortfolio = page.file === "index.html";
   const sectionMarkup = isPortfolio ? portfolioSections.map(({ id }) => {
+    if (id === "journey") return renderJourney(blocks.journey, journeyRecognition);
     const block = blocks[id];
     if (!block?.startsWith('<section id="' + id + '"')) {
       throw new Error("Portfolio section is missing its matching id: " + id);
@@ -104,7 +106,6 @@ for (const page of pages) {
         .replace(/<\/section>\s*$/, ends => "  " + renderMarketBrief(news, rates, calendar) + "\n      " + ends) +
         "\n" + selectedWork() + "\n" + advisoryServices(portfolio.contact.email);
     }
-    if (id === "about") return block + "\n" + advisoryCredentials;
     return block;
   }).join("\n      ") : "";
   const source = template
