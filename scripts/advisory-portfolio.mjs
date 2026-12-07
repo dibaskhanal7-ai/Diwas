@@ -52,53 +52,39 @@ const encode = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
 export function executiveNavigation(header, isHub) {
-  const hub = isHub ? '' : 'finance-hub.html';
   const home = isHub ? 'index.html' : '';
-  const label = (key, copy) => '<span data-hub-text="' + key + '">' + copy + '</span>';
-  const switcher = `<div class="exec-switcher" data-mode="${isHub ? 'finance' : 'about'}" role="group" aria-label="Switch site section">
-    <a data-mode-link href="${home}#about"${isHub ? '' : ' aria-current="page"'}>${label('about', 'About')}</a>
-    <a data-mode-link href="${hub}#dashboard"${isHub ? ' aria-current="page"' : ''}>${label('finance', 'Finance Hub')}</a>
-  </div>`;
-  const contact = '<a class="exec-contact" href="' + home + '#contact">' + label('contact', 'Contact') + '</a>';
-  const booking = `<div class="exec-booking">
-    <a class="exec-book" href="${home}#advisory-booking">Book a Call <span aria-hidden="true">↗</span></a>
-    <small>Portfolio &amp; Advisory Consultation</small>
-  </div>`;
-  const row = (href, title, key, description = '') =>
-    '<li><a href="' + href + '">' + (key ? label(key, title) : title) +
-    (description ? '<small>' + description + '</small>' : '') + '</a></li>';
+  const hub = isHub ? '' : 'finance-hub.html';
+  const chevron = '<svg class="exec-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const groups = [
+    ['home', 'Home', home, [
+      ['home', 'Overview'], ['selected-work', 'Selected Work &amp; Financial Models'],
+      ['services', 'Advisory &amp; Services'], ['macro-brief-signup', 'Weekly Macro Brief'],
+    ]],
+    ['about', 'About', home, [
+      ['home', 'Home'], ['about', 'About'], ['experience', 'Experience'],
+      ['research', 'Research &amp; Writing'], ['toolkit', 'Toolkit'], ['credentials', 'Credentials'],
+    ]],
+    ['financial-hub', 'Financial Hub', hub, [
+      ['global-markets', 'Markets'], ['financial-tools', 'Tools'], ['research', 'Guides'],
+    ]],
+  ];
 
-  return header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) => open +
-    `<div class="exec-desktop">
-      <div class="exec-desktop-modes">${switcher}
-        <details class="hub-nav exec-explore">
-          <summary>Explore</summary>
-          <div class="hub-nav-links">${[
-            ['dashboard', 'Dashboard', 'dashboard'], ['global-markets', 'Global Markets', 'global-markets'],
-            ['central-banks', 'Central Banks', 'central-banks'], ['economic-indicators', 'Economic Indicators', 'economic-indicators'],
-            ['market-news', 'Market News', 'market-news'], ['financial-tools', 'Financial Tools', 'financial-tools'],
-            ['research', 'Research', 'research'],
-          ].map(([id, title, key]) => '<a href="' + hub + '#' + id + '">' + label(key, title) + '</a>').join('')}</div>
-        </details>
-      </div>
-      <div class="exec-desktop-utilities">${contact}${booking}</div>
+  const items = groups.map(([key, title, page, links]) =>
+    `<details class="exec-group" name="primary-navigation">
+      <summary aria-controls="exec-${key}">${title}${chevron}</summary>
+      <ul class="exec-submenu" id="exec-${key}">
+        ${links.map(([id, label]) => `<li><a href="${page}#${id}">${label}</a></li>`).join('')}
+      </ul>
+    </details>`).join('');
+
+  return header.replace(/(<nav id="site-links"[^>]*>)[\s\S]*?(<\/nav>)/, (_, open, close) =>
+    open.replace('id="site-links"', 'id="site-links" class="exec-navigation"') + `
+    <div class="exec-items">
+      ${items}
+      <a class="exec-contact" href="${home}#contact">Contact</a>
     </div>
-    <div class="advisory-drawer">
-      ${switcher}
-      <div class="exec-drawer-scroll">
-        <div role="group" aria-labelledby="exec-profile-title">
-          <p class="exec-group-label" id="exec-profile-title">Profile</p>
-          <ul>${row(home + '#home', 'Home')}${row(home + '#about', 'About', 'about', 'Personal &amp; Background')}</ul>
-        </div>
-        <div role="group" aria-labelledby="exec-finance-title">
-          <p class="exec-group-label" id="exec-finance-title">${label('finance', 'Finance Hub')}</p>
-          <ul>${row(hub + '#dashboard', 'Finance Hub', 'finance', 'Overview')}
-            ${row(hub + '#global-markets', 'Market', 'jump-global-markets')}
-            ${row(hub + '#financial-tools', 'Tools', 'jump-financial-tools')}
-            ${row(hub + '#research', 'Guides')}</ul>
-        </div>
-      </div>
-      <div class="exec-drawer-bottom">${contact}${booking}</div>
+    <div class="exec-booking">
+      <a class="exec-book" href="${home}#advisory-booking">Schedule Consultation</a>
     </div>` + close);
 }
 
