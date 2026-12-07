@@ -37,64 +37,83 @@
 const header = document.querySelector(".header");
 const menu = document.querySelector("#site-menu");
 const siteLinks = document.querySelector("#site-links");
-const hubNav = siteLinks?.querySelector(".hub-nav");
-const executiveNav = siteLinks?.querySelector(".exec-switcher");
-const compact = window.matchMedia("(max-width: 48rem)");
+const executiveNav = siteLinks?.matches(".exec-navigation");
+const compact = window.matchMedia(executiveNav ? "(max-width: 64rem)" : "(max-width: 48rem)");
 const sectionLinks = [...document.querySelectorAll("#site-links a, .case-contents a")]
-  .filter(link => link.pathname === location.pathname && link.hash && !link.matches("[data-mode-link]") && !link.closest(".hub-nav"))
+  .filter(link => link.pathname === location.pathname && link.hash)
   .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
   .filter(({ target }) => target);
 
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  siteLinks.hidden = compact.matches && !open;
-  if (!open && hubNav) hubNav.open = false;
-}
-
-if (hubNav) {
-  document.addEventListener("click", event => {
-    if (!hubNav.contains(event.target)) hubNav.open = false;
-  });
-  hubNav.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !hubNav.open) return;
-    event.stopPropagation();
-    hubNav.open = false;
-    hubNav.querySelector("summary").focus();
-  });
-  hubNav.addEventListener("click", event => {
-    if (event.target.closest("a")) hubNav.open = false;
-  });
-}
-
 if (menu && siteLinks) {
+  const groups = [...siteLinks.querySelectorAll(".exec-group")];
+  const isOpen = () => menu.getAttribute("aria-expanded") === "true";
+  const openGroup = () => groups.find(group => group.open);
+
+  function setMenu(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.title = open ? "Close menu" : "Open menu";
+    siteLinks.hidden = compact.matches && !open;
+    if (!open) groups.forEach(group => { group.open = false; });
+  }
+
+  for (const group of groups) {
+    const summary = group.querySelector("summary");
+    const syncExpanded = () => summary.setAttribute("aria-expanded", String(group.open));
+    group.addEventListener("toggle", syncExpanded);
+    syncExpanded();
+  }
+
   function syncMenu() {
+    const focusWasInNavigation = siteLinks.contains(document.activeElement);
     menu.hidden = !compact.matches;
-    if (compact.matches && siteLinks.contains(document.activeElement)) menu.focus();
+    if (compact.matches && focusWasInNavigation) menu.focus();
     setMenu(false);
   }
+
+  siteLinks.dataset.ready = "";
   syncMenu();
   compact.addEventListener("change", syncMenu);
   menu.addEventListener("click", () => {
-    setMenu(menu.getAttribute("aria-expanded") !== "true");
+    const opening = !isOpen();
+    setMenu(opening);
+    if (opening) siteLinks.querySelector("summary, a")?.focus();
   });
+
   siteLinks.addEventListener("click", (event) => {
     const link = event.target.closest("a");
-    if (!compact.matches || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const group = link.closest(".exec-group");
     const destination = link.pathname === location.pathname && link.hash
       ? document.getElementById(link.hash.slice(1)) : null;
+
     setMenu(false);
-    updateNavigation();
     if (destination) {
       if (!destination.hasAttribute("tabindex")) destination.setAttribute("tabindex", "-1");
       destination.focus({ preventScroll: true });
-    } else {
+    } else if (compact.matches) {
       menu.focus({ preventScroll: true });
+    } else {
+      group?.querySelector("summary").focus({ preventScroll: true });
     }
   });
-  header.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true") return;
-    setMenu(false);
-    menu.focus();
+
+  document.addEventListener("click", event => {
+    if (!siteLinks.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+  });
+
+  header.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const group = openGroup();
+    if (group) {
+      event.preventDefault();
+      group.open = false;
+      group.querySelector("summary").focus();
+    } else if (isOpen()) {
+      event.preventDefault();
+      setMenu(false);
+      menu.focus();
+    }
   });
 }
 
@@ -110,11 +129,14 @@ function updateNavigation() {
   const range = root.scrollHeight - root.clientHeight;
   const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
   const headerBottom = Math.ceil(header.getBoundingClientRect().bottom);
-  const drawerLocation = executiveNav && location.hash && sectionLinks.find(({ link }) =>
-    link.hash === location.hash && link.closest(".advisory-drawer"));
-  const active = drawerLocation || (range > 0 && window.scrollY >= range - 1
-    ? sectionLinks.at(-1)
-    : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= headerBottom + 40));
+  const threshold = headerBottom + 40;
+  const active = executiveNav
+    ? sectionLinks.reduce((nearest, entry) => {
+      const top = entry.target.getBoundingClientRect().top;
+      return top <= threshold && (!nearest || top > nearest.top) ? { link: entry.link, top } : nearest;
+    }, null)
+    : (range > 0 && window.scrollY >= range - 1 ? sectionLinks.at(-1)
+      : sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= threshold));
   const nextLink = active?.link;
 
   if (currentHeaderHeight !== headerBottom) {
