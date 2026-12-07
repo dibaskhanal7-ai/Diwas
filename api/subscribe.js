@@ -9,8 +9,10 @@ const rateLimitScript = [
 ].join('\n');
 
 async function limited(ip) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, KV_REST_API_URL, KV_REST_API_TOKEN } = process.env;
+  const [url, token] = UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
+    ? [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN]
+    : [KV_REST_API_URL, KV_REST_API_TOKEN];
   if (!url || !token) throw new Error('Rate limiter is not configured');
   const key = createHash('sha256').update(ip).digest('hex');
   const response = await fetch(url, {
