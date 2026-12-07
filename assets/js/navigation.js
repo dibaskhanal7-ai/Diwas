@@ -38,7 +38,7 @@ const header = document.querySelector(".header");
 const menu = document.querySelector("#site-menu");
 const siteLinks = document.querySelector("#site-links");
 const executiveNav = siteLinks?.matches(".exec-navigation");
-const compact = window.matchMedia(executiveNav ? "(max-width: 56rem)" : "(max-width: 48rem)");
+const compact = window.matchMedia(executiveNav ? "(max-width: 64rem)" : "(max-width: 48rem)");
 const sectionLinks = [...document.querySelectorAll("#site-links a, .case-contents a")]
   .filter(link => link.pathname === location.pathname && link.hash)
   .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
