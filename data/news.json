@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T21:50:15.570Z",
-  "yahooCheckedOn": "2026-12-06",
+  "updatedAt": "2026-12-07T08:18:20.453Z",
+  "yahooCheckedOn": "2026-12-07",
   "stories": [
     {
       "region": "Nepal",
@@ -19,6 +19,13 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
+      "title": "Nasdaq, NYSE Shift To 23-Hour Trading In Wall Street’s Biggest Overhaul Since 1985: SpaceX, Tesla Shares Rise, Nvidia Stock Slips",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-nyse-shift-23-hour-025352212.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-07T02:53:52.000Z"
+    },
+    {
       "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
       "link": "https://capitaldatawire.com/stories/raymond-james-raises-quarterly-dividend-11-1-to-60-cents",
       "source": "Capital Data Wire",
@@ -27,35 +34,27 @@
       "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
     },
     {
-      "title": "Iridium Raises Quarterly Dividend 6.7% to $0.16 a Share",
-      "link": "https://capitaldatawire.com/stories/iridium-raises-quarterly-dividend-6-7-to-0-16-a-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-05T15:51:10.000Z",
-      "snippet": "Iridium Communications Inc. declared a regular quarterly dividend of $0.16 per share, up from $0.15 per share, to be paid Dec. 31, 2026.…"
-    },
-    {
-      "title": "Fed Interest Rates, Home Sales, Broadcom, Costco, Toll Brothers, Lululemon, and More to Watch This Week",
-      "link": "https://finance.yahoo.com/m/0e571dc3-4ef0-373a-bc48-cb115d67ccae/fed-interest-rates%2C-home.html",
+      "title": "Aktsiaselts Infortar own share acquisition transactions",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/aktsiaselts-infortar-own-share-acquisition-060000329.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-06T19:00:00.000Z"
+      "publishedAt": "2026-12-07T06:00:00.000Z"
     }
   ],
   "centralBanks": [
+    {
+      "title": "Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64138",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-07T07:25:00.000Z"
+    },
     {
       "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.19",
       "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-19/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
       "publishedAt": "2026-12-05T08:56:04.000Z"
-    },
-    {
-      "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-04T13:50:00.000Z"
     },
     {
       "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
