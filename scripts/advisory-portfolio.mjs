@@ -39,15 +39,6 @@ const services = [
   ['Cross-Border India–Nepal Analysis', 'Compare pricing, FX exposure, trade costs, and market conditions for a defined business question.', 'Research'],
   ['Custom Macro Briefings', 'Focused notes on policy, market developments, and the indicators that matter to your decision.', 'Research'],
 ];
-const experience = [
-  ['Apr–Jun 2026', 'Bottlers Nepal Limited', 'Strategic finance internship. Presented the relocation business case and DCF, and evaluated sites and leases.'],
-  ['2026', 'Grant Thornton Bharat', 'Lean Six Sigma Green Belt certification.'],
-  ['2025', 'Bloomberg for Education', 'Bloomberg Market Concepts and Bloomberg Finance Fundamentals certifications.'],
-  ['Sep–Dec 2024', 'Himalayan Social Journey Trekking', 'Client operations internship. Supported itinerary design, service coordination, and client enquiries.'],
-  ['Jun–Aug 2024', 'Nepal Stock Exchange', 'Capital markets internship. Analysed listed-company metrics and gained exposure to securities listing and market surveillance.'],
-  ['2024', 'Kathmandu University', 'BBA in Finance. Recognised as seventh-semester batch topper.'],
-];
-
 const encode = value => String(value).replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -61,8 +52,8 @@ export function executiveNavigation(header, isHub) {
       ['services', 'Advisory &amp; Services'], ['macro-brief-signup', 'Weekly Macro Brief'],
     ]],
     ['about', 'About', home, [
-      ['home', 'Home'], ['about', 'About'], ['experience', 'Experience'],
-      ['research', 'Research &amp; Writing'], ['toolkit', 'Toolkit'], ['credentials', 'Credentials'],
+      ['home', 'Home'], ['about', 'About'], ['journey', 'My Journey'],
+      ['research', 'Research &amp; Writing'], ['toolkit', 'Toolkit'],
     ]],
     ['financial-hub', 'Financial Hub', hub, [
       ['global-markets', 'Markets'], ['financial-tools', 'Tools'], ['research', 'Guides'],
@@ -145,12 +136,8 @@ export function advisoryServices(email) {
   </section>`;
 }
 
-export const advisoryCredentials = `<section id="credentials-endorsements" class="wrap section advisory-addon" aria-labelledby="advisory-credentials-title">
-  <h2 id="advisory-credentials-title">Credentials &amp; Endorsements</h2>
+export const journeyRecognition = `<div id="credentials-endorsements" class="advisory-addon journey-recognition">
   <p><a class="button primary" href="${downloads}diwas-khanal-executive-cv.pdf" download>Download Executive CV</a></p>
-  <h3>Experience &amp; Credentials</h3>
-  <ol class="advisory-timeline">${experience.map(([date, name, copy]) =>
-    '<li><span class="advisory-meta">' + date + '</span><div><strong>' + name + '</strong><p>' + copy + '</p></div></li>').join('')}</ol>
   <h3>Documented Recognition</h3>
   <div class="advisory-grid advisory-recognition">
     <article class="card"><h4>Management approval</h4><p>The headquarters relocation business case received formal approval during the 2026 internship.</p>
@@ -160,7 +147,7 @@ export const advisoryCredentials = `<section id="credentials-endorsements" class
     <article class="card"><h4>Lean Six Sigma Green Belt</h4><p>Professional certification from Grant Thornton Bharat, 2026.</p>
       <p><a href="assets/img/credentials/lean-six-sigma-green-belt.webp">View certificate</a></p></article>
   </div>
-</section>`;
+</div>`;
 
 export const advisorySignup = `<section id="macro-brief-signup" class="wrap section advisory-addon" aria-labelledby="advisory-brief-title">
   <form id="advisory-newsletter" action="api/subscribe" method="post"><input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
