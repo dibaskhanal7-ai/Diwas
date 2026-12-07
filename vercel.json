@@ -1,6 +1,7 @@
 {
   "buildCommand": "node scripts/stage-pages.mjs",
   "outputDirectory": "_site",
+  "trailingSlash": false,
   "functions": {
     "api/markets.js": {
       "maxDuration": 45,
