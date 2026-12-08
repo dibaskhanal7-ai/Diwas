@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T11:12:03.430Z",
-  "yahooCheckedOn": "2026-12-07",
+  "updatedAt": "2026-12-08T10:57:35.589Z",
+  "yahooCheckedOn": "2026-12-08",
   "stories": [
     {
       "region": "Nepal",
@@ -19,43 +19,42 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed meeting looms",
+      "link": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-08T09:14:31.000Z"
+    },
+    {
+      "title": "Stock Market Today: Dow Falls, Megacaps Shine; Anthropic Skids Amid This Dario Amodei Warning (Live Coverage)",
+      "link": "https://finance.yahoo.com/m/090cd144-8c47-3db5-9ba5-d9ee03843c8f/stock-market-today%3A-dow.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-07T21:44:08.000Z"
+    },
+    {
       "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
       "link": "https://capitaldatawire.com/stories/raymond-james-raises-quarterly-dividend-11-1-to-60-cents",
       "source": "Capital Data Wire",
       "region": "World markets",
       "publishedAt": "2026-12-06T12:26:31.000Z",
       "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
-    },
-    {
-      "title": "Iridium Raises Quarterly Dividend 6.7% to $0.16 a Share",
-      "link": "https://capitaldatawire.com/stories/iridium-raises-quarterly-dividend-6-7-to-0-16-a-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-05T15:51:10.000Z",
-      "snippet": "Iridium Communications Inc. declared a regular quarterly dividend of $0.16 per share, up from $0.15 per share, to be paid Dec. 31, 2026.…"
-    },
-    {
-      "title": "Nasdaq, NYSE Shift To 23-Hour Trading In Wall Street’s Biggest Overhaul Since 1985: SpaceX, Tesla Shares Rise, Nvidia Stock Slips",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-nyse-shift-23-hour-025352212.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-07T02:53:52.000Z"
     }
   ],
   "centralBanks": [
     {
-      "title": "Result of the Second Overnight Variable Rate Repo (VRR) auction held on December 07, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64138",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64147",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-07T07:25:00.000Z"
+      "publishedAt": "2026-12-08T05:00:00.000Z"
     },
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.19",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-19/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.21",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-21/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-05T08:56:04.000Z"
+      "publishedAt": "2026-12-07T11:24:29.000Z"
     },
     {
       "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
