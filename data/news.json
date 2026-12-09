@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-08T10:57:35.589Z",
-  "yahooCheckedOn": "2026-12-08",
+  "updatedAt": "2026-12-09T11:27:45.823Z",
+  "yahooCheckedOn": "2026-12-09",
   "stories": [
     {
       "region": "Nepal",
@@ -19,42 +19,42 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed meeting looms",
-      "link": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures slump ahead of Fed interest rate decision",
+      "link": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-08T09:14:31.000Z"
+      "publishedAt": "2026-12-09T09:17:41.000Z"
     },
     {
-      "title": "Stock Market Today: Dow Falls, Megacaps Shine; Anthropic Skids Amid This Dario Amodei Warning (Live Coverage)",
-      "link": "https://finance.yahoo.com/m/090cd144-8c47-3db5-9ba5-d9ee03843c8f/stock-market-today%3A-dow.html",
+      "title": "This Stock Market Is a Muddle. How to Profit Anyway.",
+      "link": "https://finance.yahoo.com/m/a18b4bba-b46d-3610-b38e-dd464caf61a4/this-stock-market-is-a.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-07T21:44:08.000Z"
+      "publishedAt": "2026-12-09T10:30:00.000Z"
     },
     {
-      "title": "Raymond James Raises Quarterly Dividend 11.1% to 60 Cents",
-      "link": "https://capitaldatawire.com/stories/raymond-james-raises-quarterly-dividend-11-1-to-60-cents",
+      "title": "AGNC Shares Close at $7.74, Dividend Still Yields 18.60%",
+      "link": "https://capitaldatawire.com/stories/agnc-shares-close-at-7-74-dividend-still-yields-18-60",
       "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-06T12:26:31.000Z",
-      "snippet": "Raymond James Financial, Inc. raised its quarterly dividend to $0.60 a share from $0.54, an increase of 11.1%, effective with the…"
+      "publishedAt": "2026-12-08T12:10:46.000Z",
+      "snippet": "AGNC Investment Corp shares closed at $7.74 on Dec. 7, 2026, down from $8.78 on Nov. 6, 2026. The mortgage real estate investment trust's…"
     }
   ],
   "centralBanks": [
     {
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 08, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64147",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-08T05:00:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.21",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-21/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.23",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-23/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-07T11:24:29.000Z"
+      "publishedAt": "2026-12-09T10:53:27.000Z"
+    },
+    {
+      "title": "Report of the Expert Committee on Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) on Quantum Technology",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-09T07:30:00.000Z"
     },
     {
       "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
