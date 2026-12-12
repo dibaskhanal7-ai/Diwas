@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T15:11:08.122Z",
-  "yahooCheckedOn": "2026-12-11",
+  "updatedAt": "2026-12-12T14:50:52.165Z",
+  "yahooCheckedOn": "2026-12-12",
   "stories": [
     {
       "region": "Nepal",
@@ -19,49 +19,49 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "Stock Market Today: Nasdaq Flat After Market Sell-Off As Oil Prices Plunge; Anthropic Moves Up (Live Coverage)",
-      "link": "https://finance.yahoo.com/m/a26165e1-cc34-38e9-b6f2-cf2bfe478853/stock-market-today%3A-nasdaq.html",
+      "title": "Dow Jones Futures: Market Damaged But Anthropic, Meta Strong; Oracle, Micron Earnings Due",
+      "link": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures%3A-market.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-11T14:51:11.000Z"
+      "publishedAt": "2026-12-12T13:44:20.000Z"
     },
     {
-      "title": "Stock Market News for Dec 11, 2026",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-11-132900064.html",
+      "title": "The stock market is losing its most important asset. Investors should be worried.",
+      "link": "https://finance.yahoo.com/markets/article/the-stock-market-is-losing-its-most-important-asset-investors-should-be-worried-130000824.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-11T13:29:00.000Z"
+      "publishedAt": "2026-12-12T13:00:00.000Z"
     },
     {
-      "title": "Owens Corning Raises Quarterly Dividend 5.1% to $0.83",
-      "link": "https://capitaldatawire.com/stories/owens-corning-raises-quarterly-dividend-5-1-to-0-83",
+      "title": "Andersons Raises Quarterly Dividend to $0.205, Up 2.5%",
+      "link": "https://capitaldatawire.com/stories/andersons-raises-quarterly-dividend-to-0-205-up-2-5",
       "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-11T13:04:32.000Z",
-      "snippet": "Owens Corning raised its quarterly dividend 5.1% to $0.83 a share from $0.79, effective with the ex-dividend date of Jan. 4, 2027. The…"
+      "publishedAt": "2026-12-11T15:36:28.000Z",
+      "snippet": "The Andersons Inc declared a quarterly dividend of $0.205 per share, up from the previous $0.20 per share, according to Tiingo data. The…"
     }
   ],
   "centralBanks": [
+    {
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.26",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-26/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-12T08:33:28.000Z"
+    },
+    {
+      "title": "Cook, Continuous Improvement in Financial Stability Analysis",
+      "link": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+      "source": "Federal Reserve",
+      "region": "United States",
+      "publishedAt": "2026-12-11T19:15:00.000Z"
+    },
     {
       "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 14, 2026",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
       "source": "Reserve Bank of India",
       "region": "India",
       "publishedAt": "2026-12-11T13:40:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.25",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-25/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-11T11:18:50.000Z"
-    },
-    {
-      "title": "Federal Reserve issues FOMC statement",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "source": "Federal Reserve",
-      "region": "United States",
-      "publishedAt": "2026-12-09T19:00:00.000Z"
     }
   ]
 }
