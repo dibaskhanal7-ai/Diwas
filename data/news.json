@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T14:50:52.165Z",
-  "yahooCheckedOn": "2026-12-12",
+  "updatedAt": "2026-12-13T13:30:08.490Z",
+  "yahooCheckedOn": "2026-12-13",
   "stories": [
     {
       "region": "Nepal",
@@ -19,26 +19,27 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
+      "title": "WD-40 Raises Quarterly Dividend 4.9% to $1.07, Extends Streak",
+      "link": "https://capitaldatawire.com/stories/wd-40-raises-quarterly-dividend-4-9-to-1-07-extends-streak",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-13T11:46:30.000Z",
+      "snippet": "WD-40 Company raised its quarterly dividend to $1.07 per share from $1.02, effective with the ex-dividend date of Jan. 15, 2027. The…"
+    },
+    {
+      "title": "Invitation Homes Raises Quarterly Dividend 3.3% to $0.31 a Share",
+      "link": "https://capitaldatawire.com/stories/invitation-homes-raises-quarterly-dividend-3-3-to-0-31-a-share",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-12T15:43:35.000Z",
+      "snippet": "Invitation Homes Inc declared a quarterly dividend of $0.31 per share, up 3.3% from the $0.30 per share it had paid for four straight…"
+    },
+    {
       "title": "Dow Jones Futures: Market Damaged But Anthropic, Meta Strong; Oracle, Micron Earnings Due",
       "link": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures%3A-market.html",
       "source": "Yahoo Finance",
       "region": "World markets",
       "publishedAt": "2026-12-12T13:44:20.000Z"
-    },
-    {
-      "title": "The stock market is losing its most important asset. Investors should be worried.",
-      "link": "https://finance.yahoo.com/markets/article/the-stock-market-is-losing-its-most-important-asset-investors-should-be-worried-130000824.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-12T13:00:00.000Z"
-    },
-    {
-      "title": "Andersons Raises Quarterly Dividend to $0.205, Up 2.5%",
-      "link": "https://capitaldatawire.com/stories/andersons-raises-quarterly-dividend-to-0-205-up-2-5",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-11T15:36:28.000Z",
-      "snippet": "The Andersons Inc declared a quarterly dividend of $0.205 per share, up from the previous $0.20 per share, according to Tiingo data. The…"
     }
   ],
   "centralBanks": [
