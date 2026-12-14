@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13T13:30:08.490Z",
-  "yahooCheckedOn": "2026-12-13",
+  "updatedAt": "2026-12-14T14:11:32.131Z",
+  "yahooCheckedOn": "2026-12-14",
   "stories": [
     {
       "region": "Nepal",
@@ -19,36 +19,42 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "WD-40 Raises Quarterly Dividend 4.9% to $1.07, Extends Streak",
-      "link": "https://capitaldatawire.com/stories/wd-40-raises-quarterly-dividend-4-9-to-1-07-extends-streak",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-13T11:46:30.000Z",
-      "snippet": "WD-40 Company raised its quarterly dividend to $1.07 per share from $1.02, effective with the ex-dividend date of Jan. 15, 2027. The…"
-    },
-    {
-      "title": "Invitation Homes Raises Quarterly Dividend 3.3% to $0.31 a Share",
-      "link": "https://capitaldatawire.com/stories/invitation-homes-raises-quarterly-dividend-3-3-to-0-31-a-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-12T15:43:35.000Z",
-      "snippet": "Invitation Homes Inc declared a quarterly dividend of $0.31 per share, up 3.3% from the $0.30 per share it had paid for four straight…"
-    },
-    {
-      "title": "Dow Jones Futures: Market Damaged But Anthropic, Meta Strong; Oracle, Micron Earnings Due",
-      "link": "https://finance.yahoo.com/m/c098a5d0-5f18-3ad3-9746-2afd63666f0d/dow-jones-futures%3A-market.html",
+      "title": "Stock Market Today: Dow Rises But Anthropic Tumbles Ahead Of Firm's IPO Lockup Expiration (Live Coverage)",
+      "link": "https://finance.yahoo.com/m/32c1ddf2-7aa5-3449-a8c2-a2e159308967/stock-market-today%3A-dow-rises.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-12T13:44:20.000Z"
+      "publishedAt": "2026-12-14T13:59:37.000Z"
+    },
+    {
+      "title": "Coop Pank AS own shares acquisition transactions",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/coop-pank-own-shares-acquisition-140000990.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-14T14:00:00.000Z"
+    },
+    {
+      "title": "WEC Energy Raises Quarterly Dividend 7.1% to $1.02 a Share",
+      "link": "https://capitaldatawire.com/stories/wec-energy-raises-quarterly-dividend-7-1-to-1-02-a-share",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-14T12:21:27.000Z",
+      "snippet": "WEC Energy Group Inc. raised its quarterly dividend to $1.02 per share from $0.9525, a 7.1% increase, effective with the ex-dividend date…"
     }
   ],
   "centralBanks": [
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.26",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-26/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.28",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-28/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-12T08:33:28.000Z"
+      "publishedAt": "2026-12-14T10:11:33.000Z"
+    },
+    {
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 14, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64191",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-14T05:00:00.000Z"
     },
     {
       "title": "Cook, Continuous Improvement in Financial Stability Analysis",
@@ -56,13 +62,6 @@
       "source": "Federal Reserve",
       "region": "United States",
       "publishedAt": "2026-12-11T19:15:00.000Z"
-    },
-    {
-      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 14, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-11T13:40:00.000Z"
     }
   ]
 }
