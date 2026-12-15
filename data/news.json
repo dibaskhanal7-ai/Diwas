@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T14:11:32.131Z",
-  "yahooCheckedOn": "2026-12-14",
+  "updatedAt": "2026-12-15T19:34:26.168Z",
+  "yahooCheckedOn": "2026-12-15",
   "stories": [
     {
       "region": "Nepal",
@@ -19,49 +19,49 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
+      "title": "Stock Market Today: Dow Drops On Hot Inflation; Nvidia Hits New Lows (Live Coverage)",
+      "link": "https://finance.yahoo.com/m/01175a71-c07d-3d2c-a49f-db8f8b48aa0d/stock-market-today%3A-dow-drops.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-15T18:41:22.000Z"
+    },
+    {
+      "title": "Albany Innovative Materials Raises Dividend to $0.29, Up 3.6%",
+      "link": "https://capitaldatawire.com/stories/albany-innovative-materials-raises-dividend-to-0-29-up-3-6",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-15T15:59:50.000Z",
+      "snippet": "Albany Innovative Materials. - Class A declared a quarterly dividend of $0.29 per share, an increase of $0.01 from the $0.28 per share…"
+    },
+    {
       "title": "Stock Market Today: Dow Rises But Anthropic Tumbles Ahead Of Firm's IPO Lockup Expiration (Live Coverage)",
       "link": "https://finance.yahoo.com/m/32c1ddf2-7aa5-3449-a8c2-a2e159308967/stock-market-today%3A-dow-rises.html",
       "source": "Yahoo Finance",
       "region": "World markets",
       "publishedAt": "2026-12-14T13:59:37.000Z"
-    },
-    {
-      "title": "Coop Pank AS own shares acquisition transactions",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/coop-pank-own-shares-acquisition-140000990.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-14T14:00:00.000Z"
-    },
-    {
-      "title": "WEC Energy Raises Quarterly Dividend 7.1% to $1.02 a Share",
-      "link": "https://capitaldatawire.com/stories/wec-energy-raises-quarterly-dividend-7-1-to-1-02-a-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-14T12:21:27.000Z",
-      "snippet": "WEC Energy Group Inc. raised its quarterly dividend to $1.02 per share from $0.9525, a 7.1% increase, effective with the ex-dividend date…"
     }
   ],
   "centralBanks": [
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.28",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-28/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-14T10:11:33.000Z"
-    },
-    {
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 14, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64191",
+      "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793&Mode=0",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-14T05:00:00.000Z"
+      "publishedAt": "2026-12-15T13:50:00.000Z"
     },
     {
-      "title": "Cook, Continuous Improvement in Financial Stability Analysis",
-      "link": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.29",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-29/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-15T10:20:36.000Z"
+    },
+    {
+      "title": "Bowman, Supervision and Regulation",
+      "link": "https://www.federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
       "source": "Federal Reserve",
       "region": "United States",
-      "publishedAt": "2026-12-11T19:15:00.000Z"
+      "publishedAt": "2026-12-14T21:00:00.000Z"
     }
   ]
 }
