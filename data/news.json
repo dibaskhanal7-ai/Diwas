@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T19:34:26.168Z",
-  "yahooCheckedOn": "2026-12-15",
+  "updatedAt": "2026-12-16T11:45:23.781Z",
+  "yahooCheckedOn": "2026-12-16",
   "stories": [
     {
       "region": "Nepal",
@@ -19,11 +19,11 @@
       "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
     },
     {
-      "title": "Stock Market Today: Dow Drops On Hot Inflation; Nvidia Hits New Lows (Live Coverage)",
-      "link": "https://finance.yahoo.com/m/01175a71-c07d-3d2c-a49f-db8f8b48aa0d/stock-market-today%3A-dow-drops.html",
+      "title": "Stock market today: Dow, S&P 500, Nasdaq futures drift higher, Nvidia stock rises",
+      "link": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-15T18:41:22.000Z"
+      "publishedAt": "2026-12-16T09:36:40.000Z"
     },
     {
       "title": "Albany Innovative Materials Raises Dividend to $0.29, Up 3.6%",
@@ -43,18 +43,18 @@
   ],
   "centralBanks": [
     {
-      "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793&Mode=0",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-15T13:50:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.08.29",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-08-29/",
+      "title": "परिपत्र नं. ७. (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ( मिति २०८३/०९/०१) ।",
+      "link": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ad-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-15T10:20:36.000Z"
+      "publishedAt": "2026-12-16T10:22:03.000Z"
+    },
+    {
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 16, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64203",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-16T05:00:00.000Z"
     },
     {
       "title": "Bowman, Supervision and Regulation",
