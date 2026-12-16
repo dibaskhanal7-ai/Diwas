@@ -38,7 +38,7 @@
     "brent": {
       "value": 101.36,
       "asOf": "2026-12-08",
-      "checkedAt": "2026-12-15T19:34:35.752Z",
+      "checkedAt": "2026-12-16T07:02:01.790Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "history": [
@@ -167,7 +167,7 @@
     "usdinr": {
       "value": 92.33,
       "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15T19:34:35.752Z",
+      "checkedAt": "2026-12-16T07:02:01.790Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DEXINUS",
       "history": [
@@ -294,16 +294,12 @@
       ]
     },
     "us10": {
-      "value": 4.88,
-      "asOf": "2026-12-11",
-      "checkedAt": "2026-12-15T19:34:35.752Z",
+      "value": 4.86,
+      "asOf": "2026-12-14",
+      "checkedAt": "2026-12-16T07:02:01.790Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-10-29",
-          "value": 4.98
-        },
         {
           "date": "2026-10-30",
           "value": 4.94
@@ -419,6 +415,10 @@
         {
           "date": "2026-12-11",
           "value": 4.88
+        },
+        {
+          "date": "2026-12-14",
+          "value": 4.86
         }
       ]
     },
@@ -552,9 +552,9 @@
       ]
     },
     "usdnpr": {
-      "value": 147.2,
-      "asOf": "2026-12-15",
-      "checkedAt": "2026-12-15T19:34:35.752Z",
+      "value": 146.89,
+      "asOf": "2026-12-16",
+      "checkedAt": "2026-12-16T07:02:01.790Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -625,13 +625,17 @@
         {
           "date": "2026-12-15",
           "value": 147.2
+        },
+        {
+          "date": "2026-12-16",
+          "value": 146.89
         }
       ]
     },
     "inrnpr": {
       "value": 1.6,
-      "asOf": "2026-12-15",
-      "checkedAt": "2026-12-15T19:34:35.752Z",
+      "asOf": "2026-12-16",
+      "checkedAt": "2026-12-16T07:02:01.790Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -701,6 +705,10 @@
         },
         {
           "date": "2026-12-15",
+          "value": 1.6
+        },
+        {
+          "date": "2026-12-16",
           "value": 1.6
         }
       ]
@@ -2023,15 +2031,15 @@
   "providers": {
     "brent": {
       "status": "ok",
-      "attemptedAt": "2026-12-15T19:34:35.752Z"
+      "attemptedAt": "2026-12-16T07:02:01.790Z"
     },
     "usdinr": {
       "status": "ok",
-      "attemptedAt": "2026-12-15T19:34:35.752Z"
+      "attemptedAt": "2026-12-16T07:02:01.790Z"
     },
     "us10": {
       "status": "ok",
-      "attemptedAt": "2026-12-15T19:34:35.752Z"
+      "attemptedAt": "2026-12-16T07:02:01.790Z"
     },
     "fedLower": {
       "status": "ok",
@@ -2039,11 +2047,11 @@
     },
     "usdnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-15T19:34:35.752Z"
+      "attemptedAt": "2026-12-16T07:02:01.790Z"
     },
     "inrnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-15T19:34:35.752Z"
+      "attemptedAt": "2026-12-16T07:02:01.790Z"
     },
     "fedUpper": {
       "status": "ok",
@@ -2113,11 +2121,11 @@
     },
     "nepse": {
       "status": "failed",
-      "attemptedAt": "2026-12-15T19:34:35.752Z",
+      "attemptedAt": "2026-12-16T07:02:01.790Z",
       "message": "Official quote unavailable"
     }
   },
-  "updatedAt": "2026-12-15T19:34:35.752Z",
+  "updatedAt": "2026-12-16T07:02:01.790Z",
   "quotes": {
     "NEPSE": {
       "symbol": "NEPSE",
@@ -2133,66 +2141,66 @@
     "SP500": {
       "label": "S&P 500",
       "symbol": "^GSPC",
-      "price": 6944.6,
-      "change": -39.9801,
-      "pct": -0.57,
-      "asOf": "2026-12-15T19:34:56.000Z",
+      "price": 6893.46,
+      "change": -91.1201,
+      "pct": -1.3,
+      "asOf": "2026-12-15T21:34:59.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797345000000,
-        "end": 1797368400000
+        "start": 1797431400000,
+        "end": 1797454800000
       },
       "sessionDate": "2026-12-15",
-      "marketOpen": true,
-      "fetchedAt": "2026-12-15T19:35:05.958Z"
+      "marketOpen": false,
+      "fetchedAt": "2026-12-16T07:02:09.399Z"
     },
     "NIFTY": {
       "label": "Nifty 50",
       "symbol": "^NSEI",
-      "price": 25900.6,
-      "change": -30.9,
-      "pct": -0.12,
-      "asOf": "2026-12-15T10:11:05.000Z",
+      "price": 25681.9,
+      "change": -249.6,
+      "pct": -0.96,
+      "asOf": "2026-12-16T07:02:08.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
         "start": 1797392700000,
         "end": 1797415200000
       },
-      "sessionDate": "2026-12-15",
-      "marketOpen": false,
-      "fetchedAt": "2026-12-15T19:35:06.012Z"
+      "sessionDate": "2026-12-16",
+      "marketOpen": true,
+      "fetchedAt": "2026-12-16T07:02:09.400Z"
     },
     "BRENT": {
       "label": "Brent Crude",
       "symbol": "BZ=F",
-      "price": 81.98,
-      "change": -2.8,
-      "pct": -3.3,
-      "asOf": "2026-12-15T19:24:58.000Z",
+      "price": 82.31,
+      "change": -0.86,
+      "pct": -1.03,
+      "asOf": "2026-12-16T06:51:50.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797310800000,
-        "end": 1797397140000
+        "start": 1797397200000,
+        "end": 1797483540000
       },
-      "sessionDate": "2026-12-15",
+      "sessionDate": "2026-12-16",
       "marketOpen": true,
-      "fetchedAt": "2026-12-15T19:35:06.017Z"
+      "fetchedAt": "2026-12-16T07:02:09.371Z"
     },
     "GOLD": {
       "label": "Gold",
       "symbol": "GC=F",
-      "price": 3737.2,
-      "change": 47.5999,
-      "pct": 1.29,
-      "asOf": "2026-12-15T19:25:02.000Z",
+      "price": 3700.8,
+      "change": -37.3001,
+      "pct": -1,
+      "asOf": "2026-12-16T06:52:04.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797310800000,
-        "end": 1797397140000
+        "start": 1797397200000,
+        "end": 1797483540000
       },
-      "sessionDate": "2026-12-15",
+      "sessionDate": "2026-12-16",
       "marketOpen": true,
-      "fetchedAt": "2026-12-15T19:35:06.009Z"
+      "fetchedAt": "2026-12-16T07:02:09.402Z"
     },
     "US10Y": {
       "label": "US 10Y Yield",
@@ -2200,15 +2208,15 @@
       "price": 4.839,
       "change": -0.02,
       "pct": -0.41,
-      "asOf": "2026-12-15T19:19:55.000Z",
+      "asOf": "2026-12-15T19:59:54.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797340800000,
-        "end": 1797364800000
+        "start": 1797427200000,
+        "end": 1797451200000
       },
       "sessionDate": "2026-12-15",
-      "marketOpen": true,
-      "fetchedAt": "2026-12-15T19:35:06.027Z"
+      "marketOpen": false,
+      "fetchedAt": "2026-12-16T07:02:09.400Z"
     }
   }
 }
