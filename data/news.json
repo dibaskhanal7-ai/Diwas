@@ -1,53 +1,52 @@
 {
-  "updatedAt": "2026-12-17T05:55:13.768Z",
-  "yahooCheckedOn": "2026-12-17",
+  "updatedAt": "2026-12-18T05:27:04.501Z",
+  "yahooCheckedOn": "2026-12-18",
   "stories": [
     {
-      "region": "Nepal",
-      "title": "Finance Minister urges Indian investors to put funds in Nepal",
-      "link": "https://wenepal.com/article/finance-minister-urges-indian-investors-to-put-funds-in-nepal-20261123",
+      "title": "Nepal Rastra Bank sets foreign exchange rates for major currencies",
+      "link": "https://wenepal.com/article/nepal-rastra-bank-sets-foreign-exchange-rates-for-major-currencies-20261218",
       "source": "WeNepal",
-      "publishedAt": "2026-11-23T00:39:48.000Z",
-      "snippet": "The appeal was made to business figures from India, inviting them to commit capital without hesitation."
+      "region": "Nepal",
+      "publishedAt": "2026-12-18T00:34:18.000Z",
+      "snippet": "The central bank fixed the US dollar buying rate at Rs 147 and 38 paisa."
     },
     {
-      "region": "Nepal",
-      "title": "NEPSE drops 27.60 points over four-day trading week in Kathmandu",
-      "link": "https://wenepal.com/article/nepse-drops-27-60-points-over-four-day-trading-week-in-kathmandu-20261121",
+      "title": "नेपाल राष्ट्र बैंकद्वारा विदेशी मुद्राको विनिमय दर निर्धारण",
+      "link": "https://wenepal.com/ne/article/nepala-rashtra-bainkadwara-wideshi-mudrako-winimaya-dara-nirdharana-20261218-ne",
       "source": "WeNepal",
-      "publishedAt": "2026-11-21T22:31:56.000Z",
-      "snippet": "Stock market capitalization decreased by Rs 47.6 billion following the conclusion of major festivals."
+      "region": "Nepal",
+      "publishedAt": "2026-12-18T00:34:18.000Z",
+      "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
-      "title": "BlackRock (BLK) Outpaces Stock Market Gains: What You Should Know",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/blackrock-blk-outpaces-stock-market-221502267.html",
+      "title": "U.S. stock futures fall; Micron slides past upbeat earnings",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-micron-011252482.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-16T22:15:02.000Z"
+      "publishedAt": "2026-12-18T01:12:52.000Z"
     },
     {
-      "title": "Why Halliburton (HAL) Outpaced the Stock Market Today",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/why-halliburton-hal-outpaced-stock-221502888.html",
+      "title": "Nvidia Stock Rally Puts These 3 AI Chip Shares Back On The Radar",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-rally-puts-3-231723333.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-16T22:15:02.000Z"
-    },
-    {
-      "title": "Albany Innovative Materials Raises Dividend to $0.29, Up 3.6%",
-      "link": "https://capitaldatawire.com/stories/albany-innovative-materials-raises-dividend-to-0-29-up-3-6",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-15T15:59:50.000Z",
-      "snippet": "Albany Innovative Materials. - Class A declared a quarterly dividend of $0.29 per share, an increase of $0.01 from the $0.28 per share…"
+      "publishedAt": "2026-12-17T23:17:23.000Z"
     }
   ],
   "centralBanks": [
     {
-      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.02",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-02/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-17T10:28:50.000Z"
+    },
+    {
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-17T04:35:00.000Z"
+      "publishedAt": "2026-12-17T05:50:00.000Z"
     },
     {
       "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
@@ -55,13 +54,6 @@
       "source": "Federal Reserve",
       "region": "United States",
       "publishedAt": "2026-12-16T14:00:00.000Z"
-    },
-    {
-      "title": "परिपत्र नं. ७. (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ( मिति २०८३/०९/०१) ।",
-      "link": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ad-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-16T10:22:03.000Z"
     }
   ]
 }
