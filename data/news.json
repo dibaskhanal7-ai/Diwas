@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T05:27:04.501Z",
-  "yahooCheckedOn": "2026-12-18",
+  "updatedAt": "2026-12-19T05:15:51.414Z",
+  "yahooCheckedOn": "2026-12-19",
   "stories": [
     {
       "title": "Nepal Rastra Bank sets foreign exchange rates for major currencies",
@@ -19,34 +19,43 @@
       "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
+      "title": "CubeSmart Raises Quarterly Dividend to $0.54 Per Share",
+      "link": "https://capitaldatawire.com/stories/cubesmart-raises-quarterly-dividend-to-0-54-per-share",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-18T15:47:32.000Z",
+      "snippet": "CubeSmart declared a quarterly dividend of $0.54 per share, an increase from the $0.53 per share it had paid in each of its previous four…"
+    },
+    {
+      "title": "Pentair Raises Quarterly Dividend 5.6% to $0.285 a Share",
+      "link": "https://capitaldatawire.com/stories/pentair-raises-quarterly-dividend-5-6-to-0-285-a-share-2",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-18T12:15:49.000Z",
+      "snippet": "Pentair plc raised its quarterly dividend to $0.285 a share from $0.27, a 5.6% increase, effective with the ex-dividend date of Jan. 22,…"
+    },
+    {
       "title": "U.S. stock futures fall; Micron slides past upbeat earnings",
       "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-micron-011252482.html",
       "source": "Yahoo Finance",
       "region": "World markets",
       "publishedAt": "2026-12-18T01:12:52.000Z"
-    },
-    {
-      "title": "Nvidia Stock Rally Puts These 3 AI Chip Shares Back On The Radar",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-rally-puts-3-231723333.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-17T23:17:23.000Z"
     }
   ],
   "centralBanks": [
+    {
+      "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-18T13:35:00.000Z"
+    },
     {
       "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.02",
       "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-02/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
       "publishedAt": "2026-12-17T10:28:50.000Z"
-    },
-    {
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-17T05:50:00.000Z"
     },
     {
       "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
