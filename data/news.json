@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T05:15:51.414Z",
-  "yahooCheckedOn": "2026-12-19",
+  "updatedAt": "2026-12-20T05:04:52.298Z",
+  "yahooCheckedOn": "2026-12-20",
   "stories": [
     {
       "title": "Nepal Rastra Bank sets foreign exchange rates for major currencies",
@@ -19,43 +19,43 @@
       "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
-      "title": "CubeSmart Raises Quarterly Dividend to $0.54 Per Share",
-      "link": "https://capitaldatawire.com/stories/cubesmart-raises-quarterly-dividend-to-0-54-per-share",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-18T15:47:32.000Z",
-      "snippet": "CubeSmart declared a quarterly dividend of $0.54 per share, an increase from the $0.53 per share it had paid in each of its previous four…"
-    },
-    {
-      "title": "Pentair Raises Quarterly Dividend 5.6% to $0.285 a Share",
-      "link": "https://capitaldatawire.com/stories/pentair-raises-quarterly-dividend-5-6-to-0-285-a-share-2",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-18T12:15:49.000Z",
-      "snippet": "Pentair plc raised its quarterly dividend to $0.285 a share from $0.27, a 5.6% increase, effective with the ex-dividend date of Jan. 22,…"
-    },
-    {
-      "title": "U.S. stock futures fall; Micron slides past upbeat earnings",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-fall-micron-011252482.html",
+      "title": "Stock Market Week Ahead: Challenges To A New Uptrend",
+      "link": "https://finance.yahoo.com/m/b381d33b-c85a-3dea-a96e-1580e281e520/stock-market-week-ahead%3A.html",
       "source": "Yahoo Finance",
       "region": "World markets",
-      "publishedAt": "2026-12-18T01:12:52.000Z"
+      "publishedAt": "2026-12-19T18:20:24.000Z"
+    },
+    {
+      "title": "Brighthouse Financial Baby Bond BHFAL Yields 10.60%, Trades 41% Below Par",
+      "link": "https://capitaldatawire.com/stories/brighthouse-financial-baby-bond-bhfal-yields-10-60-trades-41-below-par",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-19T12:52:15.000Z",
+      "snippet": "Brighthouse Financial Inc's BHFAL baby bond yielded 10.60% at the Dec. 18, 2026 close, while trading 41.0% below its $25 par value. BHFAL…"
+    },
+    {
+      "title": "Nike Dividend Yields 5.17%, Shares at Lowest Close in 52 Weeks",
+      "link": "https://capitaldatawire.com/stories/nike-dividend-yields-5-17-shares-at-lowest-close-in-52-weeks",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-19T12:21:40.000Z",
+      "snippet": "Nike Inc's fiscal 2027 second-quarter revenue fell 11% from a year earlier, the company said in results filed with the Securities and…"
     }
   ],
   "centralBanks": [
+    {
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.04",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-04/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-19T08:38:57.000Z"
+    },
     {
       "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224",
       "source": "Reserve Bank of India",
       "region": "India",
       "publishedAt": "2026-12-18T13:35:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.02",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-02/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-17T10:28:50.000Z"
     },
     {
       "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
