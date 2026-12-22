@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T05:43:25.241Z",
-  "yahooCheckedOn": "2026-12-21",
+  "updatedAt": "2026-12-22T06:46:10.230Z",
+  "yahooCheckedOn": "2026-12-22",
   "stories": [
     {
       "title": "Nepal Rastra Bank sets foreign exchange rates for major currencies",
@@ -19,42 +19,43 @@
       "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
+      "title": "Carnival Raises Quarterly Dividend 33.3% to $0.20 a Share",
+      "link": "https://capitaldatawire.com/stories/carnival-raises-quarterly-dividend-33-3-to-0-20-a-share",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-21T20:13:58.000Z",
+      "snippet": "Carnival Corporation Ltd declared a quarterly dividend of $0.20 per share, up from the $0.15 per share it paid in each of the previous…"
+    },
+    {
+      "title": "Franklin Templeton Raises Quarterly Dividend to $0.34, Up 3%",
+      "link": "https://capitaldatawire.com/stories/franklin-templeton-raises-quarterly-dividend-to-0-34-up-3",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-21T20:13:57.000Z",
+      "snippet": "Franklin Templeton Inc. declared a quarterly dividend of $0.34 per share, up from the $0.33 per share it had paid for four consecutive…"
+    },
+    {
       "title": "Australian Stock Market Today: ASX Futures Gain On Wall Street Rally And Inflation Focus",
       "link": "https://finance.yahoo.com/markets/stocks/articles/australian-stock-market-today-asx-210801093.html",
       "source": "Yahoo Finance",
       "region": "World markets",
       "publishedAt": "2026-12-20T21:08:01.000Z"
-    },
-    {
-      "title": "Early Warning Report Issued Pursuant to National Instrument 62‐103 Acquisition of Securities of Docebo Inc. by Intercap Inc.",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/early-warning-report-issued-pursuant-202900205.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-20T20:29:00.000Z"
-    },
-    {
-      "title": "SBA Communications Shares Climb, Dividend Yield at 2.66%",
-      "link": "https://capitaldatawire.com/stories/sba-communications-shares-climb-dividend-yield-at-2-66",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-20T11:56:13.000Z",
-      "snippet": "SBA Communications Corp shares closed at $188.19 on Dec. 18, up 8.53% over the preceding month, while the wireless tower operator's…"
     }
   ],
   "centralBanks": [
     {
-      "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227",
+      "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 22, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64235",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-21T05:00:00.000Z"
+      "publishedAt": "2026-12-22T04:50:00.000Z"
     },
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.04",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-04/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.06",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-06/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-19T08:38:57.000Z"
+      "publishedAt": "2026-12-21T10:24:59.000Z"
     },
     {
       "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
