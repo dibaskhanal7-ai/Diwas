@@ -18,7 +18,9 @@ const news = JSON.parse(await readFile("data/news.json", "utf8"));
 const rates = JSON.parse(await readFile("data/rates.json", "utf8"));
 const calendar = JSON.parse(await readFile("data/calendar.json", "utf8"));
 const snapshot = JSON.parse(await readFile("data/finance-hub.json", "utf8"));
-const marketCloses = quotes.selectQuotes(snapshot);
+const marketCloses = Object.fromEntries(
+  Object.entries(quotes.selectQuotes(snapshot)).filter(([id]) => id !== "NEPSE"),
+);
 const marketNow = Date.now();
 const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
 const escapeHtml = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
