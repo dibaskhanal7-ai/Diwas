@@ -38,7 +38,7 @@
     "brent": {
       "value": 83.33,
       "asOf": "2026-12-15",
-      "checkedAt": "2026-12-23T02:33:35.420Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "history": [
@@ -167,7 +167,7 @@
     "usdinr": {
       "value": 92.31,
       "asOf": "2026-12-18",
-      "checkedAt": "2026-12-23T02:33:35.420Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DEXINUS",
       "history": [
@@ -296,7 +296,7 @@
     "us10": {
       "value": 5.02,
       "asOf": "2026-12-21",
-      "checkedAt": "2026-12-23T02:33:35.420Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -424,15 +424,11 @@
     },
     "fedLower": {
       "value": 4,
-      "asOf": "2026-12-21",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "asOf": "2026-12-22",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DFEDTARL",
       "history": [
-        {
-          "date": "2026-11-22",
-          "value": 3.75
-        },
         {
           "date": "2026-11-23",
           "value": 3.75
@@ -548,13 +544,17 @@
         {
           "date": "2026-12-21",
           "value": 4
+        },
+        {
+          "date": "2026-12-22",
+          "value": 4
         }
       ]
     },
     "usdnpr": {
       "value": 148.17,
       "asOf": "2026-12-23",
-      "checkedAt": "2026-12-23T02:33:35.420Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -663,7 +663,7 @@
     "inrnpr": {
       "value": 1.6,
       "asOf": "2026-12-23",
-      "checkedAt": "2026-12-23T02:33:35.420Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -771,15 +771,11 @@
     },
     "fedUpper": {
       "value": 4.25,
-      "asOf": "2026-12-21",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "asOf": "2026-12-22",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DFEDTARU",
       "history": [
-        {
-          "date": "2026-11-22",
-          "value": 4
-        },
         {
           "date": "2026-11-23",
           "value": 4
@@ -895,13 +891,17 @@
         {
           "date": "2026-12-21",
           "value": 4.25
+        },
+        {
+          "date": "2026-12-22",
+          "value": 4.25
         }
       ]
     },
     "usUnemployment": {
       "value": 4,
       "asOf": "2026-11-01",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/UNRATE",
       "history": [
@@ -1029,23 +1029,11 @@
     },
     "fedEffective": {
       "value": 4.14,
-      "asOf": "2026-12-18",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "asOf": "2026-12-21",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DFF",
       "history": [
-        {
-          "date": "2026-11-19",
-          "value": 3.88
-        },
-        {
-          "date": "2026-11-20",
-          "value": 3.88
-        },
-        {
-          "date": "2026-11-21",
-          "value": 3.88
-        },
         {
           "date": "2026-11-22",
           "value": 3.88
@@ -1153,13 +1141,25 @@
         {
           "date": "2026-12-18",
           "value": 4.14
+        },
+        {
+          "date": "2026-12-19",
+          "value": 4.14
+        },
+        {
+          "date": "2026-12-20",
+          "value": 4.14
+        },
+        {
+          "date": "2026-12-21",
+          "value": 4.14
         }
       ]
     },
     "inCpi": {
       "value": 2.39884954182294,
       "asOf": "2025",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN",
       "history": [
@@ -1216,7 +1216,7 @@
     "usGdp": {
       "value": 2.2901993889926198,
       "asOf": "2026-07-01",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/GDPC1",
       "history": [
@@ -1273,7 +1273,7 @@
     "usCpi": {
       "value": 3.6770105083888227,
       "asOf": "2026-11-01",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
       "history": [
@@ -1402,7 +1402,7 @@
     "inGdp": {
       "value": 7.81882437165595,
       "asOf": "2025",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IN",
       "history": [
@@ -1459,7 +1459,7 @@
     "usReserves": {
       "value": 239.342675597892,
       "asOf": "2026-11-01",
-      "checkedAt": "2026-12-22T06:46:31.497Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "IMF via FRED",
       "url": "https://fred.stlouisfed.org/series/TRESEGUSM052N",
       "history": [
@@ -1588,7 +1588,7 @@
     "inReserves": {
       "value": 576.448951366709,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/FI.RES.XGLD.CD?locations=IN",
       "history": [
@@ -1645,7 +1645,7 @@
     "npReserves": {
       "value": 19.9786230938536,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/FI.RES.XGLD.CD?locations=NP",
       "history": [
@@ -1702,7 +1702,7 @@
     "npRemittances": {
       "value": 32.3122082502615,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/BX.TRF.PWKR.DT.GD.ZS?locations=NP",
       "history": [
@@ -1759,7 +1759,7 @@
     "npUnemployment": {
       "value": 10.465,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=NP",
       "history": [
@@ -1816,7 +1816,7 @@
     "npGdp": {
       "value": 4.43073194983359,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=NP",
       "history": [
@@ -1930,7 +1930,7 @@
     "inUnemployment": {
       "value": 4.219,
       "asOf": "2025",
-      "checkedAt": "2026-12-21T05:43:33.600Z",
+      "checkedAt": "2026-12-23T06:03:44.676Z",
       "source": "World Bank",
       "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IN",
       "history": [
@@ -2087,102 +2087,95 @@
   "providers": {
     "brent": {
       "status": "ok",
-      "attemptedAt": "2026-12-23T02:33:35.420Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usdinr": {
       "status": "ok",
-      "attemptedAt": "2026-12-23T02:33:35.420Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "us10": {
       "status": "ok",
-      "attemptedAt": "2026-12-23T02:33:35.420Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "fedLower": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usdnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-23T02:33:35.420Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "inrnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-23T02:33:35.420Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "fedUpper": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usUnemployment": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "fedEffective": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "inCpi": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usGdp": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usCpi": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "inGdp": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "usReserves": {
       "status": "ok",
-      "attemptedAt": "2026-12-22T06:46:31.497Z"
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "inReserves": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "npReserves": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "npRemittances": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "npUnemployment": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "npGdp": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "npCpi": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "inUnemployment": {
-      "status": "failed",
-      "attemptedAt": "2026-12-22T06:46:31.497Z",
-      "message": "Request timed out"
+      "status": "ok",
+      "attemptedAt": "2026-12-23T06:03:44.676Z"
     },
     "nepse": {
       "status": "failed",
-      "attemptedAt": "2026-12-23T02:33:35.420Z",
+      "attemptedAt": "2026-12-23T06:03:44.676Z",
       "message": "Official quote unavailable"
     }
   },
-  "updatedAt": "2026-12-23T02:33:35.420Z",
+  "updatedAt": "2026-12-23T06:03:44.676Z",
   "quotes": {
     "NEPSE": {
       "symbol": "NEPSE",
@@ -2204,60 +2197,60 @@
       "asOf": "2026-12-22T21:36:55.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797949800000,
-        "end": 1797973200000
+        "start": 1798036200000,
+        "end": 1798059600000
       },
       "sessionDate": "2026-12-22",
       "marketOpen": false,
-      "fetchedAt": "2026-12-23T02:33:43.027Z"
+      "fetchedAt": "2026-12-23T06:03:52.881Z"
     },
     "NIFTY": {
       "label": "Nifty 50",
       "symbol": "^NSEI",
-      "price": 25465.2,
-      "change": -97.3508,
-      "pct": -0.38,
-      "asOf": "2026-12-22T10:11:11.000Z",
+      "price": 25359.8,
+      "change": -202.7508,
+      "pct": -0.79,
+      "asOf": "2026-12-23T06:03:52.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
         "start": 1797997500000,
         "end": 1798020000000
       },
-      "sessionDate": "2026-12-22",
-      "marketOpen": false,
-      "fetchedAt": "2026-12-23T02:33:43.005Z"
+      "sessionDate": "2026-12-23",
+      "marketOpen": true,
+      "fetchedAt": "2026-12-23T06:03:52.887Z"
     },
     "BRENT": {
       "label": "Brent Crude",
       "symbol": "BZ=F",
-      "price": 90.81,
-      "change": 0.2,
-      "pct": 0.22,
-      "asOf": "2026-12-23T02:23:27.000Z",
+      "price": 90.59,
+      "change": -3.31,
+      "pct": -3.53,
+      "asOf": "2026-12-23T05:50:58.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797915600000,
-        "end": 1798001940000
+        "start": 1798002000000,
+        "end": 1798088340000
       },
-      "sessionDate": "2026-12-22",
+      "sessionDate": "2026-12-23",
       "marketOpen": true,
-      "fetchedAt": "2026-12-23T02:33:43.026Z"
+      "fetchedAt": "2026-12-23T06:03:52.888Z"
     },
     "GOLD": {
       "label": "Gold",
       "symbol": "GC=F",
-      "price": 3621.2,
-      "change": -14.6999,
-      "pct": -0.4,
-      "asOf": "2026-12-23T02:23:20.000Z",
+      "price": 3610.9,
+      "change": 3.6,
+      "pct": 0.1,
+      "asOf": "2026-12-23T05:53:49.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797915600000,
-        "end": 1798001940000
+        "start": 1798002000000,
+        "end": 1798088340000
       },
-      "sessionDate": "2026-12-22",
+      "sessionDate": "2026-12-23",
       "marketOpen": true,
-      "fetchedAt": "2026-12-23T02:33:43.028Z"
+      "fetchedAt": "2026-12-23T06:03:52.888Z"
     },
     "US10Y": {
       "label": "US 10Y Yield",
@@ -2268,12 +2261,12 @@
       "asOf": "2026-12-22T19:59:54.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
-        "start": 1797945600000,
-        "end": 1797969600000
+        "start": 1798032000000,
+        "end": 1798056000000
       },
       "sessionDate": "2026-12-22",
       "marketOpen": false,
-      "fetchedAt": "2026-12-23T02:33:43.026Z"
+      "fetchedAt": "2026-12-23T06:03:52.902Z"
     }
   }
 }
