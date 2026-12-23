@@ -2072,14 +2072,18 @@
       ]
     },
     "in10": {
-      "value": 7.22,
-      "source": "RetailBonds.in",
-      "url": "https://retailbonds.in/yield-curve",
-      "asOf": "2026-12-04",
+      "value": 7.238,
+      "source": "Investing.com",
+      "url": "https://www.investing.com/rates-bonds/india-10-year-bond-yield-historical-data",
+      "asOf": "2026-12-23",
       "history": [
         {
           "date": "2026-12-04",
           "value": 7.22
+        },
+        {
+          "date": "2026-12-23",
+          "value": 7.238
         }
       ]
     }

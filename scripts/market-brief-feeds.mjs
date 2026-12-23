@@ -318,7 +318,7 @@ export async function refreshBrief(now = Date.now(), {
   };
   const [rssStories, bankStories, yahooStories, apiStories] = await Promise.all([
     collect(sources), collect(centralSources), checkYahoo ? collect([yahoo]) : [],
-    key ? fetchNewsData(key, request) : [],
+    key && checkYahoo ? fetchNewsData(key, request) : [],
   ]);
   if (!key) console.log("NewsData.io skipped (NEWSDATA_API_KEY is missing)");
   const stories = selectBrief([...rssStories, ...yahooStories, ...(apiStories ?? [])], previous.stories, now);

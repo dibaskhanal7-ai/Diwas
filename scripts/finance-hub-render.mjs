@@ -239,9 +239,10 @@ export function renderFinanceHub({ snapshot, rates, calendar, news, portfolio })
       '</p><div class="hub-grid hub-three">' + Object.entries(regions).map(([code, label]) => '<section class="hub-macro-country" data-hub-country="' +
       code + '" aria-label="' + label + '"><h3>' + t('region-' + code, label) + '</h3><div>' + cards(macroGroups[code]) +
       '</div></section>').join('') + '</div>') +
-    panel('market-news', 'Market News', stamp([{ checkedAt: news.updatedAt }]) + '<div class="hub-grid hub-two"><section><h3>' +
+    panel('market-news', 'Market News', '<div data-hub-news-version="' + escape(news.updatedAt) + '">' +
+      stamp([{ checkedAt: news.updatedAt }]) + '<div class="hub-grid hub-two"><section><h3>' +
       t('top-stories', 'Top stories') + '</h3>' + newsList(primaryNews) + '</section><section><h3>' +
-      t('central-banks', 'Central Banks') + '</h3>' + newsList(bankNews) + '</section></div>') +
+      t('central-banks', 'Central Banks') + '</h3>' + newsList(bankNews) + '</section></div></div>') +
     panel('financial-tools', 'Financial Tools', '<div class="hub-tool hub-card"><h3>' + t('compound', 'Compound growth calculator') +
       '</h3><p>' + t('illustrative', 'Illustrative purposes only. Amounts exclude taxes and fees.') +
       '</p><form id="hub-calculator"><div class="hub-grid hub-four">' +

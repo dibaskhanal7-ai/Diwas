@@ -52,8 +52,8 @@ for (const country of ['IN', 'NP']) {
 }
 macroGroups.US = ['usCpi', 'usGdp', 'usReserves', 'usUnemployment'];
 export const panelMetrics = {
-  markets: ['nifty', 'sensex', 'nepse', 'sp500', 'nasdaq', 'gold', 'brent'],
-  fx: ['usdinr', 'usdnpr', 'inrnpr', 'dxy', 'in10', 'us10', 'np91'],
+  markets: ['nifty', 'sp500', 'gold', 'brent'],
+  fx: ['usdinr', 'usdnpr', 'inrnpr', 'in10', 'us10', 'np91'],
   macro: Object.values(macroGroups).flat(),
   central: ['fedLower', 'fedUpper', 'fedEffective'],
 };

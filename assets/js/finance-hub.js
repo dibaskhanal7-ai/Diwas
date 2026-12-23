@@ -68,6 +68,53 @@ if (select) {
 
 const main = document.querySelector('.hub-main');
 if (main) {
+  const news = main.querySelector('[data-hub-news-version]');
+  if (news) {
+    const interval = 5 * 60_000;
+    const lists = [...news.querySelectorAll('.hub-news-list')];
+    const stamp = news.querySelector('time[data-local-sync]');
+    const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+    let checked = 0;
+    async function refreshNews() {
+      if (document.hidden || Date.now() - checked < interval) return;
+      checked = Date.now();
+      try {
+        const response = await fetch(new URL('data/news.json', location.href), {
+          cache: 'no-cache', signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) return;
+        const { updatedAt, stories, centralBanks } = await response.json();
+        if (!(Date.parse(updatedAt) > (Date.parse(news.dataset.hubNewsVersion) || 0))) return;
+        const nextLists = [stories.slice(0, 5), centralBanks.slice(0, 3)].map(items => items.map(item => {
+          const url = new URL(item.link);
+          if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid news link');
+          const entry = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.textContent = item.title;
+          const source = document.createElement('p');
+          const published = document.createElement('time');
+          published.dateTime = item.publishedAt;
+          published.textContent = date.format(new Date(item.publishedAt.slice(0, 10)));
+          source.append(item.source, ' · ', published);
+          entry.append(link, source);
+          return entry;
+        }));
+        lists.forEach((list, index) => list.replaceChildren(...nextLists[index]));
+        if (stamp) {
+          stamp.dateTime = updatedAt;
+          stamp.textContent = updatedAt.replace('T', ' ').slice(0, 16) + ' UTC';
+        }
+        news.dataset.hubNewsVersion = updatedAt;
+        applyLanguage();
+      } catch {
+        // Keep the last published headlines when the next snapshot is unavailable.
+      }
+    }
+    refreshNews();
+    setInterval(refreshNews, interval);
+    document.addEventListener('visibilitychange', refreshNews);
+  }
   const regionControls = [...main.querySelectorAll('[data-region]')];
   function filterRegion() {
     const selected = main.dataset.selectedRegion ?? 'All';

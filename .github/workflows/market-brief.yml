@@ -25,7 +25,6 @@ jobs:
         with:
           node-version: '22'
       - name: Fetch and validate the Market Brief
-        if: github.event.schedule != '24 * * * *'
         continue-on-error: true
         env:
           NEWSDATA_API_KEY: ${{ secrets.NEWSDATA_API_KEY }}
