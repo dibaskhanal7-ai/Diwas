@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:03:35.177Z",
+  "updatedAt": "2026-12-23T17:27:52.173Z",
   "yahooCheckedOn": "2026-12-23",
   "stories": [
     {
@@ -19,20 +19,20 @@
       "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
-      "title": "MFA Financial's Quarterly Dividend Falls 25% to $0.27 a Share",
-      "link": "https://capitaldatawire.com/stories/mfa-financial-s-quarterly-dividend-falls-25-to-0-27-a-share",
+      "title": "Advanced Flower Capital Raises Dividend 40% to $0.07",
+      "link": "https://capitaldatawire.com/stories/advanced-flower-capital-raises-dividend-40-to-0-07",
       "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-22T12:23:07.000Z",
-      "snippet": "MFA Financial, Inc.'s quarterly dividend fell to $0.27 a share from $0.36, a 25.0% decrease, effective with the ex-dividend date of Dec.…"
+      "publishedAt": "2026-12-23T13:01:09.000Z",
+      "snippet": "Advanced Flower Capital Inc. raised its quarterly dividend to $0.07 a share from $0.05, a 40.0% increase, effective with the Dec. 31, 2026…"
     },
     {
-      "title": "ABM Industries Raises Dividend 11.2% to $0.3225, Extends 40-Year Streak",
-      "link": "https://capitaldatawire.com/stories/abm-industries-raises-dividend-11-2-to-0-3225-extends-40-year-streak",
+      "title": "JPMorgan Preferred Shares Yield 6.98%, Dividend Steady at $1.4375",
+      "link": "https://capitaldatawire.com/stories/jpmorgan-preferred-shares-yield-6-98-dividend-steady-at-1-4375",
       "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-22T11:51:34.000Z",
-      "snippet": "ABM Industries Inc. raised its quarterly dividend to $0.3225 a share from $0.29, an increase of 11.2%, with the shares trading ex-dividend…"
+      "publishedAt": "2026-12-23T11:58:45.000Z",
+      "snippet": "The preferred shares of JPMorgan Chase & Co. that trade as JPM-P-D yielded 6.98% at the current dividend rate after closing at $20.58 on…"
     },
     {
       "title": "Asian shares are mixed after chip stocks sank on Wall Street",
@@ -44,25 +44,25 @@
   ],
   "centralBanks": [
     {
-      "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64242",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-23T05:35:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.06",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-06/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.08",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-08/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-21T10:24:59.000Z"
+      "publishedAt": "2026-12-23T11:16:24.000Z"
     },
     {
-      "title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
-      "link": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+      "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-23T06:30:00.000Z"
+    },
+    {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "region": "United States",
-      "publishedAt": "2026-12-16T14:00:00.000Z"
+      "publishedAt": "2026-12-17T20:30:00.000Z"
     }
   ]
 }
