@@ -18,8 +18,9 @@ const news = JSON.parse(await readFile("data/news.json", "utf8"));
 const rates = JSON.parse(await readFile("data/rates.json", "utf8"));
 const calendar = JSON.parse(await readFile("data/calendar.json", "utf8"));
 const snapshot = JSON.parse(await readFile("data/finance-hub.json", "utf8"));
+const allMarketCloses = quotes.selectQuotes(snapshot);
 const marketCloses = Object.fromEntries(
-  Object.entries(quotes.selectQuotes(snapshot)).filter(([id]) => id !== "NEPSE"),
+  Object.entries(allMarketCloses).filter(([id]) => id !== "NEPSE"),
 );
 const marketNow = Date.now();
 const marketStatus = tickerStatus(Object.values(marketCloses), marketNow);
@@ -124,7 +125,7 @@ for (const page of pages) {
     .replace("<html lang=\"en\">", process.env.VERCEL === "1" ? '<html lang="en" data-live-markets>' : '<html lang="en">')
     .replace("<!-- portfolio-sections -->", sectionMarkup)
     .replace("<!-- advisory-services -->", () => isAdvisory ? advisoryServices(portfolio.contact.email) : "")
-    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot: quotes.applyQuotes(snapshot, marketCloses), rates, calendar, news, portfolio })
+    .replace("<!-- finance-hub -->", () => isHub ? renderFinanceHub({ snapshot: quotes.applyQuotes(snapshot, allMarketCloses), rates, calendar, news, portfolio })
       .replace(/(id="research-title"[^>]*>[^<]*<\/h2>)/, "$1" + marketThesis) : "")
     .replace("</head>", usesExecutiveNavigation ? (
       '  <link rel="stylesheet" href="assets/css/advisory-portfolio.css">\n' +
