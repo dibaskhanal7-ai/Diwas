@@ -9,8 +9,22 @@ import { quoteDisplay, tickerStatus } from "../assets/js/market-display.mjs";
 const siteUrl = "https://diwas-khanal.com.np";
 const siteName = "Diwas Khanal | MBA Finance Portfolio";
 const website = { "@id": siteUrl + "/#website" };
-const author = { "@type": "Person", "@id": siteUrl + "/#person", name: "Diwas Khanal", url: siteUrl + "/" };
-const metadataUpdated = "2026-12-08";
+const author = { "@id": siteUrl + "/#person" };
+const person = {
+  "@type": "Person",
+  ...author,
+  name: "Diwas Khanal",
+  url: siteUrl + "/",
+  description: "MBA Finance candidate at SCMHRD, Pune",
+  image: siteUrl + "/assets/img/diwas-khanal.webp",
+  affiliation: { "@type": "EducationalOrganization", name: "Symbiosis Centre for Management and Human Resource Development" },
+  alumniOf: { "@type": "EducationalOrganization", name: "Kathmandu University" },
+  sameAs: [
+    "https://www.linkedin.com/in/diwas-khanal-43197a288",
+    "https://www.instagram.com/dibas_khanal/",
+  ],
+};
+const metadataUpdated = "2026-12-23";
 
 const output = process.env.PAGES_OUTPUT || "_site";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
@@ -45,19 +59,28 @@ const contactParts = Object.fromEntries(
   Object.entries(portfolio.contact).map(([key, value]) => [key, value.match(/.{1,4}/g) ?? []]),
 );
 const pages = [
-  { file: "index.html", url: siteUrl + "/", lastmod: metadataUpdated },
+  {
+    file: "index.html",
+    url: siteUrl + "/",
+    title: siteName,
+    description: "Diwas Khanal is an MBA Finance candidate at SCMHRD, Pune. Explore his DCF case study, equity research, credentials, and CV.",
+    lastmod: metadataUpdated,
+    structuredData: { "@type": "ProfilePage", mainEntity: author },
+  },
   {
     file: "case-study.html",
     url: siteUrl + "/case-study.html",
+    title: "HQ Relocation and DCF Case Study | Diwas Khanal",
+    description: "See how Diwas Khanal assessed a headquarters relocation using DCF modelling, lease evaluation, and weighted site selection.",
     lastmod: metadataUpdated,
     openGraphType: "article",
     structuredData: {
       "@type": "WebPage",
-      name: "Headquarters relocation",
       mainEntity: {
         "@type": "Article",
         "@id": siteUrl + "/case-study.html#article",
         headline: "Headquarters relocation",
+        image: siteUrl + "/assets/img/og-card.png",
         author,
         mainEntityOfPage: { "@id": siteUrl + "/case-study.html#webpage" },
       },
@@ -66,11 +89,11 @@ const pages = [
   {
     file: "finance-hub.html",
     url: siteUrl + "/finance-hub.html",
-    lastmod: [metadataUpdated, snapshot.updatedAt.slice(0, 10)].sort().at(-1),
-    socialDescription: "Track markets, central bank decisions, and economic indicators for India, Nepal, and the United States.",
+    title: "Finance Hub | Markets and Macro Data | Diwas Khanal",
+    description: "Track market quotes, government bond yields, central bank decisions, economic indicators, and news for India, Nepal, and the United States.",
+    lastmod: [metadataUpdated, snapshot.updatedAt.slice(0, 10), news.updatedAt.slice(0, 10)].sort().at(-1),
     structuredData: {
       "@type": "CollectionPage",
-      name: "Finance Hub",
       about: ["Financial markets", "Monetary policy", "Macroeconomic indicators"].map(name => ({ "@type": "Thing", name })),
       spatialCoverage: ["India", "Nepal", "United States"].map(name => ({ "@type": "Country", name })),
     },
@@ -79,10 +102,10 @@ const pages = [
     file: "advisory.html",
     url: siteUrl + "/advisory.html",
     lastmod: metadataUpdated,
-    socialDescription: "Explore financial modeling, fractional CFO advisory, India–Nepal analysis, and macro briefings. Request a 15-minute discovery call.",
+    title: "Financial Modelling and Advisory | Diwas Khanal",
+    description: "Explore financial modelling, India–Nepal market analysis, fractional CFO advisory, and macro briefings. Request a 15-minute discovery call.",
     structuredData: {
       "@type": "WebPage",
-      name: "Advisory & Services",
       author,
     },
   },
@@ -148,30 +171,41 @@ for (const page of pages) {
   }
   const imageUrl = siteUrl + "/assets/img/og-card.png";
   const structuredData = {
-    "@context": "https://schema.org",
     "@id": page.url + "#webpage",
     url: page.url,
+    name: page.title,
+    description: page.description,
     isPartOf: website,
     inLanguage: "en",
     ...page.structuredData,
   };
   const metadata = [
+    '<title>' + escapeHtml(page.title) + '</title>',
+    '<meta name="description" content="' + escapeHtml(page.description) + '">',
     '<link rel="canonical" href="' + page.url + '">',
     '<meta name="robots" content="max-image-preview:large">',
     '<meta property="og:site_name" content="' + siteName + '">',
-    ...(isPortfolio ? [] : ['<meta property="og:type" content="' + (page.openGraphType ?? "website") + '">']),
+    '<meta property="og:type" content="' + (page.openGraphType ?? "website") + '">',
+    '<meta property="og:title" content="' + escapeHtml(page.title) + '">',
+    '<meta property="og:description" content="' + escapeHtml(page.description) + '">',
     '<meta property="og:url" content="' + page.url + '">',
     '<meta property="og:image" content="' + imageUrl + '">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="Diwas Khanal, MBA Finance portfolio">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:title" content="' + escapeHtml(page.title) + '">',
+    '<meta name="twitter:description" content="' + escapeHtml(page.description) + '">',
     '<meta name="twitter:image" content="' + imageUrl + '">',
-    ...(page.socialDescription ? [
-      '<meta property="og:description" content="' + escapeHtml(page.socialDescription) + '">',
-      '<meta name="twitter:card" content="summary_large_image">',
-    ] : []),
-    ...(page.structuredData ? [
-      '<script type="application/ld+json">' + JSON.stringify(structuredData).replaceAll("<", "\\u003c") + '</script>',
-    ] : []),
+    '<meta name="twitter:image:alt" content="Diwas Khanal, MBA Finance portfolio">',
+    '<script type="application/ld+json">' + JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        person,
+        { "@type": "WebSite", ...website, url: siteUrl + "/", name: "Diwas Khanal", publisher: author, inLanguage: "en" },
+        structuredData,
+      ],
+    }).replaceAll("<", "\\u003c") + '</script>',
   ].join("\n    ");
   await writeFile(output + "/" + page.file, source.replace(marker, metadata));
 }
