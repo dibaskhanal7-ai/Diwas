@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T17:27:52.173Z",
-  "yahooCheckedOn": "2026-12-23",
+  "updatedAt": "2026-12-24T03:26:52.013Z",
+  "yahooCheckedOn": "2026-12-24",
   "stories": [
     {
       "title": "Nepal Rastra Bank sets foreign exchange rates for major currencies",
@@ -19,27 +19,26 @@
       "snippet": "केन्द्रीय बैंकले अमेरिकी डलरको खरिद दर १४७ रुपैयाँ ३८ पैसा र बिक्री दर १४७ रुपैयाँ ९८ पैसा तोकेको छ।"
     },
     {
+      "title": "U.S. stock futures steady after Wall St gains on trade truce extension",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-014356256.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-24T01:43:56.000Z"
+    },
+    {
+      "title": "BC-Select Stock Indices",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013966.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-23T22:30:13.000Z"
+    },
+    {
       "title": "Advanced Flower Capital Raises Dividend 40% to $0.07",
       "link": "https://capitaldatawire.com/stories/advanced-flower-capital-raises-dividend-40-to-0-07",
       "source": "Capital Data Wire",
       "region": "World markets",
       "publishedAt": "2026-12-23T13:01:09.000Z",
       "snippet": "Advanced Flower Capital Inc. raised its quarterly dividend to $0.07 a share from $0.05, a 40.0% increase, effective with the Dec. 31, 2026…"
-    },
-    {
-      "title": "JPMorgan Preferred Shares Yield 6.98%, Dividend Steady at $1.4375",
-      "link": "https://capitaldatawire.com/stories/jpmorgan-preferred-shares-yield-6-98-dividend-steady-at-1-4375",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-23T11:58:45.000Z",
-      "snippet": "The preferred shares of JPMorgan Chase & Co. that trade as JPM-P-D yielded 6.98% at the current dividend rate after closing at $20.58 on…"
-    },
-    {
-      "title": "Asian shares are mixed after chip stocks sank on Wall Street",
-      "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mixed-chip-stocks-053049813.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-23T05:30:49.000Z"
     }
   ],
   "centralBanks": [
