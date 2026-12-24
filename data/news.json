@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:09:25.890Z",
+  "updatedAt": "2026-12-24T11:40:35.726Z",
   "yahooCheckedOn": "2026-12-24",
   "stories": [
     {
@@ -44,18 +44,18 @@
   ],
   "centralBanks": [
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.08",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-08/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-23T11:16:24.000Z"
-    },
-    {
-      "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244",
+      "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-23T06:30:00.000Z"
+      "publishedAt": "2026-12-24T11:20:00.000Z"
+    },
+    {
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.09",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-09/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-24T08:27:24.000Z"
     },
     {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
