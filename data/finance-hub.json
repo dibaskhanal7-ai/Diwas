@@ -38,7 +38,7 @@
     "brent": {
       "value": 93.05,
       "asOf": "2026-12-22",
-      "checkedAt": "2026-12-26T18:56:35.510Z",
+      "checkedAt": "2026-12-26T22:51:10.491Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "history": [
@@ -167,7 +167,7 @@
     "usdinr": {
       "value": 92.31,
       "asOf": "2026-12-18",
-      "checkedAt": "2026-12-26T18:56:35.510Z",
+      "checkedAt": "2026-12-26T22:51:10.491Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DEXINUS",
       "history": [
@@ -296,7 +296,7 @@
     "us10": {
       "value": 5.02,
       "asOf": "2026-12-22",
-      "checkedAt": "2026-12-26T18:56:35.510Z",
+      "checkedAt": "2026-12-26T22:51:10.491Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -554,7 +554,7 @@
     "usdnpr": {
       "value": 148.4,
       "asOf": "2026-12-26",
-      "checkedAt": "2026-12-26T18:56:35.510Z",
+      "checkedAt": "2026-12-26T22:51:10.491Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -675,7 +675,7 @@
     "inrnpr": {
       "value": 1.6,
       "asOf": "2026-12-26",
-      "checkedAt": "2026-12-26T18:56:35.510Z",
+      "checkedAt": "2026-12-26T22:51:10.491Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -2115,15 +2115,15 @@
   "providers": {
     "brent": {
       "status": "ok",
-      "attemptedAt": "2026-12-26T18:56:35.510Z"
+      "attemptedAt": "2026-12-26T22:51:10.491Z"
     },
     "usdinr": {
       "status": "ok",
-      "attemptedAt": "2026-12-26T18:56:35.510Z"
+      "attemptedAt": "2026-12-26T22:51:10.491Z"
     },
     "us10": {
       "status": "ok",
-      "attemptedAt": "2026-12-26T18:56:35.510Z"
+      "attemptedAt": "2026-12-26T22:51:10.491Z"
     },
     "fedLower": {
       "status": "ok",
@@ -2131,11 +2131,11 @@
     },
     "usdnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-26T18:56:35.510Z"
+      "attemptedAt": "2026-12-26T22:51:10.491Z"
     },
     "inrnpr": {
       "status": "ok",
-      "attemptedAt": "2026-12-26T18:56:35.510Z"
+      "attemptedAt": "2026-12-26T22:51:10.491Z"
     },
     "fedUpper": {
       "status": "ok",
@@ -2199,11 +2199,11 @@
     },
     "nepse": {
       "status": "failed",
-      "attemptedAt": "2026-12-26T18:56:35.510Z",
+      "attemptedAt": "2026-12-26T22:51:10.491Z",
       "message": "Official quote unavailable"
     }
   },
-  "updatedAt": "2026-12-26T18:56:35.510Z",
+  "updatedAt": "2026-12-26T22:51:10.491Z",
   "quotes": {
     "NEPSE": {
       "symbol": "NEPSE",
@@ -2230,7 +2230,7 @@
       },
       "sessionDate": "2026-12-24",
       "marketOpen": false,
-      "fetchedAt": "2026-12-26T18:56:41.567Z"
+      "fetchedAt": "2026-12-26T22:51:16.432Z"
     },
     "NIFTY": {
       "label": "Nifty 50",
@@ -2246,14 +2246,14 @@
       },
       "sessionDate": "2026-12-24",
       "marketOpen": false,
-      "fetchedAt": "2026-12-26T18:56:41.558Z"
+      "fetchedAt": "2026-12-26T22:51:16.535Z"
     },
     "BRENT": {
       "label": "Brent Crude",
       "symbol": "BZ=F",
-      "price": 88.22,
-      "change": -2.43,
-      "pct": -2.68,
+      "price": 87.94,
+      "change": -2.71,
+      "pct": -2.99,
       "asOf": "2026-12-24T18:43:37.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
@@ -2262,7 +2262,7 @@
       },
       "sessionDate": "2026-12-24",
       "marketOpen": false,
-      "fetchedAt": "2026-12-26T18:56:41.559Z"
+      "fetchedAt": "2026-12-26T22:51:16.536Z"
     },
     "GOLD": {
       "label": "Gold",
@@ -2278,7 +2278,7 @@
       },
       "sessionDate": "2026-12-24",
       "marketOpen": false,
-      "fetchedAt": "2026-12-26T18:56:41.559Z"
+      "fetchedAt": "2026-12-26T22:51:16.535Z"
     },
     "US10Y": {
       "label": "US 10Y Yield",
@@ -2294,7 +2294,7 @@
       },
       "sessionDate": "2026-12-24",
       "marketOpen": false,
-      "fetchedAt": "2026-12-26T18:56:41.532Z"
+      "fetchedAt": "2026-12-26T22:51:16.533Z"
     }
   }
 }
