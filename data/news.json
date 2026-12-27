@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:51:03.590Z",
+  "updatedAt": "2026-12-27T17:25:56.189Z",
   "yahooCheckedOn": "2026-12-27",
   "stories": [
     {
@@ -11,12 +11,20 @@
       "snippet": "Market capitalisation increases by Rs 36 billion despite ongoing low confidence among investors."
     },
     {
-      "title": "Nepal Rastra Bank Reports Gains for Australian and Canadian Dollars",
-      "link": "https://wenepal.com/article/nepal-rastra-bank-reports-gains-for-australian-and-canadian-dollars-20261225",
+      "title": "US dollar steady at Rs 149.00 selling",
+      "link": "https://wenepal.com/article/us-dollar-steady-at-rs-149-00-selling-20261227",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-25T00:24:46.000Z",
-      "snippet": "The central bank recorded higher buying and selling rates for both currencies compared to the previous day."
+      "publishedAt": "2026-12-27T07:51:35.000Z",
+      "snippet": "Nepal Rastra Bank published its foreign exchange rates for 27 December 2026."
+    },
+    {
+      "title": "Ventas Dividend Yield at 2.23%, Shares Climb in December",
+      "link": "https://capitaldatawire.com/stories/ventas-dividend-yield-at-2-23-shares-climb-in-december",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-27T12:02:09.000Z",
+      "snippet": "Ventas Inc's shares closed at $93.13 on Dec. 24, 2026, and the stock's quarterly dividend of $0.52 a share now works out to a yield of…"
     },
     {
       "title": "Weyerhaeuser's Dividend Payout Hit 107.89% of Operating Cash Flow",
@@ -25,14 +33,6 @@
       "region": "World markets",
       "publishedAt": "2026-12-26T12:57:25.000Z",
       "snippet": "Weyerhaeuser Company's dividend used 107.89% of its operating cash flow as of Dec. 26, 2026, while Rayonier Inc.'s dividend used 64.30% of…"
-    },
-    {
-      "title": "Realty Income's Monthly Dividend Yields 5.49%, Shares Near $59.93",
-      "link": "https://capitaldatawire.com/stories/realty-income-s-monthly-dividend-yields-5-49-shares-near-59-93",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-26T11:56:36.000Z",
-      "snippet": "Realty Income Corp's revenue for the three months ended Sept. 30, 2026 was $1.62 billion, up from $1.47 billion a year earlier, according…"
     }
   ],
   "centralBanks": [
