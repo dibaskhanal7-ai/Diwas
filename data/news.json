@@ -1,15 +1,7 @@
 {
-  "updatedAt": "2026-12-28T06:41:16.177Z",
+  "updatedAt": "2026-12-28T11:50:00.852Z",
   "yahooCheckedOn": "2026-12-28",
   "stories": [
-    {
-      "title": "NEPSE Edges Up 2.20 Points in Shortened Trading Week",
-      "link": "https://wenepal.com/article/nepse-edges-up-2-20-points-in-shortened-trading-week-20261226",
-      "source": "WeNepal",
-      "region": "Nepal",
-      "publishedAt": "2026-12-26T11:20:47.000Z",
-      "snippet": "Market capitalisation increases by Rs 36 billion despite ongoing low confidence among investors."
-    },
     {
       "title": "US dollar steady at Rs 149.00 selling",
       "link": "https://wenepal.com/article/us-dollar-steady-at-rs-149-00-selling-20261227",
@@ -17,6 +9,14 @@
       "region": "Nepal",
       "publishedAt": "2026-12-27T07:51:35.000Z",
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 27 December 2026."
+    },
+    {
+      "title": "Gold steady at Rs 248,400 per tola; silver at Rs 3,140",
+      "link": "https://wenepal.com/article/gold-steady-at-rs-248-400-per-tola-silver-at-rs-3-140-20261227",
+      "source": "WeNepal",
+      "region": "Nepal",
+      "publishedAt": "2026-12-27T07:56:23.000Z",
+      "snippet": "Gold and silver prices per tola in the domestic market."
     },
     {
       "title": "Ventas Dividend Yield at 2.23%, Shares Climb in December",
@@ -44,18 +44,18 @@
   ],
   "centralBanks": [
     {
-      "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64256",
+      "title": "Report on Trend and Progress of Banking in India 2025-26",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64263",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-25T11:30:00.000Z"
+      "publishedAt": "2026-12-28T11:30:00.000Z"
     },
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.09",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-09/",
+      "title": "परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "link": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-24T08:27:24.000Z"
+      "publishedAt": "2026-12-28T10:57:51.000Z"
     },
     {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
