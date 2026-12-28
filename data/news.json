@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:55:15.391Z",
+  "updatedAt": "2026-12-28T06:41:16.177Z",
   "yahooCheckedOn": "2026-12-28",
   "stories": [
     {
@@ -19,13 +19,6 @@
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 27 December 2026."
     },
     {
-      "title": "Sysco Corporation (SYY): A Defensive Dividend Stock Worth Considering in a Volatile Market",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/sysco-corporation-syy-defensive-dividend-191449348.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-27T19:14:49.000Z"
-    },
-    {
       "title": "Ventas Dividend Yield at 2.23%, Shares Climb in December",
       "link": "https://capitaldatawire.com/stories/ventas-dividend-yield-at-2-23-shares-climb-in-december",
       "source": "Capital Data Wire",
@@ -40,6 +33,13 @@
       "region": "World markets",
       "publishedAt": "2026-12-26T12:57:25.000Z",
       "snippet": "Weyerhaeuser Company's dividend used 107.89% of its operating cash flow as of Dec. 26, 2026, while Rayonier Inc.'s dividend used 64.30% of…"
+    },
+    {
+      "title": "Sysco Corporation (SYY): A Defensive Dividend Stock Worth Considering in a Volatile Market",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/sysco-corporation-syy-defensive-dividend-191449348.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-27T19:14:49.000Z"
     }
   ],
   "centralBanks": [
