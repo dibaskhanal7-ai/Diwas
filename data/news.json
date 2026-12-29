@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T07:12:09.816Z",
+  "updatedAt": "2026-12-29T13:41:02.593Z",
   "yahooCheckedOn": "2026-12-29",
   "stories": [
     {
@@ -11,12 +11,12 @@
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 29 December 2026."
     },
     {
-      "title": "अमेरिकी डलर ९० पैसाले बलियो, बिक्रीदर १४९.९० रुपैयाँ",
-      "link": "https://wenepal.com/ne/article/ameriki-dalara-90-paisale-baliyo-bikridara-149-90-rupaiyan-20261229-ne",
+      "title": "Gold climbs to Rs 248,700 per tola, up Rs 2,500; silver at Rs 3,155",
+      "link": "https://wenepal.com/article/gold-climbs-to-rs-248-700-per-tola-up-rs-2-500-silver-at-rs-3-155-20261229",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-29T05:24:00.000Z",
-      "snippet": "नेपाल राष्ट्र बैंकले पुस १४, २०८३ का लागि विदेशी मुद्राको विनिमय दर सार्वजनिक गरेको छ।"
+      "publishedAt": "2026-12-29T07:47:06.000Z",
+      "snippet": "Gold and silver prices per tola in the domestic market."
     },
     {
       "title": "Ventas Dividend Yield at 2.23%, Shares Climb in December",
@@ -44,18 +44,18 @@
   ],
   "centralBanks": [
     {
-      "title": "Report on Trend and Progress of Banking in India 2025-26",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64263",
+      "title": "RBI invites public comments on the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64278",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-28T11:30:00.000Z"
+      "publishedAt": "2026-12-29T11:40:00.000Z"
     },
     {
-      "title": "परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
-      "link": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.14",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-14/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-28T10:57:51.000Z"
+      "publishedAt": "2026-12-29T10:50:10.000Z"
     },
     {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
