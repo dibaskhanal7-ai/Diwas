@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-30T01:55:43.647Z",
+  "updatedAt": "2026-12-30T06:34:09.735Z",
   "yahooCheckedOn": "2026-12-30",
   "stories": [
     {
-      "title": "US dollar gains 90 paisa, selling at Rs 149.90",
-      "link": "https://wenepal.com/article/us-dollar-gains-90-paisa-selling-at-rs-149-90-20261229",
+      "title": "US dollar gains 12 paisa, selling at Rs 150.02",
+      "link": "https://wenepal.com/article/us-dollar-gains-12-paisa-selling-at-rs-150-02-20261230",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-29T05:24:00.000Z",
-      "snippet": "Nepal Rastra Bank published its foreign exchange rates for 29 December 2026."
+      "publishedAt": "2026-12-30T03:56:39.000Z",
+      "snippet": "Nepal Rastra Bank published its foreign exchange rates for 30 December 2026."
     },
     {
-      "title": "Gold climbs to Rs 248,700 per tola, up Rs 2,500; silver at Rs 3,155",
-      "link": "https://wenepal.com/article/gold-climbs-to-rs-248-700-per-tola-up-rs-2-500-silver-at-rs-3-155-20261229",
+      "title": "अमेरिकी डलर १२ पैसाले बलियो, बिक्रीदर १५०.०२ रुपैयाँ",
+      "link": "https://wenepal.com/ne/article/ameriki-dalara-12-paisale-baliyo-bikridara-150-02-rupaiyan-20261230-ne",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-29T07:47:06.000Z",
-      "snippet": "Gold and silver prices per tola in the domestic market."
+      "publishedAt": "2026-12-30T03:56:39.000Z",
+      "snippet": "नेपाल राष्ट्र बैंकले पुस १५, २०८३ का लागि विदेशी मुद्राको विनिमय दर सार्वजनिक गरेको छ।"
     },
     {
       "title": "MetLife Preferred Shares Yield 7.38%, Close at $16.08",
@@ -27,11 +27,12 @@
       "snippet": "The preferred shares of MetLife Inc that trade as MET-P-F closed at $16.08 on Dec. 28, 2026, down 6.18% from $17.14 on Nov. 27, 2026. At…"
     },
     {
-      "title": "U.S. stock futures muted after Wall St ends lower; Fed mins awaited",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-muted-wall-003500305.html",
-      "source": "Yahoo Finance",
+      "title": "Schwab's Two Preferred Series Yield Up To 7.31%, Trade Below Par",
+      "link": "https://capitaldatawire.com/stories/schwab-s-two-preferred-series-yield-up-to-7-31-trade-below-par",
+      "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-30T00:35:00.000Z"
+      "publishedAt": "2026-12-29T11:41:03.000Z",
+      "snippet": "Charles Schwab Corp's two listed preferred stocks closed Dec. 28, 2026, yielding 7.27% and 7.31%, with both trading below their $25 par…"
     },
     {
       "title": "The bull market looks strong, but an earnings shock could send stocks tumbling",
@@ -43,11 +44,11 @@
   ],
   "centralBanks": [
     {
-      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
       "source": "Reserve Bank of India",
       "region": "India",
-      "publishedAt": "2026-12-29T13:40:00.000Z"
+      "publishedAt": "2026-12-30T04:50:00.000Z"
     },
     {
       "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.14",
