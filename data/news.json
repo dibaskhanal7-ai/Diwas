@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T06:26:11.599Z",
+  "updatedAt": "2026-12-31T06:46:29.405Z",
   "yahooCheckedOn": "2026-12-31",
   "stories": [
     {
@@ -27,19 +27,19 @@
       "snippet": "AGNT, Inc. shares fell $0.07, or 2.88%, on Dec. 29, 2026. That move left the stock inside a 52-week range of $2.07 to $9.89. The dividend…"
     },
     {
-      "title": "EigenQ Holdings (EIGQ) Joins The Nasdaq Composite, Is The Valuation Gap Too Wide?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/eigenq-holdings-eigq-joins-nasdaq-051055813.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-31T05:10:55.000Z"
-    },
-    {
       "title": "MetLife Preferred Shares Yield 7.38%, Close at $16.08",
       "link": "https://capitaldatawire.com/stories/metlife-preferred-shares-yield-7-38-close-at-16-08",
       "source": "Capital Data Wire",
       "region": "World markets",
       "publishedAt": "2026-12-29T15:13:17.000Z",
       "snippet": "The preferred shares of MetLife Inc that trade as MET-P-F closed at $16.08 on Dec. 28, 2026, down 6.18% from $17.14 on Nov. 27, 2026. At…"
+    },
+    {
+      "title": "EigenQ Holdings (EIGQ) Joins The Nasdaq Composite, Is The Valuation Gap Too Wide?",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/eigenq-holdings-eigq-joins-nasdaq-051055813.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-31T05:10:55.000Z"
     }
   ],
   "centralBanks": [
