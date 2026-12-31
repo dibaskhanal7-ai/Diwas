@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-12-31T06:46:29.405Z",
+  "updatedAt": "2026-12-31T15:26:41.504Z",
   "yahooCheckedOn": "2026-12-31",
   "stories": [
+    {
+      "title": "Gold rises Rs 2,000 to Rs 246,900 per tola; silver at Rs 3,140",
+      "link": "https://wenepal.com/article/gold-rises-rs-2-000-to-rs-246-900-per-tola-silver-at-rs-3-140-20261231",
+      "source": "WeNepal",
+      "region": "Nepal",
+      "publishedAt": "2026-12-31T09:51:51.000Z",
+      "snippet": "Gold and silver prices per tola in the domestic market."
+    },
     {
       "title": "US dollar gains 12 paisa, selling at Rs 150.02",
       "link": "https://wenepal.com/article/us-dollar-gains-12-paisa-selling-at-rs-150-02-20261230",
@@ -9,14 +17,6 @@
       "region": "Nepal",
       "publishedAt": "2026-12-30T03:56:39.000Z",
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 30 December 2026."
-    },
-    {
-      "title": "Gold slips to Rs 244,900 per tola, down Rs 3,800; silver at Rs 3,065",
-      "link": "https://wenepal.com/article/gold-slips-to-rs-244-900-per-tola-down-rs-3-800-silver-at-rs-3-065-20261230",
-      "source": "WeNepal",
-      "region": "Nepal",
-      "publishedAt": "2026-12-30T10:37:10.000Z",
-      "snippet": "Gold and silver prices per tola in the domestic market."
     },
     {
       "title": "AGNT Stock Slips 2.88%, Dividend Holds at 5 Cents a Quarter",
@@ -27,12 +27,12 @@
       "snippet": "AGNT, Inc. shares fell $0.07, or 2.88%, on Dec. 29, 2026. That move left the stock inside a 52-week range of $2.07 to $9.89. The dividend…"
     },
     {
-      "title": "MetLife Preferred Shares Yield 7.38%, Close at $16.08",
-      "link": "https://capitaldatawire.com/stories/metlife-preferred-shares-yield-7-38-close-at-16-08",
+      "title": "Brookfield Infrastructure's 5.125% Preferred Trades 41% Below Par",
+      "link": "https://capitaldatawire.com/stories/brookfield-infrastructure-s-5-125-preferred-trades-41-below-par",
       "source": "Capital Data Wire",
       "region": "World markets",
-      "publishedAt": "2026-12-29T15:13:17.000Z",
-      "snippet": "The preferred shares of MetLife Inc that trade as MET-P-F closed at $16.08 on Dec. 28, 2026, down 6.18% from $17.14 on Nov. 27, 2026. At…"
+      "publishedAt": "2026-12-30T12:17:36.000Z",
+      "snippet": "Brookfield Infrastructure Partners L.P.'s 5.125% Series A preferred stock, traded as BIPF'A, closed at $14.76 on Dec. 29, 2026, a discount…"
     },
     {
       "title": "EigenQ Holdings (EIGQ) Joins The Nasdaq Composite, Is The Valuation Gap Too Wide?",
@@ -43,6 +43,13 @@
     }
   ],
   "centralBanks": [
+    {
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.16",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-16/",
+      "source": "Nepal Rastra Bank",
+      "region": "Nepal",
+      "publishedAt": "2026-12-31T11:36:57.000Z"
+    },
     {
       "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293",
@@ -56,13 +63,6 @@
       "source": "Federal Reserve",
       "region": "United States",
       "publishedAt": "2026-12-30T19:00:00.000Z"
-    },
-    {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.15",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-15/",
-      "source": "Nepal Rastra Bank",
-      "region": "Nepal",
-      "publishedAt": "2026-12-30T08:32:44.000Z"
     }
   ]
 }
