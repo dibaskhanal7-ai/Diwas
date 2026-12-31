@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T23:44:54.018Z",
-  "yahooCheckedOn": "2026-12-30",
+  "updatedAt": "2026-12-31T06:26:11.599Z",
+  "yahooCheckedOn": "2026-12-31",
   "stories": [
     {
       "title": "US dollar gains 12 paisa, selling at Rs 150.02",
@@ -27,6 +27,13 @@
       "snippet": "AGNT, Inc. shares fell $0.07, or 2.88%, on Dec. 29, 2026. That move left the stock inside a 52-week range of $2.07 to $9.89. The dividend…"
     },
     {
+      "title": "EigenQ Holdings (EIGQ) Joins The Nasdaq Composite, Is The Valuation Gap Too Wide?",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/eigenq-holdings-eigq-joins-nasdaq-051055813.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-31T05:10:55.000Z"
+    },
+    {
       "title": "MetLife Preferred Shares Yield 7.38%, Close at $16.08",
       "link": "https://capitaldatawire.com/stories/metlife-preferred-shares-yield-7-38-close-at-16-08",
       "source": "Capital Data Wire",
@@ -37,18 +44,18 @@
   ],
   "centralBanks": [
     {
+      "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293",
+      "source": "Reserve Bank of India",
+      "region": "India",
+      "publishedAt": "2026-12-31T05:55:00.000Z"
+    },
+    {
       "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
       "source": "Federal Reserve",
       "region": "United States",
       "publishedAt": "2026-12-30T19:00:00.000Z"
-    },
-    {
-      "title": "RBI releases the Financial Stability Report, December 2026",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64288",
-      "source": "Reserve Bank of India",
-      "region": "India",
-      "publishedAt": "2026-12-30T10:30:00.000Z"
     },
     {
       "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.15",
