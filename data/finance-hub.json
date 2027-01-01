@@ -38,7 +38,7 @@
     "brent": {
       "value": 88.09,
       "asOf": "2026-12-29",
-      "checkedAt": "2027-01-01T06:58:23.703Z",
+      "checkedAt": "2027-01-01T11:23:35.113Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "history": [
@@ -167,7 +167,7 @@
     "usdinr": {
       "value": 92.84,
       "asOf": "2026-12-24",
-      "checkedAt": "2027-01-01T06:58:23.703Z",
+      "checkedAt": "2027-01-01T11:23:35.113Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DEXINUS",
       "history": [
@@ -296,7 +296,7 @@
     "us10": {
       "value": 5.06,
       "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01T06:58:23.703Z",
+      "checkedAt": "2027-01-01T11:23:35.113Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -554,7 +554,7 @@
     "usdnpr": {
       "value": 149.24,
       "asOf": "2027-01-01",
-      "checkedAt": "2027-01-01T06:58:23.703Z",
+      "checkedAt": "2027-01-01T11:23:35.113Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -683,7 +683,7 @@
     "inrnpr": {
       "value": 1.6,
       "asOf": "2027-01-01",
-      "checkedAt": "2027-01-01T06:58:23.703Z",
+      "checkedAt": "2027-01-01T11:23:35.113Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
@@ -2131,15 +2131,15 @@
   "providers": {
     "brent": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T06:58:23.703Z"
+      "attemptedAt": "2027-01-01T11:23:35.113Z"
     },
     "usdinr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T06:58:23.703Z"
+      "attemptedAt": "2027-01-01T11:23:35.113Z"
     },
     "us10": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T06:58:23.703Z"
+      "attemptedAt": "2027-01-01T11:23:35.113Z"
     },
     "fedLower": {
       "status": "ok",
@@ -2147,11 +2147,11 @@
     },
     "usdnpr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T06:58:23.703Z"
+      "attemptedAt": "2027-01-01T11:23:35.113Z"
     },
     "inrnpr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T06:58:23.703Z"
+      "attemptedAt": "2027-01-01T11:23:35.113Z"
     },
     "fedUpper": {
       "status": "ok",
@@ -2215,11 +2215,11 @@
     },
     "nepse": {
       "status": "failed",
-      "attemptedAt": "2027-01-01T06:58:23.703Z",
+      "attemptedAt": "2027-01-01T11:23:35.113Z",
       "message": "Official quote unavailable"
     }
   },
-  "updatedAt": "2027-01-01T06:58:23.703Z",
+  "updatedAt": "2027-01-01T11:23:35.113Z",
   "quotes": {
     "NEPSE": {
       "symbol": "NEPSE",
@@ -2246,23 +2246,23 @@
       },
       "sessionDate": "2026-12-31",
       "marketOpen": false,
-      "fetchedAt": "2027-01-01T06:58:32.789Z"
+      "fetchedAt": "2027-01-01T11:23:42.035Z"
     },
     "NIFTY": {
       "label": "Nifty 50",
       "symbol": "^NSEI",
-      "price": 25303.75,
-      "change": -6.1504,
-      "pct": -0.02,
-      "asOf": "2027-01-01T06:58:31.000Z",
+      "price": 25275.5,
+      "change": -34.4004,
+      "pct": -0.14,
+      "asOf": "2027-01-01T10:11:11.000Z",
       "source": "Yahoo Finance",
       "regularSession": {
         "start": 1798775100000,
         "end": 1798797600000
       },
       "sessionDate": "2027-01-01",
-      "marketOpen": true,
-      "fetchedAt": "2027-01-01T06:58:32.788Z"
+      "marketOpen": false,
+      "fetchedAt": "2027-01-01T11:23:42.038Z"
     },
     "BRENT": {
       "label": "Brent Crude",
@@ -2312,7 +2312,7 @@
       },
       "sessionDate": "2026-12-31",
       "marketOpen": false,
-      "fetchedAt": "2027-01-01T06:58:32.745Z"
+      "fetchedAt": "2027-01-01T11:23:42.040Z"
     }
   }
 }

@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2027-01-01T06:58:13.563Z",
+  "updatedAt": "2027-01-01T11:23:28.123Z",
   "yahooCheckedOn": "2027-01-01",
   "stories": [
     {
-      "title": "Gold rises Rs 2,000 to Rs 246,900 per tola; silver at Rs 3,140",
-      "link": "https://wenepal.com/article/gold-rises-rs-2-000-to-rs-246-900-per-tola-silver-at-rs-3-140-20261231",
+      "title": "US dollar down 35 paisa at Rs 149.84 as NRB sets rates",
+      "link": "https://wenepal.com/article/us-dollar-down-35-paisa-at-rs-149-84-as-nrb-sets-rates-20270101",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-31T09:51:51.000Z",
-      "snippet": "Gold and silver prices per tola in the domestic market."
+      "publishedAt": "2027-01-01T10:39:37.000Z",
+      "snippet": "Nepal Rastra Bank published its foreign exchange rates for 1 January 2027."
     },
     {
-      "title": "Gold slips to Rs 244,900 per tola, down Rs 3,800; silver at Rs 3,065",
-      "link": "https://wenepal.com/article/gold-slips-to-rs-244-900-per-tola-down-rs-3-800-silver-at-rs-3-065-20261230",
+      "title": "अमेरिकी डलरको बिक्रीदर ३५ पैसाले घटेर १४९.८४ रुपैयाँ",
+      "link": "https://wenepal.com/ne/article/ameriki-dalarako-bikridara-35-paisale-ghatera-149-84-rupaiyan-20270101-ne",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-30T10:37:10.000Z",
-      "snippet": "Gold and silver prices per tola in the domestic market."
+      "publishedAt": "2027-01-01T10:39:38.000Z",
+      "snippet": "नेपाल राष्ट्र बैंकले पुस १७, २०८३ का लागि विदेशी मुद्राको विनिमय दर सार्वजनिक गरेको छ।"
     },
     {
       "title": "AGNT Stock Slips 2.88%, Dividend Holds at 5 Cents a Quarter",
@@ -44,11 +44,11 @@
   ],
   "centralBanks": [
     {
-      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.16",
-      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-16/",
+      "title": "Monetary Operation Summary FY-2083-084 up to 2083.09.17",
+      "link": "https://www.nrb.org.np/pdm/monetary-operation-summary-fy-2083-084-up-to-2083-09-17/",
       "source": "Nepal Rastra Bank",
       "region": "Nepal",
-      "publishedAt": "2026-12-31T11:36:57.000Z"
+      "publishedAt": "2027-01-01T10:25:06.000Z"
     },
     {
       "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
