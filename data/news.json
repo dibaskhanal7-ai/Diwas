@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T15:26:41.504Z",
-  "yahooCheckedOn": "2026-12-31",
+  "updatedAt": "2027-01-01T02:50:57.690Z",
+  "yahooCheckedOn": "2027-01-01",
   "stories": [
     {
       "title": "Gold rises Rs 2,000 to Rs 246,900 per tola; silver at Rs 3,140",
@@ -19,27 +19,26 @@
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 30 December 2026."
     },
     {
+      "title": "BC-Select Stock Indices",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223015423.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-31T22:30:15.000Z"
+    },
+    {
+      "title": "Why VICI Properties Inc. (VICI) Dipped More Than Broader Market Today",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/why-vici-properties-inc-vici-221505580.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-31T22:15:05.000Z"
+    },
+    {
       "title": "AGNT Stock Slips 2.88%, Dividend Holds at 5 Cents a Quarter",
       "link": "https://capitaldatawire.com/stories/agnt-stock-slips-2-88-dividend-holds-at-5-cents-a-quarter",
       "source": "Capital Data Wire",
       "region": "World markets",
       "publishedAt": "2026-12-30T12:17:34.000Z",
       "snippet": "AGNT, Inc. shares fell $0.07, or 2.88%, on Dec. 29, 2026. That move left the stock inside a 52-week range of $2.07 to $9.89. The dividend…"
-    },
-    {
-      "title": "Brookfield Infrastructure's 5.125% Preferred Trades 41% Below Par",
-      "link": "https://capitaldatawire.com/stories/brookfield-infrastructure-s-5-125-preferred-trades-41-below-par",
-      "source": "Capital Data Wire",
-      "region": "World markets",
-      "publishedAt": "2026-12-30T12:17:36.000Z",
-      "snippet": "Brookfield Infrastructure Partners L.P.'s 5.125% Series A preferred stock, traded as BIPF'A, closed at $14.76 on Dec. 29, 2026, a discount…"
-    },
-    {
-      "title": "EigenQ Holdings (EIGQ) Joins The Nasdaq Composite, Is The Valuation Gap Too Wide?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/eigenq-holdings-eigq-joins-nasdaq-051055813.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-31T05:10:55.000Z"
     }
   ],
   "centralBanks": [
