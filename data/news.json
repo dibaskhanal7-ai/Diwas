@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2027-01-01T11:23:28.123Z",
+  "updatedAt": "2027-01-01T18:56:23.850Z",
   "yahooCheckedOn": "2027-01-01",
   "stories": [
+    {
+      "title": "NEPSE drops 7.49 points with turnover falling to Rs 3.89 billion",
+      "link": "https://wenepal.com/article/nepse-drops-7-49-points-with-turnover-falling-to-rs-3-89-billion-20270101",
+      "source": "WeNepal",
+      "region": "Nepal",
+      "publishedAt": "2027-01-01T13:31:44.000Z",
+      "snippet": "The benchmark index extended its downward trend for a second trading session on Friday."
+    },
     {
       "title": "US dollar down 35 paisa at Rs 149.84 as NRB sets rates",
       "link": "https://wenepal.com/article/us-dollar-down-35-paisa-at-rs-149-84-as-nrb-sets-rates-20270101",
@@ -9,14 +17,6 @@
       "region": "Nepal",
       "publishedAt": "2027-01-01T10:39:37.000Z",
       "snippet": "Nepal Rastra Bank published its foreign exchange rates for 1 January 2027."
-    },
-    {
-      "title": "अमेरिकी डलरको बिक्रीदर ३५ पैसाले घटेर १४९.८४ रुपैयाँ",
-      "link": "https://wenepal.com/ne/article/ameriki-dalarako-bikridara-35-paisale-ghatera-149-84-rupaiyan-20270101-ne",
-      "source": "WeNepal",
-      "region": "Nepal",
-      "publishedAt": "2027-01-01T10:39:38.000Z",
-      "snippet": "नेपाल राष्ट्र बैंकले पुस १७, २०८३ का लागि विदेशी मुद्राको विनिमय दर सार्वजनिक गरेको छ।"
     },
     {
       "title": "AGNT Stock Slips 2.88%, Dividend Holds at 5 Cents a Quarter",
