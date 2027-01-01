@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:50:57.690Z",
+  "updatedAt": "2027-01-01T06:58:13.563Z",
   "yahooCheckedOn": "2027-01-01",
   "stories": [
     {
@@ -11,26 +11,12 @@
       "snippet": "Gold and silver prices per tola in the domestic market."
     },
     {
-      "title": "US dollar gains 12 paisa, selling at Rs 150.02",
-      "link": "https://wenepal.com/article/us-dollar-gains-12-paisa-selling-at-rs-150-02-20261230",
+      "title": "Gold slips to Rs 244,900 per tola, down Rs 3,800; silver at Rs 3,065",
+      "link": "https://wenepal.com/article/gold-slips-to-rs-244-900-per-tola-down-rs-3-800-silver-at-rs-3-065-20261230",
       "source": "WeNepal",
       "region": "Nepal",
-      "publishedAt": "2026-12-30T03:56:39.000Z",
-      "snippet": "Nepal Rastra Bank published its foreign exchange rates for 30 December 2026."
-    },
-    {
-      "title": "BC-Select Stock Indices",
-      "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223015423.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-31T22:30:15.000Z"
-    },
-    {
-      "title": "Why VICI Properties Inc. (VICI) Dipped More Than Broader Market Today",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/why-vici-properties-inc-vici-221505580.html",
-      "source": "Yahoo Finance",
-      "region": "World markets",
-      "publishedAt": "2026-12-31T22:15:05.000Z"
+      "publishedAt": "2026-12-30T10:37:10.000Z",
+      "snippet": "Gold and silver prices per tola in the domestic market."
     },
     {
       "title": "AGNT Stock Slips 2.88%, Dividend Holds at 5 Cents a Quarter",
@@ -39,6 +25,21 @@
       "region": "World markets",
       "publishedAt": "2026-12-30T12:17:34.000Z",
       "snippet": "AGNT, Inc. shares fell $0.07, or 2.88%, on Dec. 29, 2026. That move left the stock inside a 52-week range of $2.07 to $9.89. The dividend…"
+    },
+    {
+      "title": "Brookfield Infrastructure's 5.125% Preferred Trades 41% Below Par",
+      "link": "https://capitaldatawire.com/stories/brookfield-infrastructure-s-5-125-preferred-trades-41-below-par",
+      "source": "Capital Data Wire",
+      "region": "World markets",
+      "publishedAt": "2026-12-30T12:17:36.000Z",
+      "snippet": "Brookfield Infrastructure Partners L.P.'s 5.125% Series A preferred stock, traded as BIPF'A, closed at $14.76 on Dec. 29, 2026, a discount…"
+    },
+    {
+      "title": "BC-Select Stock Indices",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223015423.html",
+      "source": "Yahoo Finance",
+      "region": "World markets",
+      "publishedAt": "2026-12-31T22:30:15.000Z"
     }
   ],
   "centralBanks": [
