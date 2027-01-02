@@ -38,7 +38,7 @@
     "brent": {
       "value": 88.09,
       "asOf": "2026-12-29",
-      "checkedAt": "2027-01-01T18:56:32.254Z",
+      "checkedAt": "2027-01-02T00:48:28.489Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "history": [
@@ -167,7 +167,7 @@
     "usdinr": {
       "value": 92.84,
       "asOf": "2026-12-24",
-      "checkedAt": "2027-01-01T18:56:32.254Z",
+      "checkedAt": "2027-01-02T00:48:28.489Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DEXINUS",
       "history": [
@@ -296,7 +296,7 @@
     "us10": {
       "value": 5.06,
       "asOf": "2026-12-30",
-      "checkedAt": "2027-01-01T18:56:32.254Z",
+      "checkedAt": "2027-01-02T00:48:28.489Z",
       "source": "FRED",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -552,16 +552,12 @@
       ]
     },
     "usdnpr": {
-      "value": 149.24,
-      "asOf": "2027-01-01",
-      "checkedAt": "2027-01-01T18:56:32.254Z",
+      "value": 149.4,
+      "asOf": "2027-01-02",
+      "checkedAt": "2027-01-02T00:48:28.489Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
-        {
-          "date": "2026-12-03",
-          "value": 148.48
-        },
         {
           "date": "2026-12-04",
           "value": 148.44
@@ -677,20 +673,20 @@
         {
           "date": "2027-01-01",
           "value": 149.24
+        },
+        {
+          "date": "2027-01-02",
+          "value": 149.4
         }
       ]
     },
     "inrnpr": {
       "value": 1.6,
-      "asOf": "2027-01-01",
-      "checkedAt": "2027-01-01T18:56:32.254Z",
+      "asOf": "2027-01-02",
+      "checkedAt": "2027-01-02T00:48:28.489Z",
       "source": "NRB",
       "url": "https://www.nrb.org.np/forex/",
       "history": [
-        {
-          "date": "2026-12-03",
-          "value": 1.6
-        },
         {
           "date": "2026-12-04",
           "value": 1.6
@@ -805,6 +801,10 @@
         },
         {
           "date": "2027-01-01",
+          "value": 1.6
+        },
+        {
+          "date": "2027-01-02",
           "value": 1.6
         }
       ]
@@ -2131,15 +2131,15 @@
   "providers": {
     "brent": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T18:56:32.254Z"
+      "attemptedAt": "2027-01-02T00:48:28.489Z"
     },
     "usdinr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T18:56:32.254Z"
+      "attemptedAt": "2027-01-02T00:48:28.489Z"
     },
     "us10": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T18:56:32.254Z"
+      "attemptedAt": "2027-01-02T00:48:28.489Z"
     },
     "fedLower": {
       "status": "ok",
@@ -2147,11 +2147,11 @@
     },
     "usdnpr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T18:56:32.254Z"
+      "attemptedAt": "2027-01-02T00:48:28.489Z"
     },
     "inrnpr": {
       "status": "ok",
-      "attemptedAt": "2027-01-01T18:56:32.254Z"
+      "attemptedAt": "2027-01-02T00:48:28.489Z"
     },
     "fedUpper": {
       "status": "ok",
@@ -2215,11 +2215,11 @@
     },
     "nepse": {
       "status": "failed",
-      "attemptedAt": "2027-01-01T18:56:32.254Z",
+      "attemptedAt": "2027-01-02T00:48:28.489Z",
       "message": "Official quote unavailable"
     }
   },
-  "updatedAt": "2027-01-01T18:56:32.254Z",
+  "updatedAt": "2027-01-02T00:48:28.489Z",
   "quotes": {
     "NEPSE": {
       "symbol": "NEPSE",
@@ -2246,7 +2246,7 @@
       },
       "sessionDate": "2026-12-31",
       "marketOpen": false,
-      "fetchedAt": "2027-01-01T18:56:39.823Z"
+      "fetchedAt": "2027-01-02T00:48:35.004Z"
     },
     "NIFTY": {
       "label": "Nifty 50",
@@ -2262,7 +2262,7 @@
       },
       "sessionDate": "2027-01-01",
       "marketOpen": false,
-      "fetchedAt": "2027-01-01T18:56:39.502Z"
+      "fetchedAt": "2027-01-02T00:48:35.025Z"
     },
     "BRENT": {
       "label": "Brent Crude",
@@ -2312,7 +2312,7 @@
       },
       "sessionDate": "2026-12-31",
       "marketOpen": false,
-      "fetchedAt": "2027-01-01T18:56:39.822Z"
+      "fetchedAt": "2027-01-02T00:48:35.023Z"
     }
   }
 }
